@@ -1,0 +1,37 @@
+{
+  "instanceId": "omega-column-standard",
+  "templateId": "omega-column",
+  "templateVersion": "0.1.0",
+  "materialId": "mat-q235-cold-formed-2p0-powder",
+  "parameters": {
+    "height": 3000,
+    "topReserve": 0,
+    "face5LipWidth": 5,
+    "holePitch": 75,
+    "face12HoleMode": "round_diamond_alternating",
+    "face3HoleMode": "trapezoid_round_alternating",
+    "face4HoleMode": "all_round"
+  },
+  "computedParameters": {
+    "face12HoleCount": 80,
+    "face3HoleCount": 79,
+    "face4HoleCount": 40
+  },
+  "parameterStates": {
+    "height": {"source": "user", "visibleInInstance": true, "editableInInstance": true},
+    "thickness": {"source": "material", "visibleInInstance": true, "editableInInstance": false},
+    "materialGrade": {"source": "material", "visibleInInstance": true, "editableInInstance": false},
+    "surfaceTreatment": {"source": "material", "visibleInInstance": true, "editableInInstance": false},
+    "face12HoleCount": {"source": "computed", "visibleInInstance": true, "editableInInstance": false},
+    "face3HoleCount": {"source": "computed", "visibleInInstance": true, "editableInInstance": false},
+    "face4HoleCount": {"source": "computed", "visibleInInstance": true, "editableInInstance": false}
+  },
+  "interfaces": [],
+  "assets": {
+    "step": "output-standard.step",
+    "interfaces": "interfaces-standard.json",
+    "glb": null,
+    "dxf": null,
+    "drawing": null
+  }
+}

@@ -1,0 +1,1022 @@
+{
+  "templateId": "omega-column",
+  "templateName": "Omega Column",
+  "category": "rack-column",
+  "materialCategory": "卷材",
+  "sectionType": "omega",
+  "version": "0.1.0",
+  "status": "draft",
+  "parameters": {
+    "height": {
+      "label": "立柱高度",
+      "type": "number",
+      "unit": "mm",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "立柱沿 Z 向的总高度。",
+      "assemblyVariable": true,
+      "lockedAfterPartDesign": false
+    },
+    "topReserve": {
+      "label": "顶部预留长度",
+      "type": "number",
+      "unit": "mm",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": false,
+      "default": 0,
+      "description": "用于自动计算顶部最后一孔距离和孔数量，默认 0。",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "materialId": {
+      "label": "材料库材料 ID",
+      "type": "string",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true,
+      "visibleInTemplate": false,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "绑定材料库中的冷弯薄壁钢材料记录。"
+    },
+    "surfaceTreatment": {
+      "label": "表面处理",
+      "type": "string",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "description": "从材料库读取。"
+    },
+    "materialGrade": {
+      "label": "材料牌号",
+      "type": "string",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "description": "从材料库读取，如 Q235、Q355。"
+    },
+    "materialCategory": {
+      "label": "原料类型",
+      "type": "string",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "description": "从材料库读取，用于校验是否为冷弯薄壁钢原料。"
+    },
+    "rawWidth": {
+      "label": "原料宽度",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "description": "从材料库读取，必须不小于计算展开宽度。"
+    },
+    "thickness": {
+      "label": "材料厚度",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "description": "从材料库读取，用于实体厚度、展开料和孔边校核。"
+    },
+    "neutralBendRadius": {
+      "label": "折弯中性层半径",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "description": "从材料库读取，用于折弯几何和展开计算。"
+    },
+    "yieldStrength": {
+      "label": "屈服强度",
+      "type": "number",
+      "unit": "MPa",
+      "source": "material",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false
+    },
+    "tensileStrength": {
+      "label": "抗拉强度",
+      "type": "number",
+      "unit": "MPa",
+      "source": "material",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false
+    },
+    "elasticModulus": {
+      "label": "弹性模量",
+      "type": "number",
+      "unit": "MPa",
+      "source": "material",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false
+    },
+    "density": {
+      "label": "密度",
+      "type": "number",
+      "unit": "kg/m3",
+      "source": "material",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false
+    },
+    "sectionHeight": {
+      "label": "截面总高",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 100,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "sectionWidth": {
+      "label": "截面总宽",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 70,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "openingWidth": {
+      "label": "开口宽度",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 50,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face3Width": {
+      "label": "?3??",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 35,
+      "min": 0,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face5LipWidth": {
+      "label": "面5卷边宽度",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 5,
+      "min": 0,
+      "max": 8,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face12HoleCenterSpacing": {
+      "label": "面1/面2腹板孔中心间距",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 60,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face3HoleEdgeOffset": {
+      "label": "面3孔中心线到腹板边缘距离",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 17.5,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face4HoleOpeningOffset": {
+      "label": "面4孔中心线到开口边缘距离",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 7.5,
+      "description": "?4?????????????????4??????",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "holePitch": {
+      "label": "孔列节距",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 75,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "roundHoleDiameter": {
+      "label": "圆孔直径",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 11,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "diamondHoleHeight": {
+      "label": "菱形孔高度",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 20,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "diamondHoleMiddleWidth": {
+      "label": "菱形孔中部宽度",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 12,
+      "description": "??????????",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "diamondHoleEndWidth": {
+      "label": "菱形孔端部宽度",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 8,
+      "description": "??????????",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "trapezoidHoleTopWidth": {
+      "label": "梯形孔上口宽",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 12,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "trapezoidHoleBottomWidth": {
+      "label": "梯形孔下口宽",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 10,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "trapezoidHoleHeight": {
+      "label": "梯形孔总高",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 14,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "trapezoidHoleStraightHeight": {
+      "label": "梯形孔直段高度",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 10,
+      "description": "梯形孔上边向下、下边向上的等长竖直直段高度；两段直段之间为斜段，参与梯形孔轮廓生成。",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face12FirstHoleOffset": {
+      "label": "面1/面2首孔中心线到底部距离",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 20.5,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face3FirstHoleOffset": {
+      "label": "面3首孔中心线到底部距离",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 35,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face4FirstHoleOffset": {
+      "label": "面4首孔中心线到底部距离",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 18,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face12HoleMode": {
+      "label": "面1/面2开孔模式",
+      "type": "enum",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "options": [
+        "all_diamond",
+        "round_diamond_alternating"
+      ],
+      "default": "round_diamond_alternating",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face3HoleMode": {
+      "label": "面3开孔模式",
+      "type": "enum",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "options": [
+        "none",
+        "all_round",
+        "trapezoid_round_alternating"
+      ],
+      "default": "trapezoid_round_alternating",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face4HoleMode": {
+      "label": "面4开孔模式",
+      "type": "enum",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "options": [
+        "none",
+        "all_round"
+      ],
+      "default": "all_round",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face12HoleCount": {
+      "label": "面1/面2孔数量",
+      "type": "integer",
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": false,
+      "editableInTemplate": false,
+      "formula": "floor((height - topReserve - face12FirstHoleOffset) / holePitch) + 1",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face3HoleCount": {
+      "label": "面3孔数量",
+      "type": "integer",
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": false,
+      "editableInTemplate": false,
+      "formula": "face3HoleMode == 'none' ? 0 : face3HoleMode == 'all_round' ? floor((height - topReserve - face3FirstHoleOffset) / holePitch) + 1 : floor((height - topReserve - face3FirstHoleOffset) / holePitch) + 1 + floor((height - topReserve - (face3FirstHoleOffset + holePitch / 2)) / holePitch) + 1",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face4HoleCount": {
+      "label": "面4孔数量",
+      "type": "integer",
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": false,
+      "editableInTemplate": false,
+      "formula": "face4HoleMode == 'none' ? 0 : floor((height - topReserve - face4FirstHoleOffset) / holePitch) + 1",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "developedBlankWidth": {
+      "label": "展开料宽",
+      "type": "number",
+      "unit": "mm",
+      "source": "computed",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "formula": "computed from section straight lengths, arc lengths, thickness, neutralBendRadius, and default bend allowance",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "face4Width": {
+      "label": "?4??",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "default": 15,
+      "min": 0,
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    }
+  },
+  "defaultParameters": {
+    "topReserve": 0,
+    "sectionHeight": 100,
+    "sectionWidth": 70,
+    "openingWidth": 50,
+    "face3Width": 35,
+    "face5LipWidth": 5,
+    "face12HoleCenterSpacing": 60,
+    "face3HoleEdgeOffset": 17.5,
+    "face4HoleOpeningOffset": 7.5,
+    "holePitch": 75,
+    "roundHoleDiameter": 11,
+    "diamondHoleHeight": 20,
+    "diamondHoleMiddleWidth": 12,
+    "diamondHoleEndWidth": 8,
+    "trapezoidHoleTopWidth": 12,
+    "trapezoidHoleBottomWidth": 10,
+    "trapezoidHoleHeight": 14,
+    "trapezoidHoleStraightHeight": 10,
+    "face12FirstHoleOffset": 20.5,
+    "face3FirstHoleOffset": 35,
+    "face4FirstHoleOffset": 18,
+    "face12HoleMode": "round_diamond_alternating",
+    "face3HoleMode": "trapezoid_round_alternating",
+    "face4HoleMode": "all_round",
+    "face4Width": 15
+  },
+  "materialBinding": {
+    "source": "materialLibrary",
+    "required": true,
+    "lookupBy": "materialId",
+    "readFields": [
+      "category",
+      "rawWidth",
+      "materialGrade",
+      "thickness",
+      "neutralBendRadius",
+      "yieldStrength",
+      "tensileStrength",
+      "elasticModulus",
+      "poissonRatio",
+      "density",
+      "surfaceTreatment"
+    ],
+    "rules": [
+      {
+        "id": "material-required",
+        "message": "零部件实例必须绑定材料库记录。"
+      },
+      {
+        "id": "material-controls-thickness-and-bend",
+        "message": "材料厚度和折弯中性层半径只能从材料库读取，不在实例中手动编辑。"
+      }
+    ]
+  },
+  "validationRules": [
+    {
+      "id": "height-positive",
+      "type": "range",
+      "parameter": "height",
+      "minExclusive": 0,
+      "message": "立柱高度必须大于 0。"
+    },
+    {
+      "id": "face5-width-range",
+      "type": "range",
+      "parameter": "face5LipWidth",
+      "min": 0,
+      "max": 8,
+      "message": "面5卷边宽度必须在 0-8 mm 范围内。"
+    },
+    {
+      "id": "face3-face4-width-sum",
+      "type": "computed",
+      "expression": "face3Width + face4Width < sectionWidth",
+      "message": "?3????4????????????"
+    },
+    {
+      "id": "top-reserve-non-negative",
+      "type": "range",
+      "parameter": "topReserve",
+      "min": 0,
+      "message": "顶部预留长度不能为负。"
+    },
+    {
+      "id": "face12-mode-no-none",
+      "type": "enum",
+      "parameter": "face12HoleMode",
+      "allowed": [
+        "all_diamond",
+        "round_diamond_alternating"
+      ],
+      "message": "面1/面2无不开孔情况。"
+    },
+    {
+      "id": "face3-mode",
+      "type": "enum",
+      "parameter": "face3HoleMode",
+      "allowed": [
+        "none",
+        "all_round",
+        "trapezoid_round_alternating"
+      ],
+      "message": "面3仅支持不开孔、全部圆孔、梯形孔和圆孔交替。"
+    },
+    {
+      "id": "face4-mode",
+      "type": "enum",
+      "parameter": "face4HoleMode",
+      "allowed": [
+        "none",
+        "all_round"
+      ],
+      "message": "面4仅支持不开孔或全部圆孔。"
+    },
+    {
+      "id": "industry-default-clearance",
+      "type": "industryDefault",
+      "parameters": [
+        "minimumHoleEdgeDistance",
+        "minimumHoleToBendLineDistance",
+        "cutAllowance"
+      ],
+      "message": "孔边最小边距、孔到折弯线最小距离、切断余量未显式配置时采用行业默认数值。"
+    },
+    {
+      "id": "hole-count-non-negative",
+      "type": "computed",
+      "expression": "height >= max(face12FirstHoleOffset, face3HoleMode == 'none' ? 0 : face3FirstHoleOffset, face4HoleMode == 'none' ? 0 : face4FirstHoleOffset)",
+      "message": "立柱高度需满足至少可放置启用孔列的首孔。"
+    }
+  ],
+  "geometryRules": {
+    "coordinateSystem": {
+      "heightAxis": "Z",
+      "sectionPlane": "X-Y"
+    },
+    "sectionProfile": {
+      "type": "open_omega",
+      "formedBy": "cold_formed_thin_walled_steel",
+      "surfaceModel": "constant_thickness",
+      "arcRule": "inner and outer arcs share the same center",
+      "bendAllowance": "industry_default",
+      "faces": [
+        {
+          "faceId": "face1",
+          "role": "upper-right-web-main-hole-face",
+          "symmetricWith": "face2"
+        },
+        {
+          "faceId": "face2",
+          "role": "lower-right-web-main-hole-face",
+          "symmetricWith": "face1"
+        },
+        {
+          "faceId": "face3",
+          "role": "horizontal-side-connection-face",
+          "count": 2
+        },
+        {
+          "faceId": "face4",
+          "role": "opening-side-inner-return-face",
+          "count": 2,
+          "widthParameter": "face4Width"
+        },
+        {
+          "faceId": "face5",
+          "role": "opening-lip",
+          "widthParameter": "face5LipWidth",
+          "zeroWidthBehavior": "no lip at opening"
+        }
+      ],
+      "generationOrder": [
+        "resolve material binding",
+        "build folded omega section",
+        "extrude along Z by height",
+        "apply enabled hole systems on face1, face2, face3, face4",
+        "compute interfaces and drawing metadata"
+      ]
+    },
+    "templateLibraryExportPolicy": {
+      "exportsStep": false,
+      "exportsGlb": false,
+      "exportsDxf": false,
+      "note": "模板库本身不导出 STEP/GLB/DXF；STEP/GLB/DXF 由零部件实例生成。"
+    }
+  },
+  "holeRules": {
+    "global": {
+      "pitchParameter": "holePitch",
+      "roundHoleDiameterParameter": "roundHoleDiameter",
+      "topReserveParameter": "topReserve",
+      "countRule": "floor((height - topReserve - firstHoleOffset) / holePitch) + 1",
+      "truncateRule": "keep bottom datum and truncate at top when height is insufficient",
+      "minimumEdgeDistance": "industry_default",
+      "minimumHoleToBendLineDistance": "industry_default",
+      "noHoleAcrossBendArc": true
+    },
+    "face1Face2": {
+      "faces": [
+        "face1",
+        "face2"
+      ],
+      "modeParameter": "face12HoleMode",
+      "allowedModes": [
+        "all_diamond",
+        "round_diamond_alternating"
+      ],
+      "noHoleModeAllowed": false,
+      "firstHoleOffsetParameter": "face12FirstHoleOffset",
+      "centerSpacingParameter": "face12HoleCenterSpacing",
+      "alternatingRule": {
+        "mode": "round_diamond_alternating",
+        "firstHoleFromBottom": "round",
+        "sameTypePitch": "holePitch",
+        "phaseOffset": "holePitch / 2",
+        "note": "圆孔序列和菱形孔序列各自保持 holePitch，菱形孔位于相邻圆孔中心中间。"
+      },
+      "diamondHole": {
+        "heightParameter": "diamondHoleHeight",
+        "middleWidthParameter": "diamondHoleMiddleWidth",
+        "endWidthParameter": "diamondHoleEndWidth"
+      },
+      "diamondPositionRule": "all_diamond uses face12FirstHoleOffset as diamond center; round_diamond_alternating places each diamond midway between adjacent round-hole centers."
+    },
+    "face3": {
+      "faces": [
+        "face3_top",
+        "face3_bottom"
+      ],
+      "modeParameter": "face3HoleMode",
+      "allowedModes": [
+        "none",
+        "all_round",
+        "trapezoid_round_alternating"
+      ],
+      "firstHoleOffsetParameter": "face3FirstHoleOffset",
+      "edgeOffsetParameter": "face3HoleEdgeOffset",
+      "alternatingRule": {
+        "mode": "trapezoid_round_alternating",
+        "firstHoleFromBottom": "trapezoid",
+        "sameTypePitch": "holePitch",
+        "phaseOffset": "holePitch / 2",
+        "note": "梯形孔序列和圆孔序列各自保持 holePitch，圆孔位于相邻梯形孔中心中间。"
+      },
+      "trapezoidHole": {
+        "topWidthParameter": "trapezoidHoleTopWidth",
+        "bottomWidthParameter": "trapezoidHoleBottomWidth",
+        "heightParameter": "trapezoidHoleHeight",
+        "straightHeightParameter": "trapezoidHoleStraightHeight"
+      }
+    },
+    "face4": {
+      "faces": [
+        "face4_top",
+        "face4_bottom"
+      ],
+      "modeParameter": "face4HoleMode",
+      "allowedModes": [
+        "none",
+        "all_round"
+      ],
+      "firstHoleOffsetParameter": "face4FirstHoleOffset",
+      "openingEdgeOffsetParameter": "face4HoleOpeningOffset",
+      "openingEdgeOffsetDefaultRule": "default is the centerline of face4 straight segment"
+    }
+  },
+  "interfaceRules": {
+    "outputs": [
+      "faceId",
+      "holeIndex",
+      "holeType",
+      "holeCenter",
+      "holeNormal",
+      "holeSize",
+      "pitch",
+      "connectionDirection"
+    ],
+    "interfaces": [
+      {
+        "interfaceId": "face12-main-mounting",
+        "faces": [
+          "face1",
+          "face2"
+        ],
+        "usage": [
+          "beam-hook",
+          "load-bearing-connector",
+          "front-accessory"
+        ],
+        "holeModes": [
+          "all_diamond",
+          "round_diamond_alternating"
+        ]
+      },
+      {
+        "interfaceId": "face3-side-connection",
+        "faces": [
+          "face3_top",
+          "face3_bottom"
+        ],
+        "usage": [
+          "side-brace",
+          "cross-brace",
+          "depth-member"
+        ],
+        "holeModes": [
+          "none",
+          "all_round",
+          "trapezoid_round_alternating"
+        ]
+      },
+      {
+        "interfaceId": "face4-opening-side-connection",
+        "faces": [
+          "face4_top",
+          "face4_bottom"
+        ],
+        "usage": [
+          "auxiliary-connector",
+          "inner-accessory"
+        ],
+        "holeModes": [
+          "none",
+          "all_round"
+        ]
+      },
+      {
+        "interfaceId": "bottom-connection",
+        "usage": [
+          "base-plate",
+          "foot-plate"
+        ],
+        "datum": "bottom plane plus enabled first-hole positions"
+      },
+      {
+        "interfaceId": "top-connection",
+        "usage": [
+          "extension-piece",
+          "top-brace",
+          "cap"
+        ],
+        "datum": "top plane plus computed last-hole positions"
+      }
+    ]
+  },
+  "drawingRules": {
+    "requiredViews": [
+      {
+        "viewId": "section",
+        "name": "截面图",
+        "annotations": [
+          "section outline",
+          "thickness",
+          "neutral bend radius",
+          "face1-face5 labels",
+          "hole center lines"
+        ]
+      },
+      {
+        "viewId": "xz",
+        "name": "XZ 面侧视图",
+        "annotations": [
+          "face1/face2 holes",
+          "face4 holes",
+          "pitch",
+          "first-hole offsets",
+          "top reserve",
+          "alternating diamond midway rule"
+        ]
+      },
+      {
+        "viewId": "yz",
+        "name": "YZ 面侧视图",
+        "annotations": [
+          "face3 holes",
+          "trapezoid/round rules",
+          "pitch",
+          "first-hole offset",
+          "top reserve"
+        ]
+      },
+      {
+        "viewId": "hole-details",
+        "name": "孔型详图",
+        "annotations": [
+          "round hole diameter",
+          "diamond hole size",
+          "trapezoid hole size"
+        ]
+      },
+      {
+        "viewId": "perspective",
+        "name": "三维透视图",
+        "annotations": [
+          "overall form",
+          "opening direction",
+          "hole faces",
+          "assembly direction"
+        ]
+      },
+      {
+        "viewId": "flat-pattern",
+        "name": "展开图",
+        "annotations": [
+          "developed blank width",
+          "bend lines",
+          "flat hole positions"
+        ]
+      }
+    ],
+    "notes": [
+      "material",
+      "thickness",
+      "surface treatment",
+      "height",
+      "tolerance",
+      "inspection requirements"
+    ]
+  },
+  "generator": {
+    "type": "python",
+    "entry": "generator.py",
+    "function": "generate",
+    "templateLibraryExports": [],
+    "instanceExports": [
+      "STEP",
+      "GLB",
+      "DXF"
+    ],
+    "notes": "模板库本身不导出 STEP/GLB/DXF；零部件实例生成时按需要导出。"
+  },
+  "previewRules": {
+    "templatePreview": {
+      "enabled": true,
+      "mode": "lightweight-parametric-preview",
+      "usesDefaultParameters": true,
+      "exportArtifacts": false
+    },
+    "instancePreview": {
+      "enabled": true,
+      "mode": "generated-instance-preview",
+      "canShowHoleSystems": true,
+      "canShowInterfaces": true
+    },
+    "display": {
+      "showCoordinateAxes": true,
+      "showFaceLabels": true,
+      "showHoleCenterLines": true,
+      "showInterfaceMarkers": true
+    }
+  },
+  "instanceParameterPolicy": {
+    "assemblyVariableParameters": [
+      "height"
+    ],
+    "lockedGeometryParameters": [
+      "topReserve",
+      "sectionHeight",
+      "sectionWidth",
+      "openingWidth",
+      "face3Width",
+      "face4Width",
+      "face5LipWidth",
+      "face12HoleCenterSpacing",
+      "face3HoleEdgeOffset",
+      "face4HoleOpeningOffset",
+      "holePitch",
+      "roundHoleDiameter",
+      "diamondHoleHeight",
+      "diamondHoleMiddleWidth",
+      "diamondHoleEndWidth",
+      "trapezoidHoleTopWidth",
+      "trapezoidHoleBottomWidth",
+      "trapezoidHoleHeight",
+      "trapezoidHoleStraightHeight",
+      "face12FirstHoleOffset",
+      "face3FirstHoleOffset",
+      "face4FirstHoleOffset",
+      "face12HoleMode",
+      "face3HoleMode",
+      "face4HoleMode",
+      "developedBlankWidth",
+      "face12HoleCount",
+      "face3HoleCount",
+      "face4HoleCount"
+    ],
+    "note": "?????????????????????????????????????????"
+  }
+}

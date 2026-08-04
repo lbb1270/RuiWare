@@ -1,0 +1,28 @@
+{
+  "materialId": "TEST-STRIP-125-1.5-Q235",
+  "materialName": "Q235 冷弯带钢 125×1.5",
+  "materialCategory": "cold-formed-steel",
+  "materialType": "strip-steel",
+  "width": 125,
+  "widthUnit": "mm",
+  "thickness": 1.5,
+  "thicknessUnit": "mm",
+  "materialGrade": "Q235",
+  "materialStandard": "GB/T 700",
+  "surfaceTreatment": "none",
+  "length": 6000,
+  "lengthUnit": "mm",
+  "profileStandard": "TEST-COLD-FORMED-CHANNEL-STANDARD",
+  "profileStandardData": {
+    "bendRadiusRule": "test default: outerRadius = 2 × wallThickness; innerRadius = outerRadius - wallThickness",
+    "outerRadius": 3.0,
+    "innerRadius": 1.5,
+    "radiusUnit": "mm",
+    "isTestAssumption": true
+  },
+  "density": 7850,
+  "densityUnit": "kg/m3",
+  "source": "materialDatabase",
+  "status": "active",
+  "testData": true
+}

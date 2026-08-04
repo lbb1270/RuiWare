@@ -1,0 +1,25 @@
+{
+  "id": "TEST-BEAM-3000",
+  "code": "TEST-BEAM-3000",
+  "name": "测试矩管横梁 3000",
+  "category": "横梁",
+  "subCategory": "矩管横梁",
+  "sectionShape": "rectangular-tube",
+  "status": "测试件",
+  "updatedAt": "2026-07-11T00:00:00+08:00",
+  "partTemplateId": "tpl-002",
+  "partTemplateName": "矩管梁模板",
+  "parameters": {
+    "length": 3000,
+    "sectionHeight": 40,
+    "sectionWidth": 25,
+    "wallThickness": 1.5,
+    "materialGrade": "Q235"
+  },
+  "assets": {
+    "glb": "/component-template/test-part-instances/TEST-BEAM-3000/model.glb",
+    "interfaces": "/component-template/test-part-instances/TEST-BEAM-3000/interfaces.json",
+    "instance": "/component-template/test-part-instances/TEST-BEAM-3000/instance.json"
+  },
+  "source": "component-template-local"
+}

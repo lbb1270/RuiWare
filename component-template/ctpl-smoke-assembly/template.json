@@ -1,0 +1,109 @@
+{
+  "templateId": "ctpl-smoke-assembly",
+  "templateName": "烟测-矩管梁柱抓组件",
+  "componentType": "rack-beam-assembly",
+  "status": "设计中",
+  "version": "0.1.0",
+  "parameters": [
+    {
+      "key": "beamLength",
+      "label": "横梁长度",
+      "type": "number",
+      "defaultValue": 1200,
+      "unit": "mm"
+    },
+    {
+      "key": "hookLength",
+      "label": "柱抓长度",
+      "type": "number",
+      "defaultValue": 120,
+      "unit": "mm"
+    }
+  ],
+  "partSlots": [
+    {
+      "slotId": "beam_body",
+      "slotName": "矩管梁主体",
+      "partTemplateId": "tpl-002",
+      "drivenParams": {
+        "length": "beamLength"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "assets": {
+        "glb": "../../part-templates/rectangular-tube-beam/examples/output-default.glb",
+        "interfaces": "../../part-templates/rectangular-tube-beam/examples/interfaces-default.json"
+      }
+    },
+    {
+      "slotId": "left_hook",
+      "slotName": "左柱抓",
+      "partTemplateId": "tpl-004",
+      "drivenParams": {
+        "length": "hookLength"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          "-hookLength / 2"
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "assets": {
+        "glb": "../../part-templates/beam-hook/examples/output-default.glb",
+        "interfaces": "../../part-templates/beam-hook/examples/interfaces-default.json"
+      }
+    },
+    {
+      "slotId": "right_hook",
+      "slotName": "右柱抓",
+      "partTemplateId": "tpl-004",
+      "drivenParams": {
+        "length": "hookLength"
+      },
+      "transform": {
+        "position": [
+          "beamLength",
+          0,
+          "-hookLength / 2"
+        ],
+        "rotation": [
+          0,
+          0,
+          180
+        ]
+      },
+      "assets": {
+        "glb": "../../part-templates/beam-hook/examples/output-default.glb",
+        "interfaces": "../../part-templates/beam-hook/examples/interfaces-default.json"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "type": "weld-mate",
+      "from": "beam_body.left_end",
+      "to": "left_hook.faceB_outer_plane"
+    },
+    {
+      "type": "weld-mate",
+      "from": "beam_body.right_end",
+      "to": "right_hook.faceB_outer_plane"
+    }
+  ]
+}

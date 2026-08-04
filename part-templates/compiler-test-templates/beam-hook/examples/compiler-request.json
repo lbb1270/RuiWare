@@ -1,0 +1,6 @@
+{
+  "instanceId": "compiler-beam-hook-default",
+  "templateId": "beam-hook",
+  "parameters": {"length": 120},
+  "material": {"materialId": "MAT-FSP-Q235-3.0-GI-1200", "materialRevision": "test-1", "stockLength": 1200, "thickness": 3, "materialGrade": "Q235"}
+}

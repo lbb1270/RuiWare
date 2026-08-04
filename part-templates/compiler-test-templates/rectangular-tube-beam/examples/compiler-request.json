@@ -1,0 +1,6 @@
+{
+  "instanceId": "compiler-rhs-default",
+  "templateId": "rectangular-tube-beam",
+  "parameters": {"length": 3000},
+  "material": {"materialId": "TEST-RHS-6000-40-25-1.5-Q235", "materialRevision": "test-1", "stockLength": 6000, "sectionHeight": 40, "sectionWidth": 25, "wallThickness": 1.5, "materialGrade": "Q235"}
+}

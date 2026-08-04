@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "0.1.0",
+  "templateId": "c-shaped-brace",
+  "templateVersion": "0.6.0",
+  "instanceId": "studio-c-shaped-brace-20260712152200",
+  "materialId": "TEST-STRIP-125-1.5-Q235",
+  "checkedAt": "2026-07-12T07:22:01.406110+00:00",
+  "status": "passed",
+  "modelGenerated": true,
+  "summary": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0
+  },
+  "computed": {
+    "innerHeight": 37.0,
+    "flangeClearWidth": 28.5,
+    "lipClearHeight": 3.5,
+    "outerRadius": 3.0,
+    "innerRadius": 1.5,
+    "neutralBendRadius": 2.25,
+    "developedLength": 112.83442360233099,
+    "holePitch": 2960.0
+  },
+  "checks": [
+    {
+      "id": "template-id-match",
+      "status": "passed",
+      "message": "实例 templateId 与模板一致。",
+      "source": "generator",
+      "details": {
+        "templateId": "c-shaped-brace",
+        "instanceTemplateId": "c-shaped-brace"
+      }
+    },
+    {
+      "id": "material-id-match",
+      "status": "passed",
+      "message": "实例已绑定有效材料库记录。",
+      "source": "template.materialBinding",
+      "details": {
+        "materialId": "TEST-STRIP-125-1.5-Q235",
+        "instanceMaterialId": "TEST-STRIP-125-1.5-Q235"
+      }
+    },
+    {
+      "id": "numeric-parameters",
+      "status": "passed",
+      "message": "所有几何与孔位数值参数均有效。",
+      "source": "generator",
+      "details": {
+        "invalidParameters": []
+      }
+    },
+    {
+      "id": "length-min",
+      "status": "passed",
+      "message": "length 通过模板范围校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "length",
+        "value": 3000,
+        "rule": {
+          "id": "length-min",
+          "type": "range",
+          "parameter": "length",
+          "min": 800,
+          "message": "杆件长度必须 ≥ 800 mm。"
+        }
+      }
+    },
+    {
+      "id": "length-max",
+      "status": "passed",
+      "message": "计算表达式 'length <= stockLength' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "length <= stockLength",
+        "rule": {
+          "id": "length-max",
+          "type": "computed",
+          "expression": "length <= stockLength",
+          "message": "杆件长度不能超过原料定尺长度。"
+        }
+      }
+    },
+    {
+      "id": "section-height-range",
+      "status": "passed",
+      "message": "sectionHeight 通过模板范围校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "sectionHeight",
+        "value": 40,
+        "rule": {
+          "id": "section-height-range",
+          "type": "range",
+          "parameter": "sectionHeight",
+          "min": 30,
+          "max": 120,
+          "message": "截面外高必须在 30~120 mm 范围内。"
+        }
+      }
+    },
+    {
+      "id": "section-height-vs-thickness",
+      "status": "passed",
+      "message": "计算表达式 'sectionHeight > 2 * wallThickness' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "sectionHeight > 2 * wallThickness",
+        "rule": {
+          "id": "section-height-vs-thickness",
+          "type": "computed",
+          "expression": "sectionHeight > 2 * wallThickness",
+          "message": "截面外高必须大于两倍壁厚（腹板内高须 > 0）。"
+        }
+      }
+    },
+    {
+      "id": "flange-width-range",
+      "status": "passed",
+      "message": "flangeWidth 通过模板范围校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "flangeWidth",
+        "value": 30,
+        "rule": {
+          "id": "flange-width-range",
+          "type": "range",
+          "parameter": "flangeWidth",
+          "min": 15,
+          "max": 80,
+          "message": "翼缘外宽必须在 15~80 mm 范围内。"
+        }
+      }
+    },
+    {
+      "id": "flange-width-vs-thickness",
+      "status": "passed",
+      "message": "计算表达式 'flangeWidth > wallThickness' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "flangeWidth > wallThickness",
+        "rule": {
+          "id": "flange-width-vs-thickness",
+          "type": "computed",
+          "expression": "flangeWidth > wallThickness",
+          "message": "翼缘外宽必须大于壁厚（翼缘净宽须 > 0）。"
+        }
+      }
+    },
+    {
+      "id": "lip-height-range",
+      "status": "passed",
+      "message": "lipHeight 通过模板范围校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "lipHeight",
+        "value": 5,
+        "rule": {
+          "id": "lip-height-range",
+          "type": "range",
+          "parameter": "lipHeight",
+          "min": 0,
+          "max": 20,
+          "message": "卷边高度必须在 0~20 mm 范围内（0表示无卷边）。"
+        }
+      }
+    },
+    {
+      "id": "lip-height-vs-flange",
+      "status": "passed",
+      "message": "计算表达式 'lipHeight < flangeWidth - wallThickness' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "lipHeight < flangeWidth - wallThickness",
+        "rule": {
+          "id": "lip-height-vs-flange",
+          "type": "computed",
+          "expression": "lipHeight < flangeWidth - wallThickness",
+          "message": "卷边高度不能超过翼缘内宽。"
+        }
+      }
+    },
+    {
+      "id": "outer-radius-positive",
+      "status": "passed",
+      "message": "计算表达式 'outerRadius > 0' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "outerRadius > 0",
+        "rule": {
+          "id": "outer-radius-positive",
+          "type": "computed",
+          "expression": "outerRadius > 0",
+          "message": "外圆角半径必须 > 0。"
+        }
+      }
+    },
+    {
+      "id": "wall-thickness-positive",
+      "status": "passed",
+      "message": "计算表达式 'wallThickness > 0' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "wallThickness > 0",
+        "rule": {
+          "id": "wall-thickness-positive",
+          "type": "computed",
+          "expression": "wallThickness > 0",
+          "message": "壁厚必须 > 0。"
+        }
+      }
+    },
+    {
+      "id": "hole-diameter-range",
+      "status": "passed",
+      "message": "holeDiameter 通过模板范围校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "holeDiameter",
+        "value": 12,
+        "rule": {
+          "id": "hole-diameter-range",
+          "type": "range",
+          "parameter": "holeDiameter",
+          "min": 5,
+          "max": 30,
+          "message": "安装孔直径必须在 5~30 mm 范围内。"
+        }
+      }
+    },
+    {
+      "id": "hole-diameter-vs-web",
+      "status": "passed",
+      "message": "计算表达式 'holeDiameter < innerHeight' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "holeDiameter < innerHeight",
+        "rule": {
+          "id": "hole-diameter-vs-web",
+          "type": "computed",
+          "expression": "holeDiameter < innerHeight",
+          "message": "安装孔直径必须小于腹板内高。"
+        }
+      }
+    },
+    {
+      "id": "hole-diameter-vs-thickness",
+      "status": "passed",
+      "message": "计算表达式 'holeDiameter > wallThickness' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "holeDiameter > wallThickness",
+        "rule": {
+          "id": "hole-diameter-vs-thickness",
+          "type": "computed",
+          "expression": "holeDiameter > wallThickness",
+          "message": "安装孔直径必须大于壁厚。"
+        }
+      }
+    },
+    {
+      "id": "hole-edge-distance-min",
+      "status": "passed",
+      "message": "计算表达式 'holeEdgeDistance >= holeDiameter / 2' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "holeEdgeDistance >= holeDiameter / 2",
+        "rule": {
+          "id": "hole-edge-distance-min",
+          "type": "computed",
+          "expression": "holeEdgeDistance >= holeDiameter / 2",
+          "message": "安装孔端距不得小于孔径的1/2。"
+        }
+      }
+    },
+    {
+      "id": "hole-pitch-positive",
+      "status": "passed",
+      "message": "计算表达式 'holePitch > holeDiameter' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "holePitch > holeDiameter",
+        "rule": {
+          "id": "hole-pitch-positive",
+          "type": "computed",
+          "expression": "holePitch > holeDiameter",
+          "message": "两端孔中心距必须大于孔径（两孔不重叠）。"
+        }
+      }
+    },
+    {
+      "id": "developed-length-vs-strip",
+      "status": "passed",
+      "message": "计算表达式 'developedLength <= materialStripWidth' 通过校验。",
+      "source": "template.validationRules",
+      "details": {
+        "expression": "developedLength <= materialStripWidth",
+        "rule": {
+          "id": "developed-length-vs-strip",
+          "type": "computed",
+          "expression": "developedLength <= materialStripWidth",
+          "message": "截面展开长度（含卷边和圆角）不能超过原料带钢宽度。"
+        }
+      }
+    },
+    {
+      "id": "material-category-strip",
+      "status": "passed",
+      "message": "原料必须是钢带（cold-rolled-strip）。",
+      "source": "template.materialBinding.rules",
+      "details": {
+        "rule": {
+          "id": "material-category-strip",
+          "message": "原料必须是钢带（cold-rolled-strip）。",
+          "check": "materialType === 'strip-steel'"
+        }
+      }
+    },
+    {
+      "id": "profile-standard-data",
+      "status": "passed",
+      "message": "原料profileStandardData须包含外圆角数据。",
+      "source": "template.materialBinding.rules",
+      "details": {
+        "rule": {
+          "id": "profile-standard-data",
+          "message": "原料profileStandardData须包含外圆角数据。",
+          "check": "profileStandardData !== null"
+        }
+      }
+    },
+    {
+      "id": "radius-consistency",
+      "status": "passed",
+      "message": "内圆角半径必须 ≥ 0。",
+      "source": "template.materialBinding.rules",
+      "details": {
+        "rule": {
+          "id": "radius-consistency",
+          "message": "内圆角半径必须 ≥ 0。",
+          "check": "innerRadius >= 0"
+        }
+      }
+    },
+    {
+      "id": "neutral-radius-positive",
+      "status": "passed",
+      "message": "中性层弯曲半径必须 > 0。",
+      "source": "template.materialBinding.rules",
+      "details": {
+        "rule": {
+          "id": "neutral-radius-positive",
+          "message": "中性层弯曲半径必须 > 0。",
+          "check": "neutralBendRadius > 0"
+        }
+      }
+    }
+  ],
+  "assets": {
+    "step": "G:\\2026年科研\\货架项目开发\\RuiWare\\part-templates\\c-shaped-brace\\examples\\studio-output.step",
+    "glb": "G:\\2026年科研\\货架项目开发\\RuiWare\\part-templates\\c-shaped-brace\\examples\\studio-output.glb"
+  }
+}

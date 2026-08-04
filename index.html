@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>打开 RuiWare</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+        background: #f3f6f8;
+        color: #18323d;
+      }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      main {
+        width: min(560px, 100%);
+        padding: 36px;
+        border: 1px solid #d8e3e7;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 18px 50px rgba(25, 55, 65, .12);
+      }
+      h1 { margin: 0 0 12px; font-size: 28px; }
+      p { line-height: 1.75; color: #526a73; }
+      .status { padding: 12px 14px; border-radius: 10px; background: #edf7f4; color: #176b58; }
+      .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+      a {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 18px;
+        border-radius: 9px;
+        background: #176b58;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a.secondary { background: #eaf0f2; color: #284650; }
+      code { color: #176b58; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>RuiWare 平台</h1>
+      <p id="status" class="status">正在检测本机 RuiWare 服务……</p>
+      <p id="help" hidden>
+        服务尚未启动。请双击本目录中的 <code>启动RuiWare.bat</code>；
+        首次使用请先按《安装与运行说明.md》安装运行环境。
+      </p>
+      <div class="actions">
+        <a href="http://127.0.0.1:4188/">重新打开平台</a>
+        <a class="secondary" href="./启动RuiWare.bat">启动 RuiWare</a>
+      </div>
+    </main>
+    <script>
+      const platformUrl = "http://127.0.0.1:4188/";
+      fetch(platformUrl, {mode: "no-cors", cache: "no-store"})
+        .then(() => window.location.replace(platformUrl))
+        .catch(() => {
+          document.querySelector("#status").textContent = "RuiWare 服务尚未启动";
+          document.querySelector("#help").hidden = false;
+        });
+    </script>
+  </body>
+</html>

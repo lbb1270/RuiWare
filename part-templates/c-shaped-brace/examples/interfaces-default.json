@@ -1,0 +1,270 @@
+{
+  "templateId": "c-shaped-brace",
+  "instanceId": "c-shaped-brace-default-instance",
+  "templateVersion": "0.2.0",
+  "coordinateSystem": {
+    "space": "part-local",
+    "origin": "start-end-face-center",
+    "lengthAxis": "X",
+    "widthAxis": "Y",
+    "heightAxis": "Z",
+    "unit": "mm"
+  },
+  "resolvedParameters": {
+    "length": 3000,
+    "sectionHeight": 40,
+    "flangeWidth": 30,
+    "wallThickness": 1.5,
+    "holeDiameter": 12,
+    "holeEdgeDistance": 20,
+    "holePitch": 2960,
+    "innerHeight": 37.0
+  },
+  "summary": {
+    "fixedInterfaceCount": 5,
+    "ruleInterfaceCount": 7,
+    "parameterizedInterfaceCount": 3,
+    "totalInterfaceCount": 15,
+    "note": "固定接口 5 个（端面×2 + 轴线×1 + 孔×2）；规则接口 7 个（纵向面×3 + 开口×1 + 长度分位×3）；参数化规则接口 3 个（比例/起始偏置/末端偏置）。参数化接口需外部传入 ruleParameter 才能求值。"
+  },
+  "interfaces": {
+    "fixedInterfaces": [
+      {
+        "id": "start_end",
+        "type": "end-face",
+        "featureType": "planar-face",
+        "position": [0, 0, 0],
+        "normal": [-1, 0, 0],
+        "compatibleWith": ["end-face", "datum-plane", "assembly-reference"],
+        "drivenBy": "template",
+        "datum": "X = 0",
+        "usage": ["length-datum", "end-mating", "assembly-reference"]
+      },
+      {
+        "id": "end_end",
+        "type": "end-face",
+        "featureType": "planar-face",
+        "position": [3000, 0, 0],
+        "normal": [1, 0, 0],
+        "compatibleWith": ["end-face", "datum-plane", "assembly-reference"],
+        "drivenBy": "template",
+        "datum": "X = 3000",
+        "usage": ["end-mating", "assembly-reference"]
+      },
+      {
+        "id": "brace_axis",
+        "type": "axis",
+        "featureType": "linear-axis",
+        "position": [0, 0, 0],
+        "normal": [1, 0, 0],
+        "compatibleWith": ["axis", "linear-axis", "alignment-reference"],
+        "drivenBy": "template",
+        "extent": [0, 3000],
+        "usage": ["alignment", "linear-pattern", "load-direction"]
+      },
+      {
+        "id": "start_hole",
+        "type": "cylindrical-hole",
+        "featureType": "cylindrical-hole",
+        "position": [20, 0, 0],
+        "normal": [0, 1, 0],
+        "compatibleWith": ["cylindrical-hole", "bolt-clearance", "fastener-mating"],
+        "drivenBy": "holeSystem",
+        "axis": [0, 1, 0],
+        "diameter": 12,
+        "datum": "through-web hole at X = 20, Z = 0",
+        "usage": ["fastener-mating", "bolt-clearance", "assembly-reference"]
+      },
+      {
+        "id": "end_hole",
+        "type": "cylindrical-hole",
+        "featureType": "cylindrical-hole",
+        "position": [2980, 0, 0],
+        "normal": [0, 1, 0],
+        "compatibleWith": ["cylindrical-hole", "bolt-clearance", "fastener-mating"],
+        "drivenBy": "holeSystem",
+        "axis": [0, 1, 0],
+        "diameter": 12,
+        "datum": "through-web hole at X = 2980, Z = 0",
+        "usage": ["fastener-mating", "bolt-clearance", "assembly-reference"]
+      }
+    ],
+    "ruleInterfaces": [
+      {
+        "id": "web_outer_face",
+        "type": "longitudinal-face",
+        "featureType": "planar-face",
+        "position": [0, 30, 0],
+        "normal": [0, 1, 0],
+        "compatibleWith": ["longitudinal-face", "support-face", "datum-plane"],
+        "drivenBy": "sectionParameter",
+        "drivingParameter": "flangeWidth",
+        "datum": "Y = 30",
+        "usage": ["support-face", "datum-plane"]
+      },
+      {
+        "id": "top_flange_face",
+        "type": "longitudinal-face",
+        "featureType": "planar-face",
+        "position": [0, 0, 20],
+        "normal": [0, 0, 1],
+        "compatibleWith": ["longitudinal-face", "support-face", "datum-plane"],
+        "drivenBy": "sectionParameter",
+        "drivingParameter": "sectionHeight",
+        "datum": "Z = 20",
+        "usage": ["support-face", "datum-plane"]
+      },
+      {
+        "id": "bottom_flange_face",
+        "type": "longitudinal-face",
+        "featureType": "planar-face",
+        "position": [0, 0, -20],
+        "normal": [0, 0, -1],
+        "compatibleWith": ["longitudinal-face", "support-face", "datum-plane"],
+        "drivenBy": "sectionParameter",
+        "drivingParameter": "sectionHeight",
+        "datum": "Z = -20",
+        "usage": ["support-face", "datum-plane"]
+      },
+      {
+        "id": "open_side",
+        "type": "opening",
+        "featureType": "opening-edge",
+        "position": [0, 0, 0],
+        "normal": [0, -1, 0],
+        "compatibleWith": ["opening", "assembly-clearance"],
+        "drivenBy": "template",
+        "datum": "Y = 0",
+        "usage": ["assembly-clearance", "orientation-reference"]
+      },
+      {
+        "id": "midpoint",
+        "type": "datum-plane",
+        "featureType": "planar-face",
+        "position": [1500, 0, 0],
+        "normal": [1, 0, 0],
+        "compatibleWith": ["datum-plane", "assembly-reference"],
+        "drivenBy": "lengthParameter",
+        "drivingParameter": "length",
+        "expression": "length / 2",
+        "usage": []
+      },
+      {
+        "id": "quarter_1",
+        "type": "datum-plane",
+        "featureType": "planar-face",
+        "position": [750, 0, 0],
+        "normal": [1, 0, 0],
+        "compatibleWith": ["datum-plane", "assembly-reference"],
+        "drivenBy": "lengthParameter",
+        "drivingParameter": "length",
+        "expression": "length / 4",
+        "usage": []
+      },
+      {
+        "id": "quarter_3",
+        "type": "datum-plane",
+        "featureType": "planar-face",
+        "position": [2250, 0, 0],
+        "normal": [1, 0, 0],
+        "compatibleWith": ["datum-plane", "assembly-reference"],
+        "drivenBy": "lengthParameter",
+        "drivingParameter": "length",
+        "expression": "3 * length / 4",
+        "usage": []
+      }
+    ],
+    "parameterizedRuleInterfaces": [
+      {
+        "id": "ratio_position",
+        "type": "parameterized-datum-plane",
+        "featureType": "planar-face",
+        "position": [null, 0, 0],
+        "normal": [1, 0, 0],
+        "compatibleWith": ["datum-plane", "assembly-reference"],
+        "drivenBy": "ruleParameter",
+        "ruleParameter": "ratio",
+        "parameterRange": { "min": 0, "max": 1 },
+        "expression": "ratio * length",
+        "resolvedAt": "runtime",
+        "note": "需外部传入 ratio（0~1）后求值 position[0] = ratio × length。"
+      },
+      {
+        "id": "start_offset",
+        "type": "parameterized-datum-plane",
+        "featureType": "planar-face",
+        "position": [null, 0, 0],
+        "normal": [1, 0, 0],
+        "compatibleWith": ["datum-plane", "assembly-reference"],
+        "drivenBy": "ruleParameter",
+        "ruleParameter": "startOffset",
+        "parameterRange": { "min": 0, "max": 3000 },
+        "expression": "startOffset",
+        "resolvedAt": "runtime",
+        "note": "需外部传入 startOffset（0~length）后求值 position[0] = startOffset。"
+      },
+      {
+        "id": "end_offset",
+        "type": "parameterized-datum-plane",
+        "featureType": "planar-face",
+        "position": [null, 0, 0],
+        "normal": [1, 0, 0],
+        "compatibleWith": ["datum-plane", "assembly-reference"],
+        "drivenBy": "ruleParameter",
+        "ruleParameter": "endOffset",
+        "parameterRange": { "min": 0, "max": 3000 },
+        "expression": "length - endOffset",
+        "resolvedAt": "runtime",
+        "note": "需外部传入 endOffset（0~length）后求值 position[0] = length - endOffset。"
+      }
+    ]
+  },
+  "drivingParameters": {
+    "description": "长度或孔距变化后，以下接口的位置会同步更新。接口数量不变，但坐标随参数重算。",
+    "length": {
+      "affects": ["end_end", "brace_axis", "end_hole", "midpoint", "quarter_1", "quarter_3", "start_offset", "end_offset"],
+      "recalcRule": "end_end.position[0] = length; brace_axis.extent[1] = length; end_hole.position[0] = length - holeEdgeDistance; midpoint.position[0] = length / 2; quarter_1.position[0] = length / 4; quarter_3.position[0] = 3 * length / 4; parameterizedRange.max = length"
+    },
+    "holeEdgeDistance": {
+      "affects": ["start_hole", "end_hole"],
+      "recalcRule": "start_hole.position[0] = holeEdgeDistance; end_hole.position[0] = length - holeEdgeDistance; holePitch = length - 2 * holeEdgeDistance"
+    },
+    "holeDiameter": {
+      "affects": ["start_hole", "end_hole"],
+      "recalcRule": "start_hole.diameter = holeDiameter; end_hole.diameter = holeDiameter"
+    },
+    "flangeWidth": {
+      "affects": ["web_outer_face"],
+      "recalcRule": "web_outer_face.position[1] = flangeWidth"
+    },
+    "sectionHeight": {
+      "affects": ["top_flange_face", "bottom_flange_face"],
+      "recalcRule": "top_flange_face.position[2] = sectionHeight / 2; bottom_flange_face.position[2] = -sectionHeight / 2"
+    }
+  },
+  "holeDerivedInterfaces": {
+    "description": "由 holeSystems 自动生成的孔接口；孔位由 xExpression 驱动，随参数变化。",
+    "holeSystemId": "end_mounting_holes",
+    "count": 2,
+    "axis": "Y",
+    "throughTarget": "web",
+    "interfaces": [
+      {
+        "id": "start_hole",
+        "xExpression": "holeEdgeDistance",
+        "resolvedX": 20,
+        "diameter": 12,
+        "position": [20, 0, 0],
+        "axis": [0, 1, 0]
+      },
+      {
+        "id": "end_hole",
+        "xExpression": "length - holeEdgeDistance",
+        "resolvedX": 2980,
+        "diameter": 12,
+        "position": [2980, 0, 0],
+        "axis": [0, 1, 0]
+      }
+    ]
+  }
+}

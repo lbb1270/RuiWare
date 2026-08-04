@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.2",
+  "interfaces": [
+    {
+      "id": "tubeAxis",
+      "type": "axis",
+      "origin": [0, 0, 0],
+      "axis": [1, 0, 0],
+      "usage": ["assembly-reference"]
+    }
+  ],
+  "patterns": [
+    {
+      "idPrefix": "connectionHole",
+      "type": "axis",
+      "count": 2,
+      "origin": [{"ref": "endOffset"}, 0, 0],
+      "axis": [0, 0, 1],
+      "step": [{"ref": "holeSpacing"}, 0, 0],
+      "usage": ["bolt-axis"]
+    }
+  ]
+}

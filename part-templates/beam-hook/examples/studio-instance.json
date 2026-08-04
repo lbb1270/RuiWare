@@ -1,0 +1,607 @@
+{
+  "instanceId": "studio-beam-hook-20260712161605",
+  "templateId": "beam-hook",
+  "templateVersion": "0.1.0",
+  "partName": "柱抓（默认实例）",
+  "materialId": "MAT-FSP-Q235-3.0-GI-1200",
+  "materialSnapshot": {
+    "thickness": 3.0,
+    "materialGrade": "Q235",
+    "materialCategory": "flat-steel-plate",
+    "stockLength": 1200,
+    "surfaceTreatment": "galvanized",
+    "neutralBendRadius": 4.5,
+    "yieldStrength": 235,
+    "density": 7850,
+    "materialId": "MAT-FSP-Q235-3.0-GI-1200"
+  },
+  "parameters": {
+    "length": 120,
+    "materialId": "",
+    "thickness": 3.0,
+    "materialGrade": "Q235",
+    "materialCategory": "flat-steel-plate",
+    "stockLength": 1200,
+    "surfaceTreatment": "galvanized",
+    "neutralBendRadius": 4.5,
+    "yieldStrength": 235,
+    "density": 7850,
+    "faceA_netWidth": 27,
+    "faceB_width": 55,
+    "bendAngle": 90,
+    "bendInnerRadiusFactor": 1.5,
+    "hookHoleCount": 2,
+    "hookHoleWidth": 15,
+    "hookHoleHeight": 20,
+    "hookHolePitch": 50,
+    "hookHoleBottomClearance": 45,
+    "hookHoleEdgeOffset": 12,
+    "roundHoleDiameter_A": 11,
+    "roundHoleBottomDist_A": 60,
+    "roundHoleCount_A": 1,
+    "faceB_holeMode": "none",
+    "roundHoleDiameter_B": 11,
+    "roundHoleCount_B": 0,
+    "oblongHoleLength_B": 25,
+    "oblongHoleWidth_B": 9,
+    "oblongHoleCount_B": 0,
+    "lengthAxis": "X"
+  },
+  "computedParameters": {
+    "faceA_totalWidth": 30.0,
+    "bendInnerRadius": 4.5,
+    "developedBlankWidth": 89.069,
+    "_meta": {
+      "faceA_totalWidth": {
+        "formula": "faceA_netWidth + thickness",
+        "trace": "27 + 3.0 = 30.0"
+      },
+      "bendInnerRadius": {
+        "formula": "bendInnerRadiusFactor * thickness",
+        "trace": "1.5 * 3.0 = 4.5"
+      },
+      "developedBlankWidth": {
+        "formula": "faceA_netWidth + faceB_width + bendAllowance(bendInnerRadius, thickness, neutralBendRadius)",
+        "trace": "27 + 55 + (pi/2)*4.5 (= 7.069) = 89.069",
+        "bendAllowance90deg": 7.069,
+        "kFactorAssumption": "neutral-axis radius supplied by material record (neutralBendRadius)"
+      }
+    }
+  },
+  "parameterStates": {
+    "length": {
+      "source": "user",
+      "editableInInstance": true,
+      "locked": false,
+      "origin": "default",
+      "overridden": false
+    },
+    "materialId": {
+      "source": "user",
+      "editableInInstance": true,
+      "locked": false,
+      "origin": "default",
+      "overridden": false
+    },
+    "thickness": {
+      "source": "material",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "material",
+      "overridden": false
+    },
+    "materialGrade": {
+      "source": "material",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "material",
+      "overridden": false
+    },
+    "materialCategory": {
+      "source": "material",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "material",
+      "overridden": false
+    },
+    "stockLength": {
+      "source": "material",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "material",
+      "overridden": false
+    },
+    "surfaceTreatment": {
+      "source": "material",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "material",
+      "overridden": false
+    },
+    "neutralBendRadius": {
+      "source": "material",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "material",
+      "overridden": false
+    },
+    "yieldStrength": {
+      "source": "material",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "material",
+      "overridden": false
+    },
+    "density": {
+      "source": "material",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "material",
+      "overridden": false
+    },
+    "faceA_netWidth": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "faceB_width": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "bendAngle": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "bendInnerRadiusFactor": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "hookHoleCount": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "hookHoleWidth": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "hookHoleHeight": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "hookHolePitch": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "hookHoleBottomClearance": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "hookHoleEdgeOffset": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "roundHoleDiameter_A": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "roundHoleBottomDist_A": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "roundHoleCount_A": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "faceB_holeMode": {
+      "source": "user",
+      "editableInInstance": true,
+      "locked": false,
+      "origin": "default",
+      "overridden": false
+    },
+    "roundHoleDiameter_B": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "roundHoleCount_B": {
+      "source": "user",
+      "editableInInstance": true,
+      "locked": false,
+      "origin": "default",
+      "overridden": false
+    },
+    "oblongHoleLength_B": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "oblongHoleWidth_B": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    },
+    "oblongHoleCount_B": {
+      "source": "user",
+      "editableInInstance": true,
+      "locked": false,
+      "origin": "default",
+      "overridden": false
+    },
+    "faceA_totalWidth": {
+      "source": "computed",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "computed",
+      "overridden": false
+    },
+    "bendInnerRadius": {
+      "source": "computed",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "computed",
+      "overridden": false
+    },
+    "developedBlankWidth": {
+      "source": "computed",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "computed",
+      "overridden": false
+    },
+    "lengthAxis": {
+      "source": "template",
+      "editableInInstance": false,
+      "locked": true,
+      "origin": "default",
+      "overridden": false
+    }
+  },
+  "interfaces": {
+    "coordinateSystem": {
+      "origin": "bend-inner-corner [0,0,0]",
+      "axes": {
+        "+X": "length / 轴向（底部 X=0，顶部 X=length）",
+        "+Y": "A 面净翼宽方向",
+        "+Z": "A 面板厚方向 / B 面翼宽方向"
+      },
+      "sectionPlane": "Y-Z",
+      "unit": "mm"
+    },
+    "fixedInterfaces": [
+      {
+        "interfaceId": "origin",
+        "interfaceType": "datum-point",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "datum": "A 面与 B 面折弯内圆角起点的内侧角点",
+        "usage": [
+          "global-origin",
+          "assembly-reference"
+        ]
+      },
+      {
+        "interfaceId": "faceA_inner_plane",
+        "interfaceType": "face-plane",
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "pointOnPlane": [
+          60.0,
+          13.5,
+          0
+        ],
+        "extent": {
+          "X": [
+            0,
+            120
+          ],
+          "Y": [
+            0,
+            27
+          ]
+        },
+        "datum": "A 面内侧面（朝向 B 面一侧），Z=0",
+        "usage": [
+          "beam-mating",
+          "hook-engagement",
+          "assembly-reference"
+        ]
+      },
+      {
+        "interfaceId": "faceB_inner_plane",
+        "interfaceType": "face-plane",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "pointOnPlane": [
+          60.0,
+          0,
+          27.5
+        ],
+        "extent": {
+          "X": [
+            0,
+            120
+          ],
+          "Z": [
+            0,
+            55
+          ]
+        },
+        "datum": "B 面内侧面（朝向 A 面一侧），Y=0",
+        "usage": [
+          "column-mating",
+          "mounting",
+          "assembly-reference"
+        ]
+      },
+      {
+        "interfaceId": "faceB_outer_plane",
+        "interfaceType": "face-plane",
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "pointOnPlane": [
+          60.0,
+          3.0,
+          27.5
+        ],
+        "extent": {
+          "X": [
+            0,
+            120
+          ],
+          "Z": [
+            0,
+            55
+          ]
+        },
+        "datum": "B 面外侧面（背向 A 面一侧），Y=3.0",
+        "usage": [
+          "installation-reference"
+        ]
+      },
+      {
+        "interfaceId": "bend_inner_edge",
+        "interfaceType": "edge-line",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          120,
+          0,
+          0
+        ],
+        "datum": "折弯内圆角与 A 面、B 面的交线（沿 X 轴）",
+        "usage": [
+          "bend-feature-line"
+        ]
+      },
+      {
+        "interfaceId": "length_axis",
+        "interfaceType": "axis",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "extent": {
+          "X": [
+            0,
+            120
+          ]
+        },
+        "usage": [
+          "alignment",
+          "linear-pattern"
+        ]
+      }
+    ],
+    "ruleInterfaces": {
+      "hookHole_centers": {
+        "face": "faceA",
+        "holeType": "rectangular",
+        "count": 2,
+        "centers": [
+          {
+            "index": 1,
+            "center": [
+              35.0,
+              12,
+              1.5
+            ],
+            "size": {
+              "width_Y": 15,
+              "height_X": 20,
+              "through_Z": 3.0
+            },
+            "label": "挂钩孔1"
+          },
+          {
+            "index": 2,
+            "center": [
+              85.0,
+              12,
+              1.5
+            ],
+            "size": {
+              "width_Y": 15,
+              "height_X": 20,
+              "through_Z": 3.0
+            },
+            "label": "挂钩孔2"
+          }
+        ],
+        "generationRule": "末孔上沿 X=hookHoleBottomClearance；向顶部按 hookHolePitch 递增；Y=hookHoleEdgeOffset"
+      },
+      "roundHole_A_centers": {
+        "face": "faceA",
+        "holeType": "circular",
+        "count": 1,
+        "centers": [
+          {
+            "index": 1,
+            "center": [
+              60,
+              13.5,
+              1.5
+            ],
+            "diameter": 11,
+            "through_Z": 3.0,
+            "label": "A面圆孔1"
+          }
+        ],
+        "generationRule": "中心 X=roundHoleBottomDist_A，位于两挂钩孔间空隙内；Y=faceA_netWidth/2 居中"
+      },
+      "roundHole_B_centers": {
+        "face": "faceB",
+        "holeType": "circular",
+        "count": 0,
+        "centers": [],
+        "reason": "faceB_holeMode=none，无 B 面圆孔"
+      },
+      "oblongHole_B_centers": {
+        "face": "faceB",
+        "holeType": "oblong",
+        "count": 0,
+        "centers": [],
+        "reason": "faceB_holeMode=none，无 B 面长圆孔"
+      }
+    }
+  },
+  "validation": {
+    "allPassed": true,
+    "rules": [
+      {
+        "id": "length-positive",
+        "type": "range",
+        "passed": true
+      },
+      {
+        "id": "length-within-stock",
+        "type": "computed",
+        "passed": true
+      },
+      {
+        "id": "thickness-positive",
+        "type": "range",
+        "passed": true
+      },
+      {
+        "id": "faceA-width-fits-holes",
+        "type": "computed",
+        "passed": true
+      },
+      {
+        "id": "faceB-width-fits-holes",
+        "type": "computed",
+        "passed": true
+      },
+      {
+        "id": "hook-holes-fit-in-length",
+        "type": "computed",
+        "passed": true
+      },
+      {
+        "id": "round-hole-a-in-gap",
+        "type": "computed",
+        "passed": true
+      },
+      {
+        "id": "bend-angle-valid",
+        "type": "computed",
+        "passed": true
+      },
+      {
+        "id": "material-category-flat-plate",
+        "type": "enum",
+        "passed": true
+      },
+      {
+        "id": "faceB-mode-valid",
+        "type": "enum",
+        "passed": true
+      },
+      {
+        "id": "oblong-holes-require-mode",
+        "type": "computed",
+        "passed": true
+      },
+      {
+        "id": "industry-default-clearance",
+        "type": "industryDefault",
+        "passed": true,
+        "note": "采用行业默认间隙值，未触发违例。"
+      }
+    ]
+  },
+  "assets": {
+    "step": null,
+    "glb": null,
+    "dxf": null,
+    "generated": false,
+    "note": "默认测试实例，本轮不生成 STEP/GLB/DXF；assets 在 generator.py 实现后由实例生成。"
+  },
+  "generatedAt": "2026-06-25"
+}

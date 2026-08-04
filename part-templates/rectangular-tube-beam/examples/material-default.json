@@ -1,0 +1,27 @@
+{
+  "materialId": "TEST-RHS-6000-40-25-1.5-Q235",
+  "materialName": "Q235 矩形管 6000×40×25×1.5",
+  "materialCategory": "rectangular-hollow-section",
+  "stockLength": 6000,
+  "stockLengthUnit": "mm",
+  "sectionHeight": 40,
+  "sectionWidth": 25,
+  "sectionSizeUnit": "mm",
+  "wallThickness": 1.5,
+  "wallThicknessUnit": "mm",
+  "materialGrade": "Q235",
+  "materialStandard": "GB/T 700",
+  "profileStandard": "TEST-RHS-PROFILE-STANDARD",
+  "profileStandardData": {
+    "cornerRadiusRule": "test default: outerRadius = 2 × wallThickness; innerRadius = outerRadius - wallThickness",
+    "outerRadius": 3.0,
+    "innerRadius": 1.5,
+    "radiusUnit": "mm",
+    "isTestAssumption": true
+  },
+  "density": 7850,
+  "densityUnit": "kg/m3",
+  "source": "materialDatabase",
+  "status": "active",
+  "testData": true
+}

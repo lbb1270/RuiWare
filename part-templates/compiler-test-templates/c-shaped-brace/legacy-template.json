@@ -1,0 +1,501 @@
+{
+  "templateId": "c-shaped-brace",
+  "templateName": "C型斜撑",
+  "materialCategory": "卷材",
+  "templateType": "structural_part",
+  "templateVersion": "0.6.0",
+  "updatedAt": "2026-06-24",
+  "applicableStandards": ["JG/T 137-2020", "GB/T 6728-2017"],
+  "parameterGroups": [
+    {
+      "groupId": "overall",
+      "groupName": "整体尺寸",
+      "parameterIds": ["length", "sectionHeight", "flangeWidth", "lipHeight"]
+    },
+    {
+      "groupId": "holes",
+      "groupName": "安装孔",
+      "parameterIds": ["holeDiameter", "holeEdgeDistance", "holeCount"]
+    },
+    {
+      "groupId": "material",
+      "groupName": "材料参数",
+      "parameterIds": [
+        "wallThickness",
+        "materialGrade",
+        "materialCategory",
+        "materialStripWidth",
+        "stockLength",
+        "profileStandard",
+        "surfaceTreatment",
+        "outerRadius",
+        "innerRadius",
+        "neutralBendRadius"
+      ]
+    },
+    {
+      "groupId": "derived",
+      "groupName": "派生参数",
+      "parameterIds": [
+        "innerHeight",
+        "flangeClearWidth",
+        "developedLength",
+        "holePitch",
+        "lipClearHeight"
+      ]
+    },
+    {
+      "groupId": "fixed",
+      "groupName": "固定参数",
+      "parameterIds": [
+        "lengthAxis",
+        "sectionOrientation",
+        "openSide",
+        "holeAxis"
+      ]
+    }
+  ],
+  "parameters": {
+    "length": {
+      "label": "长度",
+      "unit": "mm",
+      "type": "number",
+      "source": "user",
+      "editable": true,
+      "default": 3000,
+      "constraint": "≥800，≤原料定尺长度"
+    },
+    "sectionHeight": {
+      "label": "截面外高",
+      "unit": "mm",
+      "type": "number",
+      "source": "user",
+      "editable": true,
+      "default": 40,
+      "constraint": "30~120"
+    },
+    "flangeWidth": {
+      "label": "翼缘外宽",
+      "unit": "mm",
+      "type": "number",
+      "source": "user",
+      "editable": true,
+      "default": 30,
+      "constraint": "15~80"
+    },
+    "lipHeight": {
+      "label": "卷边高度",
+      "unit": "mm",
+      "type": "number",
+      "source": "user",
+      "editable": true,
+      "default": 5,
+      "constraint": "0~20，0表示无卷边"
+    },
+    "holeDiameter": {
+      "label": "安装孔直径",
+      "unit": "mm",
+      "type": "number",
+      "source": "user",
+      "editable": true,
+      "default": 12,
+      "constraint": "5~30"
+    },
+    "holeEdgeDistance": {
+      "label": "安装孔端距",
+      "unit": "mm",
+      "type": "number",
+      "source": "user",
+      "editable": true,
+      "default": 20,
+      "constraint": "≥孔径/2"
+    },
+    "wallThickness": {
+      "label": "壁厚",
+      "unit": "mm",
+      "type": "number",
+      "source": "material",
+      "editable": false,
+      "constraint": "来自原料钢带规格"
+    },
+    "materialGrade": {
+      "label": "材质牌号",
+      "type": "string",
+      "source": "material",
+      "editable": false,
+      "default": "Q235"
+    },
+    "materialCategory": {
+      "label": "材料类别",
+      "type": "string",
+      "source": "material",
+      "editable": false,
+      "default": "cold-formed-steel"
+    },
+    "materialStripWidth": {
+      "label": "原料带钢宽度",
+      "unit": "mm",
+      "type": "number",
+      "source": "material",
+      "editable": false
+    },
+    "stockLength": {
+      "label": "原料定尺长度",
+      "unit": "mm",
+      "type": "number",
+      "source": "material",
+      "editable": false
+    },
+    "profileStandard": {
+      "label": "型钢执行标准",
+      "type": "string",
+      "source": "material",
+      "editable": false
+    },
+    "surfaceTreatment": {
+      "label": "表面处理",
+      "type": "string|null",
+      "source": "material",
+      "editable": false,
+      "default": null
+    },
+    "outerRadius": {
+      "label": "外圆角半径",
+      "unit": "mm",
+      "type": "number",
+      "source": "computed-from-material-standard",
+      "editable": false,
+      "description": "冷弯外圆角半径，来自原料profileStandardData"
+    },
+    "innerRadius": {
+      "label": "内圆角半径",
+      "unit": "mm",
+      "type": "number",
+      "source": "computed-from-material-standard",
+      "editable": false,
+      "description": "冷弯内圆角半径 = outerRadius - wallThickness"
+    },
+    "neutralBendRadius": {
+      "label": "中性层弯曲半径",
+      "unit": "mm",
+      "type": "number",
+      "source": "computed",
+      "editable": false,
+      "description": "中性层圆角半径 = outerRadius - wallThickness/2，用于展开计算和截面构建"
+    },
+    "innerHeight": {
+      "label": "腹板内高",
+      "unit": "mm",
+      "type": "number",
+      "source": "computed",
+      "editable": false,
+      "formula": "sectionHeight - 2*wallThickness"
+    },
+    "flangeClearWidth": {
+      "label": "翼缘内宽",
+      "unit": "mm",
+      "type": "number",
+      "source": "computed",
+      "editable": false,
+      "formula": "flangeWidth - wallThickness"
+    },
+    "developedLength": {
+      "label": "截面展开长度",
+      "unit": "mm",
+      "type": "number",
+      "source": "computed",
+      "editable": false,
+      "description": "按中性层展开计算（含腹板+2翼缘+2卷边+4圆角弧长）"
+    },
+    "holePitch": {
+      "label": "孔中心距",
+      "unit": "mm",
+      "type": "number",
+      "source": "computed",
+      "editable": false,
+      "formula": "length - 2*holeEdgeDistance"
+    },
+    "lipClearHeight": {
+      "label": "卷边有效高度",
+      "unit": "mm",
+      "type": "number",
+      "source": "computed",
+      "editable": false,
+      "formula": "max(lipHeight - wallThickness, 0)"
+    },
+    "lengthAxis": {
+      "label": "长度轴",
+      "type": "string",
+      "source": "template",
+      "editable": false,
+      "value": "X"
+    },
+    "sectionOrientation": {
+      "label": "截面所在平面",
+      "type": "string",
+      "source": "template",
+      "editable": false,
+      "value": "YZ"
+    },
+    "openSide": {
+      "label": "开口方向",
+      "type": "string",
+      "source": "template",
+      "editable": false,
+      "value": "-Y"
+    },
+    "holeCount": {
+      "label": "安装孔数量",
+      "type": "integer",
+      "source": "template",
+      "editable": false,
+      "value": 2
+    },
+    "holeAxis": {
+      "label": "孔轴向",
+      "type": "string",
+      "source": "template",
+      "editable": false,
+      "value": "Y"
+    }
+  },
+  "defaultParameters": {
+    "length": 3000,
+    "sectionHeight": 40,
+    "flangeWidth": 30,
+    "lipHeight": 5,
+    "holeDiameter": 12,
+    "holeEdgeDistance": 20
+  },
+  "materialBinding": {
+    "category": "cold-rolled-strip",
+    "readFields": [
+      "materialId",
+      "materialGrade",
+      "materialCategory",
+      "materialType",
+      "thickness",
+      "width",
+      "length",
+      "surfaceTreatment",
+      "profileStandard",
+      "profileStandardData"
+    ],
+    "fieldMapping": {
+      "thickness": "wallThickness",
+      "width": "materialStripWidth",
+      "length": "stockLength"
+    },
+    "rules": [
+      {
+        "id": "material-category-strip",
+        "message": "原料必须是钢带（cold-rolled-strip）。",
+        "check": "materialType === 'strip-steel'"
+      },
+      {
+        "id": "profile-standard-data",
+        "message": "原料profileStandardData须包含外圆角数据。",
+        "check": "profileStandardData !== null"
+      },
+      {
+        "id": "radius-consistency",
+        "message": "内圆角半径必须 ≥ 0。",
+        "check": "innerRadius >= 0"
+      },
+      {
+        "id": "neutral-radius-positive",
+        "message": "中性层弯曲半径必须 > 0。",
+        "check": "neutralBendRadius > 0"
+      }
+    ]
+  },
+  "geometryRules": {
+    "coordinateSystem": {
+      "origin": "起始端面几何中心",
+      "lengthAxis": "+X",
+      "webNormal": "-Y",
+      "heightAxis": "+Z",
+      "openingDirection": "-Y"
+    },
+    "sectionConstruction": {
+      "method": "centerline-offset-extrude",
+      "description": "沿带钢中性层构建C型截面中心线（含卷边），四个转角用二次贝塞尔曲线近似圆角，向两侧偏移壁厚得到闭合外轮廓多边形，沿X轴拉伸",
+      "centerlineOrder": "从下卷边自由端→下卷边/下翼缘交接→下翼缘/腹板交接→腹板/上翼缘交接→上翼缘/上卷边交接→上卷边自由端",
+      "rounding": "四个转角（腹板-翼缘2个内转角、翼缘-卷边2个外转角）均以neutralBendRadius为半径做圆角近似"
+    },
+    "extrusion": {
+      "direction": "+X",
+      "length": "length参数",
+      "endFaces": "垂直于X轴的平面"
+    }
+  },
+  "validationRules": [
+    {
+      "id": "length-min",
+      "type": "range",
+      "parameter": "length",
+      "min": 800,
+      "message": "杆件长度必须 ≥ 800 mm。"
+    },
+    {
+      "id": "length-max",
+      "type": "computed",
+      "expression": "length <= stockLength",
+      "message": "杆件长度不能超过原料定尺长度。"
+    },
+    {
+      "id": "section-height-range",
+      "type": "range",
+      "parameter": "sectionHeight",
+      "min": 30,
+      "max": 120,
+      "message": "截面外高必须在 30~120 mm 范围内。"
+    },
+    {
+      "id": "section-height-vs-thickness",
+      "type": "computed",
+      "expression": "sectionHeight > 2 * wallThickness",
+      "message": "截面外高必须大于两倍壁厚（腹板内高须 > 0）。"
+    },
+    {
+      "id": "flange-width-range",
+      "type": "range",
+      "parameter": "flangeWidth",
+      "min": 15,
+      "max": 80,
+      "message": "翼缘外宽必须在 15~80 mm 范围内。"
+    },
+    {
+      "id": "flange-width-vs-thickness",
+      "type": "computed",
+      "expression": "flangeWidth > wallThickness",
+      "message": "翼缘外宽必须大于壁厚（翼缘净宽须 > 0）。"
+    },
+    {
+      "id": "lip-height-range",
+      "type": "range",
+      "parameter": "lipHeight",
+      "min": 0,
+      "max": 20,
+      "message": "卷边高度必须在 0~20 mm 范围内（0表示无卷边）。"
+    },
+    {
+      "id": "lip-height-vs-flange",
+      "type": "computed",
+      "expression": "lipHeight < flangeWidth - wallThickness",
+      "message": "卷边高度不能超过翼缘内宽。"
+    },
+    {
+      "id": "outer-radius-positive",
+      "type": "computed",
+      "expression": "outerRadius > 0",
+      "message": "外圆角半径必须 > 0。"
+    },
+    {
+      "id": "wall-thickness-positive",
+      "type": "computed",
+      "expression": "wallThickness > 0",
+      "message": "壁厚必须 > 0。"
+    },
+    {
+      "id": "hole-diameter-range",
+      "type": "range",
+      "parameter": "holeDiameter",
+      "min": 5,
+      "max": 30,
+      "message": "安装孔直径必须在 5~30 mm 范围内。"
+    },
+    {
+      "id": "hole-diameter-vs-web",
+      "type": "computed",
+      "expression": "holeDiameter < innerHeight",
+      "message": "安装孔直径必须小于腹板内高。"
+    },
+    {
+      "id": "hole-diameter-vs-thickness",
+      "type": "computed",
+      "expression": "holeDiameter > wallThickness",
+      "message": "安装孔直径必须大于壁厚。"
+    },
+    {
+      "id": "hole-edge-distance-min",
+      "type": "computed",
+      "expression": "holeEdgeDistance >= holeDiameter / 2",
+      "message": "安装孔端距不得小于孔径的1/2。"
+    },
+    {
+      "id": "hole-pitch-positive",
+      "type": "computed",
+      "expression": "holePitch > holeDiameter",
+      "message": "两端孔中心距必须大于孔径（两孔不重叠）。"
+    },
+    {
+      "id": "developed-length-vs-strip",
+      "type": "computed",
+      "expression": "developedLength <= materialStripWidth",
+      "message": "截面展开长度（含卷边和圆角）不能超过原料带钢宽度。"
+    }
+  ],
+  "holeSystems": [
+    {
+      "holeSystemId": "end_mounting_holes",
+      "holeType": "through-hole",
+      "countParameter": "holeCount",
+      "diameterParameter": "holeDiameter",
+      "axis": "Y",
+      "centerZ": 0,
+      "centerYExpression": "flangeWidth - wallThickness / 2",
+      "pattern": {
+        "type": "two-end-symmetric",
+        "edgeDistanceParameter": "holeEdgeDistance",
+        "description": "两端孔对称布置"
+      },
+      "positions": [
+        {
+          "positionId": "hole_start",
+          "xExpression": "holeEdgeDistance",
+          "description": "起始端孔"
+        },
+        {
+          "positionId": "hole_end",
+          "xExpression": "length - holeEdgeDistance",
+          "description": "终止端孔"
+        }
+      ]
+    }
+  ],
+  "interfaceRules": {
+    "fixedInterfaces": [
+      {"interfaceId": "END_1_CENTER", "position": [0, 0, 0], "type": "point"},
+      {"interfaceId": "END_2_CENTER", "positionExpression": ["length", 0, 0], "type": "point"},
+      {"interfaceId": "WEB_PLANE", "normal": [0, -1, 0], "point": [0, 0, 0], "type": "plane"},
+      {"interfaceId": "OPEN_SIDE_FACE", "positionExpression": [0, "flangeWidth", 0], "normal": [0, 1, 0], "type": "plane"},
+      {"interfaceId": "LENGTH_AXIS", "direction": [1, 0, 0], "point": [0, 0, 0], "type": "axis"}
+    ],
+    "ruleInterfaces": [
+      {
+        "interfaceId": "HOLE_1_CENTER",
+        "positionExpression": ["holeEdgeDistance", "flangeWidth - wallThickness / 2", 0],
+        "type": "point"
+      },
+      {
+        "interfaceId": "HOLE_2_CENTER",
+        "positionExpression": ["length - holeEdgeDistance", "flangeWidth - wallThickness / 2", 0],
+        "type": "point"
+      },
+      {"interfaceId": "WEB_FRONT_FACE", "normal": [0, 1, 0], "position": [0, 0, 0], "type": "plane"},
+      {"interfaceId": "TOP_FLANGE_FACE", "positionExpression": [0, 0, "sectionHeight / 2"], "normal": [0, 0, 1], "type": "plane"},
+      {"interfaceId": "BOTTOM_FLANGE_FACE", "positionExpression": [0, 0, "-sectionHeight / 2"], "normal": [0, 0, -1], "type": "plane"},
+      {"interfaceId": "TOP_LIP_END_FACE", "positionExpression": [0, "flangeWidth", "sectionHeight/2 - lipHeight"], "normal": [0, 0, -1], "type": "plane", "activeIf": "lipHeight > 0"},
+      {"interfaceId": "BOTTOM_LIP_END_FACE", "positionExpression": [0, "flangeWidth", "-sectionHeight/2 + lipHeight"], "normal": [0, 0, 1], "type": "plane", "activeIf": "lipHeight > 0"},
+      {"interfaceId": "LENGTH_1_4", "positionExpression": ["length / 4", 0, 0], "normal": [1, 0, 0], "type": "plane"},
+      {"interfaceId": "LENGTH_1_2", "positionExpression": ["length / 2", 0, 0], "normal": [1, 0, 0], "type": "plane"},
+      {"interfaceId": "LENGTH_3_4", "positionExpression": ["3 * length / 4", 0, 0], "normal": [1, 0, 0], "type": "plane"},
+      {"interfaceId": "TOP_LIP_EDGE", "pointExpression1": [0, "flangeWidth", "sectionHeight/2 - lipHeight"], "pointExpression2": ["length", "flangeWidth", "sectionHeight/2 - lipHeight"], "type": "line", "activeIf": "lipHeight > 0"},
+      {"interfaceId": "BOTTOM_LIP_EDGE", "pointExpression1": [0, "flangeWidth", "-sectionHeight/2 + lipHeight"], "pointExpression2": ["length", "flangeWidth", "-sectionHeight/2 + lipHeight"], "type": "line", "activeIf": "lipHeight > 0"},
+      {"interfaceId": "MOUNTING_HOLE_AXIS_1", "direction": [0, 1, 0], "pointExpression": ["holeEdgeDistance", "flangeWidth - wallThickness/2", 0], "type": "axis"},
+      {"interfaceId": "MOUNTING_HOLE_AXIS_2", "direction": [0, 1, 0], "pointExpression": ["length - holeEdgeDistance", "flangeWidth - wallThickness/2", 0], "type": "axis"}
+    ]
+  },
+  "exportFormats": ["step", "glb"]
+}

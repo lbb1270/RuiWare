@@ -1,0 +1,355 @@
+{
+  "schemaVersion": "1.2",
+  "operatorSetVersion": "1.2",
+  "units": "mm",
+  "nodes": [
+    {
+      "id": "section",
+      "operator": "sketch.closedProfile",
+      "args": {
+        "plane": {
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "xDirection": [
+            0,
+            1,
+            0
+          ]
+        },
+        "segments": [
+          {
+            "type": "line",
+            "start": [
+              0,
+              {
+                "ref": "topLipEndZ"
+              }
+            ],
+            "end": [
+              0,
+              {
+                "ref": "halfHeight"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              0,
+              {
+                "ref": "halfHeight"
+              }
+            ],
+            "end": [
+              {
+                "ref": "flangeWidth"
+              },
+              {
+                "ref": "halfHeight"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              {
+                "ref": "flangeWidth"
+              },
+              {
+                "ref": "halfHeight"
+              }
+            ],
+            "end": [
+              {
+                "ref": "flangeWidth"
+              },
+              {
+                "ref": "bottomZ"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              {
+                "ref": "flangeWidth"
+              },
+              {
+                "ref": "bottomZ"
+              }
+            ],
+            "end": [
+              0,
+              {
+                "ref": "bottomZ"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              0,
+              {
+                "ref": "bottomZ"
+              }
+            ],
+            "end": [
+              0,
+              {
+                "ref": "bottomLipEndZ"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              0,
+              {
+                "ref": "bottomLipEndZ"
+              }
+            ],
+            "end": [
+              {
+                "ref": "wallThickness"
+              },
+              {
+                "ref": "bottomLipEndZ"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              {
+                "ref": "wallThickness"
+              },
+              {
+                "ref": "bottomLipEndZ"
+              }
+            ],
+            "end": [
+              {
+                "ref": "wallThickness"
+              },
+              {
+                "ref": "bottomInnerZ"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              {
+                "ref": "wallThickness"
+              },
+              {
+                "ref": "bottomInnerZ"
+              }
+            ],
+            "end": [
+              {
+                "ref": "webInnerY"
+              },
+              {
+                "ref": "bottomInnerZ"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              {
+                "ref": "webInnerY"
+              },
+              {
+                "ref": "bottomInnerZ"
+              }
+            ],
+            "end": [
+              {
+                "ref": "webInnerY"
+              },
+              {
+                "ref": "topInnerZ"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              {
+                "ref": "webInnerY"
+              },
+              {
+                "ref": "topInnerZ"
+              }
+            ],
+            "end": [
+              {
+                "ref": "wallThickness"
+              },
+              {
+                "ref": "topInnerZ"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              {
+                "ref": "wallThickness"
+              },
+              {
+                "ref": "topInnerZ"
+              }
+            ],
+            "end": [
+              {
+                "ref": "wallThickness"
+              },
+              {
+                "ref": "topLipEndZ"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "start": [
+              {
+                "ref": "wallThickness"
+              },
+              {
+                "ref": "topLipEndZ"
+              }
+            ],
+            "end": [
+              0,
+              {
+                "ref": "topLipEndZ"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "body",
+      "operator": "solid.extrude",
+      "inputs": {
+        "profile": {
+          "node": "section"
+        }
+      },
+      "args": {
+        "distance": {
+          "ref": "length"
+        },
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "holeProfile",
+      "operator": "sketch.circle",
+      "args": {
+        "radius": {
+          "op": "divide",
+          "args": [
+            {
+              "ref": "holeDiameter"
+            },
+            2
+          ]
+        },
+        "center": [
+          {
+            "ref": "holeEdgeDistance"
+          },
+          0
+        ],
+        "plane": {
+          "origin": [
+            0,
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "ref": "webInnerY"
+                },
+                1
+              ]
+            },
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "xDirection": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "holeTool",
+      "operator": "solid.extrude",
+      "inputs": {
+        "profile": {
+          "node": "holeProfile"
+        }
+      },
+      "args": {
+        "distance": {
+          "ref": "cutterDepth"
+        },
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "holePattern",
+      "operator": "pattern.linear",
+      "inputs": {
+        "source": {
+          "node": "holeTool"
+        }
+      },
+      "args": {
+        "count": 2,
+        "step": [
+          {
+            "ref": "secondHoleStep"
+          },
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "result",
+      "operator": "boolean.cut",
+      "inputs": {
+        "target": {
+          "node": "body"
+        },
+        "tools": {
+          "node": "holePattern"
+        }
+      }
+    }
+  ],
+  "output": "result"
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.2",
+  "rules": [
+    {
+      "id": "positive-length",
+      "assert": {
+        "op": "greaterThan",
+        "args": [
+          {
+            "ref": "length"
+          },
+          0
+        ]
+      },
+      "message": "管件长度必须大于0。",
+      "severity": "error"
+    },
+    {
+      "id": "valid-wall-thickness",
+      "assert": {
+        "op": "greaterThan",
+        "args": [
+          {
+            "ref": "innerDiameter"
+          },
+          0
+        ]
+      },
+      "message": "壁厚过大，必须保证内径大于0。",
+      "severity": "error"
+    },
+    {
+      "id": "hole-fits-diameter",
+      "assert": {
+        "op": "lessThan",
+        "args": [
+          {
+            "ref": "holeDiameter"
+          },
+          {
+            "ref": "outerDiameter"
+          }
+        ]
+      },
+      "message": "连接孔直径必须小于圆管外径。",
+      "severity": "error"
+    },
+    {
+      "id": "first-hole-inside-end",
+      "assert": {
+        "op": "greaterThan",
+        "args": [
+          {
+            "ref": "holeOffset"
+          },
+          {
+            "op": "divide",
+            "args": [
+              {
+                "ref": "holeDiameter"
+              },
+              2
+            ]
+          }
+        ]
+      },
+      "message": "孔距端部距离必须大于孔半径，避免孔切出端面。",
+      "severity": "error"
+    },
+    {
+      "id": "second-hole-inside-end",
+      "assert": {
+        "op": "greaterThan",
+        "args": [
+          {
+            "op": "subtract",
+            "args": [
+              {
+                "ref": "length"
+              },
+              {
+                "ref": "holeOffset"
+              }
+            ]
+          },
+          {
+            "ref": "holeOffset"
+          }
+        ]
+      },
+      "message": "管件长度必须大于两倍孔距端部距离。",
+      "severity": "error"
+    },
+    {
+      "id": "end-clearance-for-hole",
+      "assert": {
+        "op": "greaterThan",
+        "args": [
+          {
+            "op": "subtract",
+            "args": [
+              {
+                "ref": "length"
+              },
+              {
+                "op": "multiply",
+                "args": [
+                  2,
+                  {
+                    "ref": "holeOffset"
+                  }
+                ]
+              }
+            ]
+          },
+          0
+        ]
+      },
+      "message": "两端孔中心不能重合或交错，长度需大于2倍孔距端部距离。",
+      "severity": "error"
+    }
+  ]
+}

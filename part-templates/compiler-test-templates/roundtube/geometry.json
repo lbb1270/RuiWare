@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.2",
+  "operatorSetVersion": "1.2",
+  "units": "mm",
+  "nodes": [
+    {
+      "id": "outerProfile",
+      "operator": "sketch.circle",
+      "args": {
+        "radius": {
+          "op": "divide",
+          "args": [
+            {
+              "ref": "outerDiameter"
+            },
+            2
+          ]
+        },
+        "center": [
+          0,
+          0
+        ],
+        "plane": {
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "xDirection": [
+            1,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "outerSolid",
+      "operator": "solid.extrude",
+      "inputs": {
+        "profile": {
+          "node": "outerProfile"
+        }
+      },
+      "args": {
+        "distance": {
+          "ref": "length"
+        },
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "innerProfile",
+      "operator": "sketch.circle",
+      "args": {
+        "radius": {
+          "op": "divide",
+          "args": [
+            {
+              "ref": "innerDiameter"
+            },
+            2
+          ]
+        },
+        "center": [
+          0,
+          0
+        ],
+        "plane": {
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "xDirection": [
+            1,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "innerVoidTool",
+      "operator": "solid.extrude",
+      "inputs": {
+        "profile": {
+          "node": "innerProfile"
+        }
+      },
+      "args": {
+        "distance": {
+          "ref": "length"
+        },
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tubeBody",
+      "operator": "boolean.cut",
+      "inputs": {
+        "target": {
+          "node": "outerSolid"
+        },
+        "tools": {
+          "node": "innerVoidTool"
+        }
+      },
+      "args": {}
+    },
+    {
+      "id": "endHoleProfile",
+      "operator": "sketch.circle",
+      "args": {
+        "radius": {
+          "op": "divide",
+          "args": [
+            {
+              "ref": "holeDiameter"
+            },
+            2
+          ]
+        },
+        "center": [
+          0,
+          0
+        ],
+        "plane": {
+          "origin": [
+            {
+              "op": "negate",
+              "args": [
+                {
+                  "ref": "outerDiameter"
+                }
+              ]
+            },
+            0,
+            {
+              "ref": "holeOffset"
+            }
+          ],
+          "xDirection": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "endHoleTool",
+      "operator": "solid.extrude",
+      "inputs": {
+        "profile": {
+          "node": "endHoleProfile"
+        }
+      },
+      "args": {
+        "distance": {
+          "op": "multiply",
+          "args": [
+            2,
+            {
+              "ref": "outerDiameter"
+            }
+          ]
+        },
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "endHoleTools",
+      "operator": "pattern.linear",
+      "inputs": {
+        "source": {
+          "node": "endHoleTool"
+        }
+      },
+      "args": {
+        "count": 2,
+        "step": [
+          0,
+          0,
+          {
+            "op": "subtract",
+            "args": [
+              {
+                "ref": "length"
+              },
+              {
+                "op": "multiply",
+                "args": [
+                  2,
+                  {
+                    "ref": "holeOffset"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "result",
+      "operator": "boolean.cut",
+      "inputs": {
+        "target": {
+          "node": "tubeBody"
+        },
+        "tools": {
+          "node": "endHoleTools"
+        }
+      },
+      "args": {}
+    }
+  ],
+  "output": "result"
+}

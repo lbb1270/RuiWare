@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "status": "passed",
+  "bundleHash": "3558ffd315a7280d51377ebb578bcbeaba6567ea74d2fad344f7fb3e541cbb83",
+  "compilerVersion": "0.4.1",
+  "operatorSetVersion": "1.2",
+  "compilerContractHash": "39ac51d2642736dcfacd4e0163e7ad51490a170d54851e3b613e76f4970f9d87",
+  "admissionPolicyVersion": "1.0",
+  "checkedAt": "2026-07-15T00:07:29.165512+00:00",
+  "caseCount": 7,
+  "compiledCases": [
+    "nominal",
+    "length:min",
+    "length:max",
+    "sectionHeight:min",
+    "sectionWidth:min",
+    "wallThickness:min"
+  ],
+  "guardedCases": [
+    "stockLength:min"
+  ]
+}

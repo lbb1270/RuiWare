@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.2",
+  "operatorSetVersion": "1.2",
+  "units": "mm",
+  "nodes": [
+    {"id": "section", "operator": "sketch.closedProfile", "args": {"segments": [
+      {"type": "line", "start": [{"ref": "openTop"}, {"ref": "negativeHalfSectionWidth"}], "end": [{"ref": "openTop"}, {"ref": "returnY"}]},
+      {"type": "line", "start": [{"ref": "openTop"}, {"ref": "returnY"}], "end": [{"ref": "halfSectionHeight"}, {"ref": "shoulderY"}]},
+      {"type": "line", "start": [{"ref": "halfSectionHeight"}, {"ref": "shoulderY"}], "end": [{"ref": "halfSectionHeight"}, {"ref": "halfSectionWidth"}]},
+      {"type": "line", "start": [{"ref": "halfSectionHeight"}, {"ref": "halfSectionWidth"}], "end": [{"ref": "negativeHalfSectionHeight"}, {"ref": "halfSectionWidth"}]},
+      {"type": "line", "start": [{"ref": "negativeHalfSectionHeight"}, {"ref": "halfSectionWidth"}], "end": [{"ref": "negativeHalfSectionHeight"}, {"ref": "shoulderY"}]},
+      {"type": "line", "start": [{"ref": "negativeHalfSectionHeight"}, {"ref": "shoulderY"}], "end": [{"ref": "openBottom"}, {"ref": "returnY"}]},
+      {"type": "line", "start": [{"ref": "openBottom"}, {"ref": "returnY"}], "end": [{"ref": "openBottom"}, {"ref": "negativeHalfSectionWidth"}]},
+      {"type": "line", "start": [{"ref": "openBottom"}, {"ref": "negativeHalfSectionWidth"}], "end": [{"op": "add", "args": [{"ref": "openBottom"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "negativeHalfSectionWidth"}, {"ref": "thickness"}]}]},
+      {"type": "line", "start": [{"op": "add", "args": [{"ref": "openBottom"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "negativeHalfSectionWidth"}, {"ref": "thickness"}]}], "end": [{"op": "add", "args": [{"ref": "openBottom"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "returnY"}, {"ref": "thickness"}]}]},
+      {"type": "line", "start": [{"op": "add", "args": [{"ref": "openBottom"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "returnY"}, {"ref": "thickness"}]}], "end": [{"op": "add", "args": [{"ref": "negativeHalfSectionHeight"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "shoulderY"}, {"ref": "thickness"}]}]},
+      {"type": "line", "start": [{"op": "add", "args": [{"ref": "negativeHalfSectionHeight"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "shoulderY"}, {"ref": "thickness"}]}], "end": [{"op": "add", "args": [{"ref": "negativeHalfSectionHeight"}, {"ref": "thickness"}]}, {"op": "subtract", "args": [{"ref": "halfSectionWidth"}, {"ref": "thickness"}]}]},
+      {"type": "line", "start": [{"op": "add", "args": [{"ref": "negativeHalfSectionHeight"}, {"ref": "thickness"}]}, {"op": "subtract", "args": [{"ref": "halfSectionWidth"}, {"ref": "thickness"}]}], "end": [{"op": "subtract", "args": [{"ref": "halfSectionHeight"}, {"ref": "thickness"}]}, {"op": "subtract", "args": [{"ref": "halfSectionWidth"}, {"ref": "thickness"}]}]},
+      {"type": "line", "start": [{"op": "subtract", "args": [{"ref": "halfSectionHeight"}, {"ref": "thickness"}]}, {"op": "subtract", "args": [{"ref": "halfSectionWidth"}, {"ref": "thickness"}]}], "end": [{"op": "subtract", "args": [{"ref": "halfSectionHeight"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "shoulderY"}, {"ref": "thickness"}]}]},
+      {"type": "line", "start": [{"op": "subtract", "args": [{"ref": "halfSectionHeight"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "shoulderY"}, {"ref": "thickness"}]}], "end": [{"op": "subtract", "args": [{"ref": "openTop"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "returnY"}, {"ref": "thickness"}]}]},
+      {"type": "line", "start": [{"op": "subtract", "args": [{"ref": "openTop"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "returnY"}, {"ref": "thickness"}]}], "end": [{"op": "subtract", "args": [{"ref": "openTop"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "negativeHalfSectionWidth"}, {"ref": "thickness"}]}]},
+      {"type": "line", "start": [{"op": "subtract", "args": [{"ref": "openTop"}, {"ref": "thickness"}]}, {"op": "add", "args": [{"ref": "negativeHalfSectionWidth"}, {"ref": "thickness"}]}], "end": [{"ref": "openTop"}, {"ref": "negativeHalfSectionWidth"}]}
+    ]}},
+    {"id": "body", "operator": "solid.extrude", "inputs": {"profile": {"node": "section"}}, "args": {"distance": {"ref": "height"}}},
+    {"id": "holeProfile", "operator": "sketch.circle", "args": {"radius": {"op": "divide", "args": [{"ref": "roundHoleDiameter"}, 2]}, "center": [0, {"ref": "firstHoleOffset"}], "plane": {"origin": [0, {"op": "subtract", "args": [{"ref": "halfSectionWidth"}, {"op": "add", "args": [{"ref": "thickness"}, 1]}]}, 0], "normal": [0, 1, 0], "xDirection": [-1, 0, 0]}}},
+    {"id": "holeTool", "operator": "solid.extrude", "inputs": {"profile": {"node": "holeProfile"}}, "args": {"distance": {"ref": "cutterDepth"}, "direction": [0, 1, 0]}},
+    {"id": "holePattern", "operator": "pattern.linear", "inputs": {"source": {"node": "holeTool"}}, "args": {"count": {"ref": "holeCount"}, "step": [0, 0, {"ref": "holePitch"}]}},
+    {"id": "result", "operator": "boolean.cut", "inputs": {"target": {"node": "body"}, "tools": {"node": "holePattern"}}}
+  ],
+  "output": "result"
+}

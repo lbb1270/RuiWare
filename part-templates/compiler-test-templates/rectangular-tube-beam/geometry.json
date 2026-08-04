@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.2",
+  "operatorSetVersion": "1.2",
+  "units": "mm",
+  "nodes": [
+    {"id": "outerProfile", "operator": "sketch.rectangle", "args": {"width": {"ref": "sectionWidth"}, "height": {"ref": "sectionHeight"}, "plane": {"normal": [1, 0, 0], "xDirection": [0, 1, 0]}}},
+    {"id": "outerSolid", "operator": "solid.extrude", "inputs": {"profile": {"node": "outerProfile"}}, "args": {"distance": {"ref": "length"}, "direction": [1, 0, 0]}},
+    {"id": "innerProfile", "operator": "sketch.rectangle", "args": {"width": {"ref": "innerWidth"}, "height": {"ref": "innerHeight"}, "plane": {"normal": [1, 0, 0], "xDirection": [0, 1, 0]}}},
+    {"id": "innerSolid", "operator": "solid.extrude", "inputs": {"profile": {"node": "innerProfile"}}, "args": {"distance": {"ref": "length"}, "direction": [1, 0, 0]}},
+    {"id": "result", "operator": "boolean.cut", "inputs": {"target": {"node": "outerSolid"}, "tools": {"node": "innerSolid"}}}
+  ],
+  "output": "result"
+}

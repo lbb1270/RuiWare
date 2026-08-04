@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruiware.local/schema/interfaces.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "interfaces"],
+  "properties": {
+    "schemaVersion": {"const": "1.2"},
+    "interfaces": {"type": "array", "maxItems": 1024, "items": {"$ref": "#/$defs/interface"}},
+    "patterns": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/pattern"}}
+  },
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {"type": ["number", "integer", "string", "boolean", "null"]},
+        {"type": "object", "additionalProperties": false, "required": ["ref"], "properties": {"ref": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "args"], "properties": {"op": {"type": "string", "minLength": 1, "maxLength": 64}, "args": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/expression"}}}}
+      ]
+    },
+    "vector": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/expression"}},
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["interfaceType", "version", "role", "mateTypes", "installationDirection"],
+      "properties": {
+        "interfaceType": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{1,127}$"},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+        "role": {"enum": ["male", "female", "neutral"]},
+        "mateTypes": {
+          "type": "array", "maxItems": 64, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z][a-z0-9.-]{1,127}$"}
+        },
+        "installationDirection": {"enum": ["positive", "negative", "bidirectional", "notApplicable"]},
+        "criticalDimensions": {
+          "type": "array", "maxItems": 64, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"}
+        },
+        "compatibleTemplates": {
+          "type": "array", "maxItems": 128, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"}
+        },
+        "requiredHardware": {
+          "type": "array", "maxItems": 64, "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    },
+    "directional": {
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "axis"}}, "required": ["type"]}, "then": {"required": ["axis"]}},
+        {"if": {"properties": {"type": {"const": "plane"}}, "required": ["type"]}, "then": {"required": ["normal"]}},
+        {"if": {"properties": {"type": {"const": "frame"}}, "required": ["type"]}, "then": {"required": ["normal", "xDirection"]}}
+      ]
+    },
+    "commonProperties": {
+      "type": "object",
+      "properties": {
+        "type": {"enum": ["point", "axis", "plane", "frame"]},
+        "origin": {"$ref": "#/$defs/vector"},
+        "axis": {"$ref": "#/$defs/vector"},
+        "normal": {"$ref": "#/$defs/vector"},
+        "xDirection": {"$ref": "#/$defs/vector"},
+        "usage": {"type": "array", "maxItems": 32, "items": {"type": "string", "maxLength": 128}},
+        "description": {"type": "string", "maxLength": 1000}
+      }
+    },
+    "pattern": {
+      "allOf": [
+        {"$ref": "#/$defs/directional"},
+        {
+          "type": "object", "additionalProperties": false, "required": ["idPrefix", "type", "origin", "count", "step"],
+          "properties": {
+            "idPrefix": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,120}$"},
+            "type": {"enum": ["point", "axis", "plane", "frame"]},
+            "origin": {"$ref": "#/$defs/vector"}, "axis": {"$ref": "#/$defs/vector"}, "normal": {"$ref": "#/$defs/vector"}, "xDirection": {"$ref": "#/$defs/vector"},
+            "usage": {"type": "array", "maxItems": 32, "items": {"type": "string", "maxLength": 128}}, "description": {"type": "string", "maxLength": 1000},
+            "count": {"$ref": "#/$defs/expression"}, "step": {"$ref": "#/$defs/vector"},
+            "contract": {"$ref": "#/$defs/contract"}
+          }
+        }
+      ]
+    },
+    "interface": {
+      "allOf": [
+        {"$ref": "#/$defs/directional"},
+        {
+          "type": "object", "additionalProperties": false, "required": ["id", "type", "origin"],
+          "properties": {
+            "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"},
+            "type": {"enum": ["point", "axis", "plane", "frame"]},
+            "origin": {"$ref": "#/$defs/vector"}, "axis": {"$ref": "#/$defs/vector"}, "normal": {"$ref": "#/$defs/vector"}, "xDirection": {"$ref": "#/$defs/vector"},
+            "usage": {"type": "array", "maxItems": 32, "items": {"type": "string", "maxLength": 128}}, "description": {"type": "string", "maxLength": 1000},
+            "contract": {"$ref": "#/$defs/contract"}
+          }
+        }
+      ]
+    }
+  }
+}

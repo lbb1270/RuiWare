@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "1.2",
+  "templateId": "c-shaped-brace-draft-mse9iu40",
+  "templateVersion": "1.0.0",
+  "name": "C型斜撑（编译器测试）（新建草稿）",
+  "category": "支撑/拉杆类",
+  "subCategory": "斜撑",
+  "materialCategory": "卷材",
+  "status": "draft",
+  "description": "带卷边C形薄壁截面及两端安装孔的斜撑测试模板。",
+  "coordinateSystem": {
+    "handedness": "right",
+    "primaryAxis": "z",
+    "originPolicy": "sectionCenterAtStart"
+  },
+  "bodyPolicy": "singleBody",
+  "units": "mm",
+  "parameters": {
+    "length": {
+      "type": "number",
+      "source": "user",
+      "unit": "mm",
+      "label": "斜撑长度",
+      "required": true,
+      "default": 3000,
+      "min": 800,
+      "max": 6000,
+      "bindingPolicy": {
+        "componentBindable": true,
+        "whenBound": "parentControlled"
+      },
+      "lockPolicy": {
+        "lockAt": "manufacturingReleased",
+        "changeAction": "newRevision"
+      }
+    },
+    "sectionHeight": {
+      "type": "number",
+      "source": "user",
+      "unit": "mm",
+      "label": "截面外高",
+      "required": true,
+      "default": 40,
+      "min": 20,
+      "max": 120,
+      "bindingPolicy": {
+        "componentBindable": true,
+        "whenBound": "parentControlled"
+      },
+      "lockPolicy": {
+        "lockAt": "manufacturingReleased",
+        "changeAction": "newRevision"
+      }
+    },
+    "flangeWidth": {
+      "type": "number",
+      "source": "user",
+      "unit": "mm",
+      "label": "翼缘外宽",
+      "required": true,
+      "default": 30,
+      "min": 15,
+      "max": 80,
+      "bindingPolicy": {
+        "componentBindable": true,
+        "whenBound": "parentControlled"
+      },
+      "lockPolicy": {
+        "lockAt": "manufacturingReleased",
+        "changeAction": "newRevision"
+      }
+    },
+    "lipHeight": {
+      "type": "number",
+      "source": "template",
+      "unit": "mm",
+      "label": "卷边高度",
+      "required": true,
+      "default": 5,
+      "min": 2,
+      "max": 20
+    },
+    "holeDiameter": {
+      "type": "number",
+      "source": "user",
+      "unit": "mm",
+      "label": "安装孔直径",
+      "required": true,
+      "default": 12,
+      "min": 5,
+      "max": 30,
+      "bindingPolicy": {
+        "componentBindable": true,
+        "whenBound": "parentControlled"
+      },
+      "lockPolicy": {
+        "lockAt": "manufacturingReleased",
+        "changeAction": "newRevision"
+      }
+    },
+    "holeEdgeDistance": {
+      "type": "number",
+      "source": "user",
+      "unit": "mm",
+      "label": "安装孔端距",
+      "required": true,
+      "default": 20,
+      "min": 5,
+      "bindingPolicy": {
+        "componentBindable": true,
+        "whenBound": "parentControlled"
+      },
+      "lockPolicy": {
+        "lockAt": "manufacturingReleased",
+        "changeAction": "newRevision"
+      }
+    },
+    "materialId": {
+      "type": "string",
+      "source": "material",
+      "label": "原料编号",
+      "required": true,
+      "default": "TEST-STRIP-125-1.5-Q235",
+      "lockPolicy": {
+        "lockAt": "manufacturingReleased",
+        "changeAction": "newRevision"
+      }
+    },
+    "stockLength": {
+      "type": "number",
+      "source": "material",
+      "unit": "mm",
+      "label": "原料长度",
+      "required": true,
+      "default": 6000,
+      "lockPolicy": {
+        "lockAt": "manufacturingReleased",
+        "changeAction": "newRevision"
+      }
+    },
+    "wallThickness": {
+      "type": "number",
+      "source": "material",
+      "unit": "mm",
+      "label": "壁厚",
+      "required": true,
+      "default": 1.5,
+      "min": 0.5,
+      "max": 6,
+      "lockPolicy": {
+        "lockAt": "manufacturingReleased",
+        "changeAction": "newRevision"
+      }
+    },
+    "materialGrade": {
+      "type": "string",
+      "source": "material",
+      "label": "材质",
+      "required": true,
+      "default": "Q235",
+      "lockPolicy": {
+        "lockAt": "manufacturingReleased",
+        "changeAction": "newRevision"
+      }
+    },
+    "halfHeight": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "截面半高",
+      "required": true,
+      "expression": {
+        "op": "divide",
+        "args": [
+          {
+            "ref": "sectionHeight"
+          },
+          2
+        ]
+      }
+    },
+    "bottomZ": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "截面底部",
+      "required": true,
+      "expression": {
+        "op": "negate",
+        "args": [
+          {
+            "ref": "halfHeight"
+          }
+        ]
+      }
+    },
+    "topInnerZ": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "上翼缘内表面",
+      "required": true,
+      "expression": {
+        "op": "subtract",
+        "args": [
+          {
+            "ref": "halfHeight"
+          },
+          {
+            "ref": "wallThickness"
+          }
+        ]
+      }
+    },
+    "bottomInnerZ": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "下翼缘内表面",
+      "required": true,
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "ref": "bottomZ"
+          },
+          {
+            "ref": "wallThickness"
+          }
+        ]
+      }
+    },
+    "webInnerY": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "腹板内表面",
+      "required": true,
+      "expression": {
+        "op": "subtract",
+        "args": [
+          {
+            "ref": "flangeWidth"
+          },
+          {
+            "ref": "wallThickness"
+          }
+        ]
+      }
+    },
+    "topLipEndZ": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "上卷边端",
+      "required": true,
+      "expression": {
+        "op": "subtract",
+        "args": [
+          {
+            "ref": "halfHeight"
+          },
+          {
+            "ref": "lipHeight"
+          }
+        ]
+      }
+    },
+    "bottomLipEndZ": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "下卷边端",
+      "required": true,
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "ref": "bottomZ"
+          },
+          {
+            "ref": "lipHeight"
+          }
+        ]
+      }
+    },
+    "secondHoleStep": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "两端孔中心距",
+      "required": true,
+      "expression": {
+        "op": "subtract",
+        "args": [
+          {
+            "ref": "length"
+          },
+          {
+            "op": "multiply",
+            "args": [
+              2,
+              {
+                "ref": "holeEdgeDistance"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "cutterDepth": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "切孔深度",
+      "required": true,
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "ref": "wallThickness"
+          },
+          2
+        ]
+      }
+    }
+  },
+  "materialRequirement": {
+    "selection": "required",
+    "materialType": "带钢",
+    "requiredProperties": [
+      "materialId",
+      "stockLength",
+      "wallThickness",
+      "materialGrade"
+    ]
+  },
+  "datumDefinitions": [],
+  "criticalTolerances": [],
+  "instanceDefinition": {
+    "material": {
+      "label": "原料",
+      "description": "绑定 RuiWare 原料库记录并在实例中保存快照。",
+      "collection": false,
+      "fields": [
+        {
+          "id": "materialId",
+          "label": "原料编号",
+          "type": "libraryRef",
+          "source": "material",
+          "required": true,
+          "editableInInstance": false,
+          "library": "materials",
+          "default": "TEST-STRIP-125-1.5-Q235"
+        },
+        {
+          "id": "stockLength",
+          "label": "原料长度",
+          "type": "number",
+          "source": "material",
+          "required": true,
+          "editableInInstance": false,
+          "unit": "mm",
+          "default": 6000
+        },
+        {
+          "id": "wallThickness",
+          "label": "壁厚",
+          "type": "number",
+          "source": "material",
+          "required": true,
+          "editableInInstance": false,
+          "unit": "mm",
+          "default": 1.5
+        },
+        {
+          "id": "materialGrade",
+          "label": "材质",
+          "type": "string",
+          "source": "material",
+          "required": true,
+          "editableInInstance": false,
+          "default": "Q235"
+        }
+      ]
+    },
+    "forming": {
+      "label": "成形",
+      "description": "由几何参数或派生参数形成的成形尺寸，以及实例工艺选择。",
+      "collection": false,
+      "fields": [
+        {
+          "id": "length",
+          "label": "斜撑长度",
+          "type": "number",
+          "source": "parameter",
+          "required": true,
+          "editableInInstance": false,
+          "unit": "mm",
+          "parameterRef": "length"
+        },
+        {
+          "id": "sectionHeight",
+          "label": "截面外高",
+          "type": "number",
+          "source": "parameter",
+          "required": true,
+          "editableInInstance": false,
+          "unit": "mm",
+          "parameterRef": "sectionHeight"
+        },
+        {
+          "id": "color",
+          "label": "颜色",
+          "type": "string",
+          "source": "user",
+          "required": false,
+          "editableInInstance": true,
+          "default": "默认喷粉色"
+        },
+        {
+          "id": "powderFaces",
+          "label": "受粉面数",
+          "type": "enum",
+          "source": "user",
+          "required": false,
+          "editableInInstance": true,
+          "default": "2",
+          "options": [
+            "1",
+            "2",
+            "4"
+          ]
+        }
+      ]
+    },
+    "processing": {
+      "label": "加工",
+      "description": "实例创建时选择实际加工路线；没有加工项时保存空数组。",
+      "collection": true,
+      "minItems": 0,
+      "maxItems": 20,
+      "fields": [
+        {
+          "id": "process",
+          "label": "加工方式",
+          "type": "enum",
+          "source": "user",
+          "required": true,
+          "editableInInstance": true,
+          "options": [
+            "切割",
+            "冲孔",
+            "钻孔",
+            "折弯",
+            "冷弯",
+            "辊压",
+            "焊接",
+            "打磨",
+            "喷涂",
+            "镀锌"
+          ]
+        }
+      ],
+      "routeDefinition": {
+        "routeId": "c-shaped-brace-draft-mse9iu40-main",
+        "name": "主制造路线",
+        "requiredProcesses": [],
+        "alternativeProcesses": []
+      }
+    },
+    "hardware": {
+      "label": "五金",
+      "description": "从原料库五金分类选择具体标准件和数量；不含五金时保存空数组。",
+      "collection": true,
+      "minItems": 0,
+      "maxItems": 100,
+      "fields": [
+        {
+          "id": "materialId",
+          "label": "五金",
+          "type": "libraryRef",
+          "source": "user",
+          "required": true,
+          "editableInInstance": true,
+          "library": "hardware",
+          "allowedCategories": [
+            "五金"
+          ]
+        },
+        {
+          "id": "quantity",
+          "label": "数量",
+          "type": "integer",
+          "source": "user",
+          "required": true,
+          "editableInInstance": true,
+          "default": 1
+        }
+      ]
+    },
+    "other": {
+      "label": "其他",
+      "description": "不参与几何编译的版本、状态和生产备注。",
+      "collection": false,
+      "fields": [
+        {
+          "id": "welded",
+          "label": "是否被合焊",
+          "type": "enum",
+          "source": "user",
+          "required": false,
+          "editableInInstance": true,
+          "default": "否",
+          "options": [
+            "否",
+            "是"
+          ]
+        },
+        {
+          "id": "status",
+          "label": "状态",
+          "type": "enum",
+          "source": "user",
+          "required": true,
+          "editableInInstance": true,
+          "default": "设计中",
+          "options": [
+            "设计中",
+            "审核中",
+            "已发布",
+            "已归档"
+          ]
+        },
+        {
+          "id": "version",
+          "label": "版本号",
+          "type": "string",
+          "source": "user",
+          "required": true,
+          "editableInInstance": true,
+          "default": "V1.0"
+        },
+        {
+          "id": "remark",
+          "label": "备注",
+          "type": "string",
+          "source": "user",
+          "required": false,
+          "editableInInstance": true,
+          "default": ""
+        }
+      ]
+    },
+    "attachments": {
+      "label": "附件",
+      "description": "实例生产图和模型文件；没有附件时保存空对象。",
+      "collection": false,
+      "fields": [
+        {
+          "id": "drawingAttachment",
+          "label": "生产图",
+          "type": "file",
+          "source": "user",
+          "required": false,
+          "editableInInstance": true,
+          "accept": ".pdf,.png,.jpg,.jpeg,.dwg,.dxf,.svg"
+        },
+        {
+          "id": "modelAttachment",
+          "label": "模型",
+          "type": "file",
+          "source": "user",
+          "required": false,
+          "editableInInstance": true,
+          "accept": ".glb,.gltf,.step,.stp,.3mf,.stl"
+        }
+      ]
+    }
+  }
+}

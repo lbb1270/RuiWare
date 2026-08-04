@@ -1,0 +1,53 @@
+# Change Log
+
+## 2026-06-22
+
+- 修正梯形孔直段语义：`trapezoidHoleStraightHeight` 表示上边两侧向下、下边两侧向上的等长竖直直段，中间由斜段连接；同步修正 `source-analysis.md`、`template.json`、真实 CAD 切孔轮廓和 Web 实时预览，避免误解为中部竖直直段。
+- 进一步校核孔距语义：`holePitch=75 mm` 表示同孔型序列节距；面1/面2圆孔序列和菱形孔序列各自为 75 mm，面3交替模式的梯形孔序列和圆孔序列也各自为 75 mm，两种孔型均错开半节距 37.5 mm。修正面3原先单序列交替导致同孔型间距为 150 mm 的问题，并同步更新模板、CAD 孔位/接口及 Web 实时预览。
+- 根据人工实例测试修正 Ω 形立柱模板参数和生成规则。
+- 修复 `face5LipWidth=0` 时截面中心线包含重复点导致生成报错的问题；0 mm 时不生成面5及开口卷边。
+- 删除无效或冲突参数：`face12HoleEdgeOffset`、`face3HoleToRightWebEdge`、`face4HoleToRightWebEdge`、`face12FirstDiamondBottomOffset`，并同步清理 `holeRules` 和生成器校验依赖。
+- 调换菱形孔宽度参数语义和默认值：`diamondHoleMiddleWidth=12 mm` 表示中部最大宽度，`diamondHoleEndWidth=8 mm` 表示上下端部宽度；同步修正真实切孔轮廓。
+- 使 `trapezoidHoleStraightHeight` 实际参与梯形孔轮廓生成，修改该参数后孔型边界随之变化。
+- 修正面1/面2菱形孔定位：交替孔时菱形孔中心位于相邻圆孔中心中间；全部菱形孔时首孔中心使用 `face12FirstHoleOffset`。
+- 将面4圆孔默认位置调整到 15 mm 宽面4直面的中心线，`face4HoleOpeningOffset` 默认值改为 7.5 mm。
+- 更新 `source-analysis.md`、`template.json`、生产图标注和默认生成资产；默认实例 17 项校验全部通过，STEP/GLB 外包尺寸保持约 100 × 70.000063 × 3000 mm。
+- 新增面5为 0 mm 的专项验证 STEP，验证通过且顶视截面无卷边，外包尺寸约 100 × 69.000063 × 1000 mm。
+- 修正 source-analysis.md 中截面尺寸语义：明确 60 mm 为面1/面2腹板孔中心间距，50 mm 为开口宽度，60 mm 为面4开孔中心线到右侧腹板边缘距离，15 mm 为面3开孔中心线到右侧腹板边缘距离。
+- 明确材料厚度和折弯中性层半径均为输入参数，折弯扣除采用行业默认值。
+- 修正各孔列底部基准：面1/面2首孔中心线到底部距离为 20.5 mm，面4首孔中心线到底部距离为 18 mm，面3首孔中心线到底部距离为 35 mm。
+- 明确 XZ 面 45 mm 为面1/面2第一个菱形孔底边到底部距离，75 mm 为孔间距。
+- 明确面1/面2孔中心线到腹板边缘距离为 20 mm，面3孔中心线到腹板边缘距离为 17.5 mm，面4孔中心线到开口边缘距离为 15 mm。
+- 增加面3和面4可不开孔的规则表达，纠正面1/面2无不开孔情况。
+- 移除底部预留长度作为独立参数的表述，改为由各孔列首孔距离表达底部孔位基准。
+- 明确立柱总高度为输入参数，顶部最后一孔距离和孔数量由顶部预留长度、孔距、底部至首孔距离自动计算。
+- 本轮补充默认值与数据来源：顶部预留长度默认 0，所有材料相关参数从材料库读取，孔边最小边距、孔到折弯线最小距离、切断余量等校核阈值采用行业默认数值，面5宽度默认 5 mm。
+- 更新 known-issues.md，记录当前无新增未决问题。
+- 根据已确认的 source-analysis.md 生成 template.json，补充模板元数据、参数定义、参数来源、实例/模板可见与可编辑规则、默认参数、材料绑定、校验规则、几何规则、孔位规则、接口规则、生产图规则、生成器绑定和预览规则。
+- 明确模板库本身不导出 STEP/GLB/DXF；STEP/GLB/DXF 由零部件实例生成。
+- 生成 examples/material-default.json，作为模拟材料库原料数据，包含材料牌号、厚度、折弯中性层半径、表面处理和力学参数等字段。
+- 生成 examples/instance-default.json，引用 templateId 和 materialId，保存 parameters、computedParameters、parameterStates、interfaces、assets；默认实例不预生成 STEP/GLB/DXF 资产。
+- 编写 generator.py 第一版最小 CAD 生成器：读取模板、原料、实例 JSON，合并模板默认参数、实例参数和原料参数，生成无孔基础薄壁截面并沿 Z 向拉伸，导出 examples/output-default.step。
+- 运行 generator.py 并完成校核：STEP 已生成，CAD inspect 识别为 1 个 part，外包尺寸为 100 x 70 x 3000 mm，厚度、材质、表面处理来自 material-default.json。
+- 修正 generator.py 的基础截面生成逻辑：由原先的 C 型矩形板组合，改为按 Ω 形中心线双侧偏置生成薄壁截面后沿 Z 向拉伸；重新生成 examples/output-default.step，并刷新 CAD Viewer 预览缓存。
+- 进一步修正 Ω 形基础截面：按截面图将开口高度控制为 50 mm，使开口宽度小于右侧腹板高度；在右侧腹板中部增加向内折入的凹折；各转角按材料库折弯中性层半径做圆角近似。重新生成 examples/output-default.step，并通过 CAD inspect 校核外包尺寸为 100 x 70 x 3000 mm。
+- 细化腹板内凹和面3/面4过渡：腹板内折部分改为上曲面、内凹直面、下曲面的组合；面3和面4之间保持圆角、斜直面、圆角的连接关系。重新生成 examples/output-default.step 并刷新 CAD Viewer 预览缓存。
+- 修正截面过渡语义：腹板中部内折不再使用圆角逻辑，改为内凹直面加上下两个非圆角过渡曲面；面3与面4之间保留单一斜直面，仅斜直面两端与相邻直面连接处使用过渡圆角。重新生成 examples/output-default.step 并刷新 CAD Viewer 预览缓存。
+- 根据局部截图继续修正腹板内折过渡：上下过渡段改为三次 Bezier S 形曲线，形成先凹后凸的自然连接，并保留中间内凹直面；重新生成 examples/output-default.step 并刷新 CAD Viewer 预览缓存。
+- 在 generator.py 中实现 holeRules 驱动的真实布尔切孔：面1/面2支持圆孔与菱形孔交替或全部菱形孔，面3支持不开孔、全部圆孔、梯形孔与圆孔交替，面4支持不开孔或全部圆孔。孔数量随 height、holePitch、firstHoleOffset、topReserve 自动变化，默认实例面1/面2每面 80 孔，面3每面 40 孔，面4每面 40 孔。
+- 重新生成 examples/output-default.step 并完成孔位校核：外包尺寸约 100 x 70.000063 x 3000 mm；面1/面2首个圆孔中心 Z=20.5 mm，首个菱形孔底边 Z=45 mm；面3首孔中心 Z=35 mm；面4首孔中心 Z=18 mm；孔距均为 75 mm；布尔切孔后体积减少约 84891.326 mm3，证明孔已真实切穿。
+- 在 generator.py 中加入 interfaceRules 驱动的接口生成能力，输出 examples/interfaces-default.json。固定接口包含上下端面、基准面和安装面；规则接口由统一孔位序列自动生成，使用零部件局部坐标，并随立柱长度、孔距、首孔偏置和顶部预留长度同步变化。
+- 完成接口一致性验证：固定接口 6 个，规则接口 320 个，总计 326 个；首个规则接口 hole-face1-001 位于 (30, 34, 20.5) mm，法向 (0, 1, 0)；末端规则接口 hole-face4_bottom-040 位于 (-25, -19, 2943) mm，法向 (-1, 0, 0)；各面规则接口数量、位置和法向与实际布尔孔位一致。
+- 在 generator.py 中增加原生 GLB 导出能力：STEP 保持主模型并优先写出，GLB 从同一布尔完成的形体派生，按 glTF 2.0 规范转换为 Y-up、米制预览网格，输出 examples/output-default.glb；新增 --glb 命令行参数，未改变 STEP 建模和导出逻辑。
+- 完成 STEP/GLB 一致性验证：STEP 正常生成并识别为单一 part，外包尺寸为 100 x 70.000063 x 3000 mm；GLB 为有效 glTF 2.0 二进制文件，包含 1 个 mesh，换算后的外包尺寸为 100 x 70.000063165 x 3000 mm，两者最大尺寸差小于 0.000001 mm。CAD Viewer 已正常打开 output-default.glb，场景画布有效且无控制台错误。
+- 在 generator.py 中实现参数预检和 examples/validation-report.json 输出。校验在任何 STEP、GLB、接口文件写出前执行，覆盖 template.json 的范围、枚举、行业默认值和孔数规则，并补充材料厚度 0.5-6.0 mm、冷弯薄壁钢原料类型、原料宽度与展开宽度、孔距与最大孔高、首孔/末孔、孔型有效面包络及长度变化后的孔数一致性检查；失败时输出中文错误明细并以退出码 2 结束。
+- 将 materialCategory 和 rawWidth 纳入模板材料绑定，默认材料原料宽度设为 300 mm；按实际截面中心线计算展开宽度，默认值为 269.432164 mm。
+- 修正长度变化时的顶部孔边界计算：孔数量与孔位按完整孔高截断，避免仅孔中心在范围内但孔型越过端面。1000 mm 测试实例通过校验，面1/面2每面 26 孔、面3每面 13 孔、面4每面 14 孔，数量均为非负整数且与孔序列一致。
+- 完成校验验证：默认实例 17 项检查全部通过并正常生成 STEP/GLB；组合错误用例准确报告原料类型、厚度、原料宽度、孔距、端部孔位和孔数异常共 6 项错误，退出码为 2，未生成 STEP、GLB 或接口文件。
+- 根据 template.json 的 drawingRules 在 generator.py 中增加生产图 SVG 预览生成，输出 examples/drawing-preview.svg，并通过 --drawing-preview 支持自定义输出路径。图纸包含三维轴测示意、截面图、XZ 主视孔位图、YZ 侧视孔位图、圆孔/菱形孔/梯形孔局部详图、展开宽示意、孔表、材料与工艺信息及标题栏。
+- 图纸中的截面尺寸、厚度、中性层半径、立柱长度、孔距、首孔偏置、顶部预留、孔型尺寸、材料牌号、表面处理、原料宽度和展开宽度均从合并后的模板/实例/材料参数生成；孔表直接汇总实际 _hole_sequences 结果，不维护独立手写孔数。
+- 完成生产图预览验证：SVG 为有效 1800 x 1250 XML 文档，包含 6 类 drawingRules 视图、10 行孔表和实际 320 个孔的汇总；默认完整生成流程正常输出该文件，并在 validation-report.json 的 assets.drawingPreview 中登记路径。本轮未生成正式 PDF。
+- 增加 short、standard、long 三个多实例测试数据，立柱高度分别为 1000、3000、6000 mm，材料、截面和孔距保持一致。
+- 分别生成 examples/output-short.step、output-standard.step、output-long.step 及对应 interfaces-short.json、interfaces-standard.json、interfaces-long.json。三份 STEP 均通过独立 STEPControl_Reader 回读，外包长度与实例高度一致。
+- 验证孔数和接口联动：面1/面2每面孔数为 26/80/160，面3每面为 13/40/80，面4每面为 14/40/80；规则接口数为 106/320/640，固定接口均为 6，总接口数为 112/326/646。
+- 新增 docs/test-report.md，记录多实例参数、孔数、接口数、首末接口位置、STEP 尺寸和生成文件。CAD 快照因本机缺少 Python Playwright 依赖未执行，已使用 STEP 独立回读和接口 JSON 一致性检查作为通过依据；CAD Viewer 侧车仅 short 实例实际落盘。

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.2",
+  "rules": [
+    {"id": "length-within-stock", "assert": {"op": "lessOrEqual", "args": [{"ref": "length"}, {"ref": "stockLength"}]}, "message": "梁长度不得超过原料长度。"},
+    {"id": "section-height-valid", "assert": {"op": "greaterThan", "args": [{"ref": "innerHeight"}, 0]}, "message": "截面外高必须大于两倍壁厚。"},
+    {"id": "section-width-valid", "assert": {"op": "greaterThan", "args": [{"ref": "innerWidth"}, 0]}, "message": "截面外宽必须大于两倍壁厚。"}
+  ]
+}

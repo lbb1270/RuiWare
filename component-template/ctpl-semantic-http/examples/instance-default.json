@@ -1,0 +1,99 @@
+{
+  "templateId": "ctpl-semantic-http",
+  "componentTemplateId": null,
+  "templateName": "??HTTP??",
+  "parameters": {
+    "beamLength": 1600,
+    "hookLength": 140
+  },
+  "slots": [
+    {
+      "slotId": "beam_body",
+      "slotName": "???",
+      "partTemplateId": "tpl-002",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 1600
+      },
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "assets": {},
+      "derivedFromConstraints": [
+        "mate-right"
+      ]
+    },
+    {
+      "slotId": "right_hook",
+      "slotName": "???",
+      "partTemplateId": "tpl-004",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 140
+      },
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "position": [
+          1600,
+          0,
+          -70.0
+        ]
+      },
+      "assets": {},
+      "derivedFromConstraints": [
+        "mate-right"
+      ]
+    }
+  ],
+  "rules": [],
+  "constraints": [
+    {
+      "id": "mate-right",
+      "drivesTransformOf": "right_hook",
+      "from": "beam_body.right_end",
+      "to": "right_hook.faceB_outer_plane",
+      "type": "weld-mate"
+    }
+  ],
+  "constraintValidation": [
+    {
+      "id": "mate-right",
+      "type": "weld-mate",
+      "passed": true,
+      "message": "ok",
+      "from": "beam_body.right_end",
+      "to": "right_hook.faceB_outer_plane",
+      "drivesTransformOf": "right_hook"
+    },
+    {
+      "id": "transform-beam_body",
+      "type": "transform",
+      "passed": true,
+      "message": "numeric transform",
+      "slotId": "beam_body"
+    },
+    {
+      "id": "transform-right_hook",
+      "type": "transform",
+      "passed": true,
+      "message": "numeric transform",
+      "slotId": "right_hook"
+    }
+  ],
+  "assemblySummary": "RuiWare component assembly summary\n\nParameters:\n- beamLength: 1600\n- hookLength: 140\n\nSlots:\n- beam_body: part=tpl-002; driven={\"length\": 1600}; derivedFrom=mate-right\n- right_hook: part=tpl-004; driven={\"length\": 140}; derivedFrom=mate-right\n\nConstraints:\n- mate-right: weld-mate beam_body.right_end -> right_hook.faceB_outer_plane\n\nValidation:\n- PASS mate-right: ok\n- PASS transform-beam_body: numeric transform\n- PASS transform-right_hook: numeric transform"
+}

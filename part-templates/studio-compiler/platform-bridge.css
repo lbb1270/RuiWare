@@ -1,0 +1,136 @@
+:host {
+  display: block;
+  min-width: 0;
+  --navy: #183847;
+  --blue: #168596;
+  --line: #d8e5ea;
+  --paper: #f3f7f8;
+  --text: #1c3342;
+  --muted: #687f8c;
+  --soft: #edf5f6;
+  --green: #137e55;
+}
+
+.studio-shell {
+  min-width: 0;
+  overflow: visible;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--paper);
+  font: 13px "Microsoft YaHei", Arial, sans-serif;
+}
+
+.studio-shell > header {
+  min-height: 54px;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 7px 7px 0 0;
+  background: var(--navy);
+}
+
+.studio-shell > header .actions {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.studio-shell > header button {
+  min-height: 34px;
+  transition: border-color 160ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+
+.studio-shell > main {
+  height: auto;
+  min-height: 0;
+  padding: 12px;
+  overflow: visible;
+  align-items: start;
+}
+
+.studio-shell .left-panel,
+.studio-shell .center-panel,
+.studio-shell .right-panel {
+  overflow: visible;
+}
+
+.studio-shell .chat-card {
+  min-height: 0;
+}
+
+.studio-shell .conversation {
+  height: min(520px, 48dvh);
+  min-height: 300px;
+  max-height: 520px;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.studio-shell dialog {
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+}
+
+.studio-shell dialog > form {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.studio-shell > footer {
+  border-radius: 0 0 7px 7px;
+}
+
+.studio-shell.sidebar-collapsed main {
+  grid-template-columns: minmax(440px, .85fr) minmax(600px, 1.35fr);
+}
+
+.studio-shell.sidebar-collapsed .left-panel {
+  display: none;
+}
+
+.studio-shell.sidebar-collapsed .sidebar-expand {
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 1180px) {
+  .studio-shell > main,
+  .studio-shell.sidebar-collapsed main {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  .studio-shell.sidebar-collapsed .right-panel {
+    grid-column: auto;
+  }
+
+  .studio-shell .conversation {
+    height: min(520px, 52dvh);
+    max-height: 520px;
+  }
+}
+
+@media (max-width: 760px) {
+  .studio-shell > main,
+  .studio-shell.sidebar-collapsed main {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-shell > header .actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-shell *,
+  .studio-shell *::before,
+  .studio-shell *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

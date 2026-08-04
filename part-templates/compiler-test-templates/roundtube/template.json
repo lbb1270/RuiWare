@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.2",
+  "templateId": "roundtube",
+  "templateVersion": "1.0.2",
+  "name": "圆管斜拉构件",
+  "category": "支撑/拉杆类",
+  "subCategory": "斜撑",
+  "materialCategory": "管材",
+  "status": "published",
+  "description": "用于工业货架斜拉连接的圆管构件，空心圆管两端附近各有一个贯穿连接孔，并定义圆孔中心与孔中心连线轴交点接口。",
+  "coordinateSystem": {
+    "handedness": "right",
+    "primaryAxis": "z",
+    "originPolicy": "sectionCenterAtStart"
+  },
+  "bodyPolicy": "singleBody",
+  "units": "mm",
+  "parameters": {
+    "length": {
+      "type": "number",
+      "source": "user",
+      "unit": "mm",
+      "label": "管件长度",
+      "description": "圆管沿中心轴方向的总长度。",
+      "required": true,
+      "default": 1000,
+      "min": 50,
+      "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"},
+      "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}
+    },
+    "outerDiameter": {
+      "type": "number",
+      "source": "user",
+      "unit": "mm",
+      "label": "外径",
+      "description": "圆管外圆直径。",
+      "required": true,
+      "default": 25,
+      "min": 5,
+      "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"},
+      "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}
+    },
+    "holeDiameter": {
+      "type": "number",
+      "source": "user",
+      "unit": "mm",
+      "label": "连接孔直径",
+      "description": "两端连接孔的贯穿圆孔直径。",
+      "required": true,
+      "default": 10,
+      "min": 1,
+      "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"},
+      "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}
+    },
+    "holeOffset": {
+      "type": "number",
+      "source": "user",
+      "unit": "mm",
+      "label": "孔距端部距离",
+      "description": "连接孔中心到相邻管端的轴向距离。",
+      "required": true,
+      "default": 25,
+      "min": 1,
+      "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"},
+      "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}
+    },
+    "wallThickness": {
+      "type": "number",
+      "source": "material",
+      "unit": "mm",
+      "label": "壁厚",
+      "description": "圆管材料壁厚。",
+      "required": true,
+      "default": 2,
+      "min": 0.5,
+      "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}
+    },
+    "innerDiameter": {
+      "type": "number",
+      "source": "computed",
+      "unit": "mm",
+      "label": "内径",
+      "description": "由外径和壁厚计算得到的圆管内径。",
+      "required": true,
+      "expression": {
+        "op": "subtract",
+        "args": [
+          {
+            "ref": "outerDiameter"
+          },
+          {
+            "op": "multiply",
+            "args": [
+              2,
+              {
+                "ref": "wallThickness"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

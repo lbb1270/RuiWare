@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.2",
+  "interfaces": [
+    {
+      "id": "centerPlane",
+      "type": "plane",
+      "origin": [0, 0, {"op": "divide", "args": [{"ref": "thickness"}, 2]}],
+      "normal": [0, 0, 1],
+      "usage": ["assembly-reference"]
+    },
+    {
+      "id": "lengthAxis",
+      "type": "axis",
+      "origin": [0, 0, 0],
+      "axis": [1, 0, 0]
+    }
+  ],
+  "patterns": [
+    {
+      "idPrefix": "holeCenter",
+      "type": "point",
+      "count": 2,
+      "origin": [{"op": "negate", "args": [{"ref": "halfSpacing"}]}, 0, {"op": "divide", "args": [{"ref": "thickness"}, 2]}],
+      "step": [{"ref": "holeSpacing"}, 0, 0],
+      "usage": ["hole-axis-reference"]
+    }
+  ]
+}

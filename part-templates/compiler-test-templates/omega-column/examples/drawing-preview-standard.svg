@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250">
+<defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; fill: #111827; }
+    .border { fill: #ffffff; stroke: #111827; stroke-width: 1.5; }
+    .panel { fill: #ffffff; stroke: #64748b; stroke-width: 1; }
+    .panel-title { font-size: 17px; font-weight: 700; }
+    .label { font-size: 13px; }
+    .small { font-size: 11px; }
+    .tiny { font-size: 9px; }
+    .outline { fill: none; stroke: #111827; stroke-width: 1.5; }
+    .thin { fill: none; stroke: #334155; stroke-width: 0.9; }
+    .hidden { fill: none; stroke: #94a3b8; stroke-width: 0.8; stroke-dasharray: 5 4; }
+    .centerline { fill: none; stroke: #0891b2; stroke-width: 0.9; stroke-dasharray: 8 3 2 3; }
+    .dimension { fill: none; stroke: #475569; stroke-width: 0.8; marker-start: url(#arrow); marker-end: url(#arrow); }
+    .hole { fill: #ffffff; stroke: #0f172a; stroke-width: 0.75; }
+    .shade { fill: #dbeafe; stroke: #1e3a8a; stroke-width: 1; }
+    .table-head { fill: #e2e8f0; stroke: #475569; stroke-width: 0.8; }
+    .table-cell { fill: #ffffff; stroke: #94a3b8; stroke-width: 0.6; }
+  </style>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+    <path d="M 0 0 L 8 4 L 0 8 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect x="15" y="15" width="1770" height="1220" class="border"/>
+<text x="35" y="43" font-size="23" font-weight="700">Ω形立柱生产图预览</text>
+<text x="1760" y="42" text-anchor="end" class="label">模板视图规则：截面图, XZ 面侧视图, YZ 面侧视图, 孔型详图, 三维透视图, 展开图</text>
+<rect x="30" y="60" width="430" height="350" class="panel"/>
+<text x="42" y="84" class="panel-title">三维透视图</text>
+<line x1="30" y1="92" x2="460" y2="92" class="thin"/>
+<polyline points="72.30,238.50 72.30,243.15 72.35,243.88 72.49,244.51 72.74,245.04 73.07,245.47 73.51,245.81 74.04,246.06 74.67,246.20 75.40,246.25 92.45,246.25 93.21,246.22 93.94,246.11 94.64,245.94 95.31,245.69 95.95,245.38 96.56,244.99 97.14,244.54 97.69,244.01 129.06,211.29 129.61,210.76 130.19,210.31 130.80,209.92 131.44,209.61 132.11,209.36 132.81,209.19 133.54,209.08 134.30,209.05 174.60,209.05 175.33,209.10 175.96,209.24 176.49,209.49 176.93,209.82 177.26,210.26 177.51,210.79 177.65,211.42 177.70,212.15 177.70,269.50 177.54,270.54 177.10,271.35 176.42,271.98 175.55,272.46 174.54,272.83 173.43,273.12 172.28,273.38 171.12,273.63 170.01,273.92 169.00,274.29 168.13,274.77 167.45,275.40 167.01,276.21 166.85,277.25 166.85,292.75 167.01,293.79 167.45,294.60 168.13,295.23 169.00,295.71 170.01,296.08 171.12,296.37 172.28,296.62 173.43,296.88 174.54,297.17 175.55,297.54 176.42,298.02 177.10,298.65 177.54,299.46 177.70,300.50 177.65,358.58 177.51,359.21 177.26,359.74 176.93,360.18 176.49,360.51 175.96,360.76 175.33,360.90 174.60,360.95 134.30,360.95 133.54,360.92 132.81,360.81 132.11,360.64 131.44,360.39 130.80,360.08 130.19,359.69 129.61,359.24 129.06,358.71 97.69,325.99 97.14,325.46 96.56,325.01 95.95,324.62 95.31,324.31 94.64,324.06 93.94,323.89 93.21,323.78 92.45,323.75 75.40,323.75 74.67,323.80 74.04,323.94 73.51,324.19 73.07,324.52 72.74,324.96 72.49,325.49 72.35,326.12 72.30,326.85 72.30,331.50" class="outline"/>
+<polyline points="207.30,113.50 207.30,118.15 207.35,118.88 207.49,119.51 207.74,120.04 208.07,120.47 208.51,120.81 209.04,121.06 209.67,121.20 210.40,121.25 227.45,121.25 228.21,121.22 228.94,121.11 229.64,120.94 230.31,120.69 230.95,120.38 231.56,119.99 232.14,119.54 232.69,119.01 264.06,86.29 264.61,85.76 265.19,85.31 265.80,84.92 266.44,84.61 267.11,84.36 267.81,84.19 268.54,84.08 269.30,84.05 309.60,84.05 310.33,84.10 310.96,84.24 311.49,84.49 311.93,84.82 312.26,85.26 312.51,85.79 312.65,86.42 312.70,87.15 312.70,144.50 312.54,145.54 312.10,146.35 311.42,146.98 310.55,147.46 309.54,147.83 308.43,148.12 307.27,148.38 306.12,148.63 305.01,148.92 304.00,149.29 303.13,149.77 302.45,150.40 302.01,151.21 301.85,152.25 301.85,167.75 302.01,168.79 302.45,169.60 303.13,170.23 304.00,170.71 305.01,171.08 306.12,171.37 307.27,171.62 308.43,171.88 309.54,172.17 310.55,172.54 311.42,173.02 312.10,173.65 312.54,174.46 312.70,175.50 312.65,233.58 312.51,234.21 312.26,234.74 311.93,235.18 311.49,235.51 310.96,235.76 310.33,235.90 309.60,235.95 269.30,235.95 268.54,235.92 267.81,235.81 267.11,235.64 266.44,235.39 265.80,235.08 265.19,234.69 264.61,234.24 264.06,233.71 232.69,200.99 232.14,200.46 231.56,200.01 230.95,199.62 230.31,199.31 229.64,199.06 228.94,198.89 228.21,198.78 227.45,198.75 210.40,198.75 209.67,198.80 209.04,198.94 208.51,199.19 208.07,199.52 207.74,199.96 207.49,200.49 207.35,201.12 207.30,201.85 207.30,206.50" class="outline"/>
+<line x1="72.30" y1="238.50" x2="207.30" y2="113.50" class="thin"/>
+<line x1="132.81" y1="209.19" x2="267.81" y2="84.19" class="thin"/>
+<line x1="166.85" y1="277.25" x2="301.85" y2="152.25" class="thin"/>
+<line x1="132.81" y1="360.81" x2="267.81" y2="235.81" class="thin"/>
+<line x1="72.30" y1="331.50" x2="207.30" y2="206.50" class="thin"/>
+<circle cx="180.17" cy="237.65" r="2.5" class="hole"/>
+<circle cx="197.05" cy="222.02" r="2.5" class="hole"/>
+<circle cx="213.92" cy="206.40" r="2.5" class="hole"/>
+<circle cx="230.80" cy="190.77" r="2.5" class="hole"/>
+<circle cx="247.67" cy="175.15" r="2.5" class="hole"/>
+<circle cx="264.55" cy="159.52" r="2.5" class="hole"/>
+<circle cx="281.42" cy="143.90" r="2.5" class="hole"/>
+<circle cx="298.30" cy="128.27" r="2.5" class="hole"/>
+<text x="48" y="382" class="label">开口方向</text><line x1="125" y1="376" x2="82" y2="376" class="dimension"/>
+<text x="445" y="392" text-anchor="end" class="small">L=3000 mm · 示意不按比例</text>
+<rect x="480" y="60" width="580" height="350" class="panel"/>
+<text x="492" y="84" class="panel-title">截面图</text>
+<line x1="480" y1="92" x2="1060" y2="92" class="thin"/>
+<polyline points="650.00,160.00 650.00,167.50 650.08,168.67 650.31,169.69 650.70,170.55 651.25,171.25 651.95,171.80 652.81,172.19 653.83,172.42 655.00,172.50 682.50,172.50 683.73,172.44 684.90,172.27 686.03,171.99 687.11,171.60 688.15,171.09 689.13,170.47 690.07,169.74 690.96,168.89 741.54,116.11 742.43,115.26 743.37,114.53 744.35,113.91 745.39,113.40 746.47,113.01 747.60,112.73 748.77,112.56 750.00,112.50 815.00,112.50 816.17,112.58 817.19,112.81 818.05,113.20 818.75,113.75 819.30,114.45 819.69,115.31 819.92,116.33 820.00,117.50 820.00,210.00 819.74,211.67 819.03,212.99 817.93,214.00 816.53,214.77 814.90,215.37 813.11,215.84 811.25,216.25 809.39,216.66 807.60,217.13 805.97,217.73 804.57,218.50 803.47,219.51 802.76,220.83 802.50,222.50 802.50,247.50 802.76,249.17 803.47,250.49 804.57,251.50 805.97,252.27 807.60,252.87 809.39,253.34 811.25,253.75 813.11,254.16 814.90,254.63 816.53,255.23 817.93,256.00 819.03,257.01 819.74,258.33 820.00,260.00 819.92,353.67 819.69,354.69 819.30,355.55 818.75,356.25 818.05,356.80 817.19,357.19 816.17,357.42 815.00,357.50 750.00,357.50 748.77,357.44 747.60,357.27 746.47,356.99 745.39,356.60 744.35,356.09 743.37,355.47 742.43,354.74 741.54,353.89 690.96,301.11 690.07,300.26 689.13,299.53 688.15,298.91 687.11,298.40 686.03,298.01 684.90,297.73 683.73,297.56 682.50,297.50 655.00,297.50 653.83,297.58 652.81,297.81 651.95,298.20 651.25,298.75 650.70,299.45 650.31,300.31 650.08,301.33 650.00,302.50 650.00,310.00" fill="none" stroke="#0f172a" stroke-width="5.00" stroke-linejoin="round"/>
+<line x1="555.0" y1="235.0" x2="915.0" y2="235.0" class="centerline"/>
+<line x1="735.0" y1="85.0" x2="735.0" y2="385.0" class="centerline"/>
+<circle cx="822.50" cy="160.00" r="3" fill="#0891b2"/><text x="829.50" y="155.00" class="small">面1</text>
+<circle cx="822.50" cy="310.00" r="3" fill="#0891b2"/><text x="829.50" y="305.00" class="small">面2</text>
+<circle cx="778.75" cy="110.00" r="3" fill="#0891b2"/><text x="785.75" y="105.00" class="small">面3</text>
+<circle cx="666.25" cy="172.50" r="3" fill="#0891b2"/><text x="673.25" y="167.50" class="small">面4</text>
+<circle cx="647.50" cy="166.25" r="3" fill="#0891b2"/><text x="654.50" y="161.25" class="small">面5</text>
+<text x="495" y="378" class="small">截面 100 × 70 mm　开口 50 mm　t=2 mm　Rₙ=2 mm</text>
+<line x1="835.0" y1="330.0" x2="1025.0" y2="330.0" stroke="#1d4ed8" stroke-width="7"/>
+<text x="930.0" y="354.0" text-anchor="middle" class="small">展开宽 269.43 mm / 原料宽 300 mm</text>
+<rect x="1080" y="60" width="690" height="350" class="panel"/>
+<text x="1092" y="84" class="panel-title">孔型详图</text>
+<line x1="1080" y1="92" x2="1770" y2="92" class="thin"/>
+<circle cx="1185.0" cy="220.0" r="42.0" class="outline"/>
+<line x1="1143.0" y1="220.0" x2="1227.0" y2="220.0" class="dimension"/>
+<text x="1185.0" y="295" text-anchor="middle" class="label">圆孔 ⌀11 mm</text>
+<path d="M 1390.0 150.0 L 1438.0 220.0 L 1390.0 290.0 L 1342.0 220.0 Z" class="outline"/>
+<text x="1390.0" y="315" text-anchor="middle" class="small">菱形孔 H=20　Wₘ=12　Wₑ=8 mm</text>
+<path d="M 1545.0 162.0 L 1655.0 162.0 L 1642.0 278.0 L 1558.0 278.0 Z" class="outline"/>
+<text x="1600.0" y="315" text-anchor="middle" class="small">梯形孔 H=14　Wₜ=12　Wᵦ=10 mm</text>
+<text x="1098" y="382" class="small">孔距 P=75 mm；交替序列首孔规则来自 template.holeRules</text>
+<rect x="30" y="430" width="480" height="600" class="panel"/>
+<text x="42" y="454" class="panel-title">XZ 面侧视图</text>
+<line x1="30" y1="462" x2="510" y2="462" class="thin"/>
+<rect x="155.0" y="485.0" width="230.0" height="505.0" class="outline"/>
+<ellipse cx="339.00" cy="986.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 978.04 L 352.80 980.24 L 339.00 982.44 L 325.20 980.24 Z" class="hole"/>
+<ellipse cx="339.00" cy="973.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 965.41 L 352.80 967.61 L 339.00 969.81 L 325.20 967.61 Z" class="hole"/>
+<ellipse cx="339.00" cy="961.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 952.79 L 352.80 954.99 L 339.00 957.19 L 325.20 954.99 Z" class="hole"/>
+<ellipse cx="339.00" cy="948.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 940.16 L 352.80 942.36 L 339.00 944.56 L 325.20 942.36 Z" class="hole"/>
+<ellipse cx="339.00" cy="936.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 927.54 L 352.80 929.74 L 339.00 931.94 L 325.20 929.74 Z" class="hole"/>
+<ellipse cx="339.00" cy="923.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 914.91 L 352.80 917.11 L 339.00 919.31 L 325.20 917.11 Z" class="hole"/>
+<ellipse cx="339.00" cy="910.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 902.29 L 352.80 904.49 L 339.00 906.69 L 325.20 904.49 Z" class="hole"/>
+<ellipse cx="339.00" cy="898.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 889.66 L 352.80 891.86 L 339.00 894.06 L 325.20 891.86 Z" class="hole"/>
+<ellipse cx="339.00" cy="885.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 877.04 L 352.80 879.24 L 339.00 881.44 L 325.20 879.24 Z" class="hole"/>
+<ellipse cx="339.00" cy="872.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 864.41 L 352.80 866.61 L 339.00 868.81 L 325.20 866.61 Z" class="hole"/>
+<ellipse cx="339.00" cy="860.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 851.79 L 352.80 853.99 L 339.00 856.19 L 325.20 853.99 Z" class="hole"/>
+<ellipse cx="339.00" cy="847.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 839.16 L 352.80 841.36 L 339.00 843.56 L 325.20 841.36 Z" class="hole"/>
+<ellipse cx="339.00" cy="835.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 826.54 L 352.80 828.74 L 339.00 830.94 L 325.20 828.74 Z" class="hole"/>
+<ellipse cx="339.00" cy="822.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 813.91 L 352.80 816.11 L 339.00 818.31 L 325.20 816.11 Z" class="hole"/>
+<ellipse cx="339.00" cy="809.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 801.29 L 352.80 803.49 L 339.00 805.69 L 325.20 803.49 Z" class="hole"/>
+<ellipse cx="339.00" cy="797.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 788.66 L 352.80 790.86 L 339.00 793.06 L 325.20 790.86 Z" class="hole"/>
+<ellipse cx="339.00" cy="784.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 776.04 L 352.80 778.24 L 339.00 780.44 L 325.20 778.24 Z" class="hole"/>
+<ellipse cx="339.00" cy="771.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 763.41 L 352.80 765.61 L 339.00 767.81 L 325.20 765.61 Z" class="hole"/>
+<ellipse cx="339.00" cy="759.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 750.79 L 352.80 752.99 L 339.00 755.19 L 325.20 752.99 Z" class="hole"/>
+<ellipse cx="339.00" cy="746.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 738.16 L 352.80 740.36 L 339.00 742.56 L 325.20 740.36 Z" class="hole"/>
+<ellipse cx="339.00" cy="734.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 725.54 L 352.80 727.74 L 339.00 729.94 L 325.20 727.74 Z" class="hole"/>
+<ellipse cx="339.00" cy="721.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 712.91 L 352.80 715.11 L 339.00 717.31 L 325.20 715.11 Z" class="hole"/>
+<ellipse cx="339.00" cy="708.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 700.29 L 352.80 702.49 L 339.00 704.69 L 325.20 702.49 Z" class="hole"/>
+<ellipse cx="339.00" cy="696.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 687.66 L 352.80 689.86 L 339.00 692.06 L 325.20 689.86 Z" class="hole"/>
+<ellipse cx="339.00" cy="683.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 675.04 L 352.80 677.24 L 339.00 679.44 L 325.20 677.24 Z" class="hole"/>
+<ellipse cx="339.00" cy="670.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 662.41 L 352.80 664.61 L 339.00 666.81 L 325.20 664.61 Z" class="hole"/>
+<ellipse cx="339.00" cy="658.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 649.79 L 352.80 651.99 L 339.00 654.19 L 325.20 651.99 Z" class="hole"/>
+<ellipse cx="339.00" cy="645.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 637.16 L 352.80 639.36 L 339.00 641.56 L 325.20 639.36 Z" class="hole"/>
+<ellipse cx="339.00" cy="633.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 624.54 L 352.80 626.74 L 339.00 628.94 L 325.20 626.74 Z" class="hole"/>
+<ellipse cx="339.00" cy="620.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 611.91 L 352.80 614.11 L 339.00 616.31 L 325.20 614.11 Z" class="hole"/>
+<ellipse cx="339.00" cy="607.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 599.29 L 352.80 601.49 L 339.00 603.69 L 325.20 601.49 Z" class="hole"/>
+<ellipse cx="339.00" cy="595.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 586.66 L 352.80 588.86 L 339.00 591.06 L 325.20 588.86 Z" class="hole"/>
+<ellipse cx="339.00" cy="582.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 574.04 L 352.80 576.24 L 339.00 578.44 L 325.20 576.24 Z" class="hole"/>
+<ellipse cx="339.00" cy="569.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 561.41 L 352.80 563.61 L 339.00 565.81 L 325.20 563.61 Z" class="hole"/>
+<ellipse cx="339.00" cy="557.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 548.79 L 352.80 550.99 L 339.00 553.19 L 325.20 550.99 Z" class="hole"/>
+<ellipse cx="339.00" cy="544.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 536.16 L 352.80 538.36 L 339.00 540.56 L 325.20 538.36 Z" class="hole"/>
+<ellipse cx="339.00" cy="532.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 523.54 L 352.80 525.74 L 339.00 527.94 L 325.20 525.74 Z" class="hole"/>
+<ellipse cx="339.00" cy="519.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 510.91 L 352.80 513.11 L 339.00 515.31 L 325.20 513.11 Z" class="hole"/>
+<ellipse cx="339.00" cy="506.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 498.29 L 352.80 500.49 L 339.00 502.69 L 325.20 500.49 Z" class="hole"/>
+<ellipse cx="339.00" cy="494.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 339.00 485.66 L 352.80 487.86 L 339.00 490.06 L 325.20 487.86 Z" class="hole"/>
+<ellipse cx="201.00" cy="986.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 978.04 L 214.80 980.24 L 201.00 982.44 L 187.20 980.24 Z" class="hole"/>
+<ellipse cx="201.00" cy="973.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 965.41 L 214.80 967.61 L 201.00 969.81 L 187.20 967.61 Z" class="hole"/>
+<ellipse cx="201.00" cy="961.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 952.79 L 214.80 954.99 L 201.00 957.19 L 187.20 954.99 Z" class="hole"/>
+<ellipse cx="201.00" cy="948.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 940.16 L 214.80 942.36 L 201.00 944.56 L 187.20 942.36 Z" class="hole"/>
+<ellipse cx="201.00" cy="936.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 927.54 L 214.80 929.74 L 201.00 931.94 L 187.20 929.74 Z" class="hole"/>
+<ellipse cx="201.00" cy="923.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 914.91 L 214.80 917.11 L 201.00 919.31 L 187.20 917.11 Z" class="hole"/>
+<ellipse cx="201.00" cy="910.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 902.29 L 214.80 904.49 L 201.00 906.69 L 187.20 904.49 Z" class="hole"/>
+<ellipse cx="201.00" cy="898.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 889.66 L 214.80 891.86 L 201.00 894.06 L 187.20 891.86 Z" class="hole"/>
+<ellipse cx="201.00" cy="885.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 877.04 L 214.80 879.24 L 201.00 881.44 L 187.20 879.24 Z" class="hole"/>
+<ellipse cx="201.00" cy="872.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 864.41 L 214.80 866.61 L 201.00 868.81 L 187.20 866.61 Z" class="hole"/>
+<ellipse cx="201.00" cy="860.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 851.79 L 214.80 853.99 L 201.00 856.19 L 187.20 853.99 Z" class="hole"/>
+<ellipse cx="201.00" cy="847.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 839.16 L 214.80 841.36 L 201.00 843.56 L 187.20 841.36 Z" class="hole"/>
+<ellipse cx="201.00" cy="835.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 826.54 L 214.80 828.74 L 201.00 830.94 L 187.20 828.74 Z" class="hole"/>
+<ellipse cx="201.00" cy="822.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 813.91 L 214.80 816.11 L 201.00 818.31 L 187.20 816.11 Z" class="hole"/>
+<ellipse cx="201.00" cy="809.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 801.29 L 214.80 803.49 L 201.00 805.69 L 187.20 803.49 Z" class="hole"/>
+<ellipse cx="201.00" cy="797.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 788.66 L 214.80 790.86 L 201.00 793.06 L 187.20 790.86 Z" class="hole"/>
+<ellipse cx="201.00" cy="784.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 776.04 L 214.80 778.24 L 201.00 780.44 L 187.20 778.24 Z" class="hole"/>
+<ellipse cx="201.00" cy="771.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 763.41 L 214.80 765.61 L 201.00 767.81 L 187.20 765.61 Z" class="hole"/>
+<ellipse cx="201.00" cy="759.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 750.79 L 214.80 752.99 L 201.00 755.19 L 187.20 752.99 Z" class="hole"/>
+<ellipse cx="201.00" cy="746.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 738.16 L 214.80 740.36 L 201.00 742.56 L 187.20 740.36 Z" class="hole"/>
+<ellipse cx="201.00" cy="734.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 725.54 L 214.80 727.74 L 201.00 729.94 L 187.20 727.74 Z" class="hole"/>
+<ellipse cx="201.00" cy="721.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 712.91 L 214.80 715.11 L 201.00 717.31 L 187.20 715.11 Z" class="hole"/>
+<ellipse cx="201.00" cy="708.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 700.29 L 214.80 702.49 L 201.00 704.69 L 187.20 702.49 Z" class="hole"/>
+<ellipse cx="201.00" cy="696.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 687.66 L 214.80 689.86 L 201.00 692.06 L 187.20 689.86 Z" class="hole"/>
+<ellipse cx="201.00" cy="683.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 675.04 L 214.80 677.24 L 201.00 679.44 L 187.20 677.24 Z" class="hole"/>
+<ellipse cx="201.00" cy="670.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 662.41 L 214.80 664.61 L 201.00 666.81 L 187.20 664.61 Z" class="hole"/>
+<ellipse cx="201.00" cy="658.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 649.79 L 214.80 651.99 L 201.00 654.19 L 187.20 651.99 Z" class="hole"/>
+<ellipse cx="201.00" cy="645.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 637.16 L 214.80 639.36 L 201.00 641.56 L 187.20 639.36 Z" class="hole"/>
+<ellipse cx="201.00" cy="633.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 624.54 L 214.80 626.74 L 201.00 628.94 L 187.20 626.74 Z" class="hole"/>
+<ellipse cx="201.00" cy="620.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 611.91 L 214.80 614.11 L 201.00 616.31 L 187.20 614.11 Z" class="hole"/>
+<ellipse cx="201.00" cy="607.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 599.29 L 214.80 601.49 L 201.00 603.69 L 187.20 601.49 Z" class="hole"/>
+<ellipse cx="201.00" cy="595.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 586.66 L 214.80 588.86 L 201.00 591.06 L 187.20 588.86 Z" class="hole"/>
+<ellipse cx="201.00" cy="582.55" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 574.04 L 214.80 576.24 L 201.00 578.44 L 187.20 576.24 Z" class="hole"/>
+<ellipse cx="201.00" cy="569.92" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 561.41 L 214.80 563.61 L 201.00 565.81 L 187.20 563.61 Z" class="hole"/>
+<ellipse cx="201.00" cy="557.30" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 548.79 L 214.80 550.99 L 201.00 553.19 L 187.20 550.99 Z" class="hole"/>
+<ellipse cx="201.00" cy="544.67" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 536.16 L 214.80 538.36 L 201.00 540.56 L 187.20 538.36 Z" class="hole"/>
+<ellipse cx="201.00" cy="532.05" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 523.54 L 214.80 525.74 L 201.00 527.94 L 187.20 525.74 Z" class="hole"/>
+<ellipse cx="201.00" cy="519.42" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 510.91 L 214.80 513.11 L 201.00 515.31 L 187.20 513.11 Z" class="hole"/>
+<ellipse cx="201.00" cy="506.80" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 498.29 L 214.80 500.49 L 201.00 502.69 L 187.20 500.49 Z" class="hole"/>
+<ellipse cx="201.00" cy="494.17" rx="12.65" ry="1.40" class="hole"/>
+<path d="M 201.00 485.66 L 214.80 487.86 L 201.00 490.06 L 187.20 487.86 Z" class="hole"/>
+<line x1="123.0" y1="485.0" x2="123.0" y2="990.0" class="dimension"/>
+<text x="113.0" y="737.5" transform="rotate(-90 113.0 737.5)" text-anchor="middle" class="label">L=3000 mm</text>
+<text x="45" y="1012" class="small">首孔中心 20.5；交替时首菱形孔位于两圆孔中间；P=75；顶部预留 0 mm</text>
+<rect x="530" y="430" width="480" height="600" class="panel"/>
+<text x="542" y="454" class="panel-title">YZ 面侧视图</text>
+<line x1="530" y1="462" x2="1010" y2="462" class="thin"/>
+<rect x="650.0" y="485.0" width="240.0" height="505.0" class="outline"/>
+<path d="M 806.00 982.11 L 847.14 982.11 L 843.71 986.11 L 809.43 986.11 Z" class="hole"/>
+<ellipse cx="826.57" cy="977.80" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 969.48 L 847.14 969.48 L 843.71 973.48 L 809.43 973.48 Z" class="hole"/>
+<ellipse cx="826.57" cy="965.17" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 956.86 L 847.14 956.86 L 843.71 960.86 L 809.43 960.86 Z" class="hole"/>
+<ellipse cx="826.57" cy="952.55" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 944.23 L 847.14 944.23 L 843.71 948.23 L 809.43 948.23 Z" class="hole"/>
+<ellipse cx="826.57" cy="939.92" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 931.61 L 847.14 931.61 L 843.71 935.61 L 809.43 935.61 Z" class="hole"/>
+<ellipse cx="826.57" cy="927.30" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 918.98 L 847.14 918.98 L 843.71 922.98 L 809.43 922.98 Z" class="hole"/>
+<ellipse cx="826.57" cy="914.67" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 906.36 L 847.14 906.36 L 843.71 910.36 L 809.43 910.36 Z" class="hole"/>
+<ellipse cx="826.57" cy="902.05" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 893.73 L 847.14 893.73 L 843.71 897.73 L 809.43 897.73 Z" class="hole"/>
+<ellipse cx="826.57" cy="889.42" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 881.11 L 847.14 881.11 L 843.71 885.11 L 809.43 885.11 Z" class="hole"/>
+<ellipse cx="826.57" cy="876.80" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 868.48 L 847.14 868.48 L 843.71 872.48 L 809.43 872.48 Z" class="hole"/>
+<ellipse cx="826.57" cy="864.17" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 855.86 L 847.14 855.86 L 843.71 859.86 L 809.43 859.86 Z" class="hole"/>
+<ellipse cx="826.57" cy="851.55" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 843.23 L 847.14 843.23 L 843.71 847.23 L 809.43 847.23 Z" class="hole"/>
+<ellipse cx="826.57" cy="838.92" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 830.61 L 847.14 830.61 L 843.71 834.61 L 809.43 834.61 Z" class="hole"/>
+<ellipse cx="826.57" cy="826.30" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 817.98 L 847.14 817.98 L 843.71 821.98 L 809.43 821.98 Z" class="hole"/>
+<ellipse cx="826.57" cy="813.67" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 805.36 L 847.14 805.36 L 843.71 809.36 L 809.43 809.36 Z" class="hole"/>
+<ellipse cx="826.57" cy="801.05" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 792.73 L 847.14 792.73 L 843.71 796.73 L 809.43 796.73 Z" class="hole"/>
+<ellipse cx="826.57" cy="788.42" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 780.11 L 847.14 780.11 L 843.71 784.11 L 809.43 784.11 Z" class="hole"/>
+<ellipse cx="826.57" cy="775.80" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 767.48 L 847.14 767.48 L 843.71 771.48 L 809.43 771.48 Z" class="hole"/>
+<ellipse cx="826.57" cy="763.17" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 754.86 L 847.14 754.86 L 843.71 758.86 L 809.43 758.86 Z" class="hole"/>
+<ellipse cx="826.57" cy="750.55" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 742.23 L 847.14 742.23 L 843.71 746.23 L 809.43 746.23 Z" class="hole"/>
+<ellipse cx="826.57" cy="737.92" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 729.61 L 847.14 729.61 L 843.71 733.61 L 809.43 733.61 Z" class="hole"/>
+<ellipse cx="826.57" cy="725.30" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 716.98 L 847.14 716.98 L 843.71 720.98 L 809.43 720.98 Z" class="hole"/>
+<ellipse cx="826.57" cy="712.67" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 704.36 L 847.14 704.36 L 843.71 708.36 L 809.43 708.36 Z" class="hole"/>
+<ellipse cx="826.57" cy="700.05" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 691.73 L 847.14 691.73 L 843.71 695.73 L 809.43 695.73 Z" class="hole"/>
+<ellipse cx="826.57" cy="687.42" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 679.11 L 847.14 679.11 L 843.71 683.11 L 809.43 683.11 Z" class="hole"/>
+<ellipse cx="826.57" cy="674.80" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 666.48 L 847.14 666.48 L 843.71 670.48 L 809.43 670.48 Z" class="hole"/>
+<ellipse cx="826.57" cy="662.17" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 653.86 L 847.14 653.86 L 843.71 657.86 L 809.43 657.86 Z" class="hole"/>
+<ellipse cx="826.57" cy="649.55" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 641.23 L 847.14 641.23 L 843.71 645.23 L 809.43 645.23 Z" class="hole"/>
+<ellipse cx="826.57" cy="636.92" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 628.61 L 847.14 628.61 L 843.71 632.61 L 809.43 632.61 Z" class="hole"/>
+<ellipse cx="826.57" cy="624.30" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 615.98 L 847.14 615.98 L 843.71 619.98 L 809.43 619.98 Z" class="hole"/>
+<ellipse cx="826.57" cy="611.67" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 603.36 L 847.14 603.36 L 843.71 607.36 L 809.43 607.36 Z" class="hole"/>
+<ellipse cx="826.57" cy="599.05" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 590.73 L 847.14 590.73 L 843.71 594.73 L 809.43 594.73 Z" class="hole"/>
+<ellipse cx="826.57" cy="586.42" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 578.11 L 847.14 578.11 L 843.71 582.11 L 809.43 582.11 Z" class="hole"/>
+<ellipse cx="826.57" cy="573.80" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 565.48 L 847.14 565.48 L 843.71 569.48 L 809.43 569.48 Z" class="hole"/>
+<ellipse cx="826.57" cy="561.17" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 552.86 L 847.14 552.86 L 843.71 556.86 L 809.43 556.86 Z" class="hole"/>
+<ellipse cx="826.57" cy="548.55" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 540.23 L 847.14 540.23 L 843.71 544.23 L 809.43 544.23 Z" class="hole"/>
+<ellipse cx="826.57" cy="535.92" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 527.61 L 847.14 527.61 L 843.71 531.61 L 809.43 531.61 Z" class="hole"/>
+<ellipse cx="826.57" cy="523.30" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 514.98 L 847.14 514.98 L 843.71 518.98 L 809.43 518.98 Z" class="hole"/>
+<ellipse cx="826.57" cy="510.67" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 502.36 L 847.14 502.36 L 843.71 506.36 L 809.43 506.36 Z" class="hole"/>
+<ellipse cx="826.57" cy="498.05" rx="18.86" ry="1.40" class="hole"/>
+<path d="M 806.00 489.73 L 847.14 489.73 L 843.71 493.73 L 809.43 493.73 Z" class="hole"/>
+<ellipse cx="679.14" cy="986.97" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="974.35" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="961.72" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="949.10" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="936.47" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="923.85" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="911.22" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="898.60" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="885.97" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="873.35" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="860.72" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="848.10" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="835.47" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="822.85" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="810.22" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="797.60" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="784.97" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="772.35" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="759.72" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="747.10" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="734.47" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="721.85" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="709.22" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="696.60" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="683.97" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="671.35" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="658.72" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="646.10" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="633.47" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="620.85" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="608.22" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="595.60" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="582.97" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="570.35" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="557.72" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="545.10" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="532.47" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="519.85" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="507.22" rx="18.86" ry="1.40" class="hole"/>
+<ellipse cx="679.14" cy="494.59" rx="18.86" ry="1.40" class="hole"/>
+<line x1="618.0" y1="485.0" x2="618.0" y2="990.0" class="dimension"/>
+<text x="608.0" y="737.5" transform="rotate(-90 608.0 737.5)" text-anchor="middle" class="label">L=3000 mm</text>
+<text x="545" y="1012" class="small">面3首孔 35；面4首孔 18；P=75；顶部预留 0 mm</text>
+<rect x="1030" y="430" width="740" height="600" class="panel"/>
+<text x="1042" y="454" class="panel-title">孔表 / 材料与工艺信息</text>
+<line x1="1030" y1="462" x2="1770" y2="462" class="thin"/>
+<rect x="1045.0" y="475.0" width="80" height="25.0" class="table-head"/><text x="1085.0" y="492.0" text-anchor="middle" class="small">面</text>
+<rect x="1125.0" y="475.0" width="90" height="25.0" class="table-head"/><text x="1170.0" y="492.0" text-anchor="middle" class="small">孔型</text>
+<rect x="1215.0" y="475.0" width="60" height="25.0" class="table-head"/><text x="1245.0" y="492.0" text-anchor="middle" class="small">数量</text>
+<rect x="1275.0" y="475.0" width="90" height="25.0" class="table-head"/><text x="1320.0" y="492.0" text-anchor="middle" class="small">首孔Z</text>
+<rect x="1365.0" y="475.0" width="90" height="25.0" class="table-head"/><text x="1410.0" y="492.0" text-anchor="middle" class="small">末孔Z</text>
+<rect x="1455.0" y="475.0" width="75" height="25.0" class="table-head"/><text x="1492.5" y="492.0" text-anchor="middle" class="small">节距</text>
+<rect x="1045.0" y="500.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="517.0" text-anchor="middle" class="small">面1</text>
+<rect x="1125.0" y="500.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="517.0" text-anchor="middle" class="small">圆孔</text>
+<rect x="1215.0" y="500.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="517.0" text-anchor="middle" class="small">40</text>
+<rect x="1275.0" y="500.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="517.0" text-anchor="middle" class="small">20.5</text>
+<rect x="1365.0" y="500.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="517.0" text-anchor="middle" class="small">2945.5</text>
+<rect x="1455.0" y="500.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="517.0" text-anchor="middle" class="small">75</text>
+<rect x="1045.0" y="525.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="542.0" text-anchor="middle" class="small">面1</text>
+<rect x="1125.0" y="525.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="542.0" text-anchor="middle" class="small">菱形孔</text>
+<rect x="1215.0" y="525.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="542.0" text-anchor="middle" class="small">40</text>
+<rect x="1275.0" y="525.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="542.0" text-anchor="middle" class="small">58</text>
+<rect x="1365.0" y="525.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="542.0" text-anchor="middle" class="small">2983</text>
+<rect x="1455.0" y="525.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="542.0" text-anchor="middle" class="small">75</text>
+<rect x="1045.0" y="550.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="567.0" text-anchor="middle" class="small">面2</text>
+<rect x="1125.0" y="550.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="567.0" text-anchor="middle" class="small">圆孔</text>
+<rect x="1215.0" y="550.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="567.0" text-anchor="middle" class="small">40</text>
+<rect x="1275.0" y="550.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="567.0" text-anchor="middle" class="small">20.5</text>
+<rect x="1365.0" y="550.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="567.0" text-anchor="middle" class="small">2945.5</text>
+<rect x="1455.0" y="550.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="567.0" text-anchor="middle" class="small">75</text>
+<rect x="1045.0" y="575.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="592.0" text-anchor="middle" class="small">面2</text>
+<rect x="1125.0" y="575.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="592.0" text-anchor="middle" class="small">菱形孔</text>
+<rect x="1215.0" y="575.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="592.0" text-anchor="middle" class="small">40</text>
+<rect x="1275.0" y="575.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="592.0" text-anchor="middle" class="small">58</text>
+<rect x="1365.0" y="575.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="592.0" text-anchor="middle" class="small">2983</text>
+<rect x="1455.0" y="575.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="592.0" text-anchor="middle" class="small">75</text>
+<rect x="1045.0" y="600.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="617.0" text-anchor="middle" class="small">面3-上</text>
+<rect x="1125.0" y="600.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="617.0" text-anchor="middle" class="small">圆孔</text>
+<rect x="1215.0" y="600.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="617.0" text-anchor="middle" class="small">39</text>
+<rect x="1275.0" y="600.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="617.0" text-anchor="middle" class="small">72.5</text>
+<rect x="1365.0" y="600.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="617.0" text-anchor="middle" class="small">2922.5</text>
+<rect x="1455.0" y="600.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="617.0" text-anchor="middle" class="small">75</text>
+<rect x="1045.0" y="625.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="642.0" text-anchor="middle" class="small">面3-上</text>
+<rect x="1125.0" y="625.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="642.0" text-anchor="middle" class="small">梯形孔</text>
+<rect x="1215.0" y="625.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="642.0" text-anchor="middle" class="small">40</text>
+<rect x="1275.0" y="625.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="642.0" text-anchor="middle" class="small">35</text>
+<rect x="1365.0" y="625.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="642.0" text-anchor="middle" class="small">2960</text>
+<rect x="1455.0" y="625.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="642.0" text-anchor="middle" class="small">75</text>
+<rect x="1045.0" y="650.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="667.0" text-anchor="middle" class="small">面3-下</text>
+<rect x="1125.0" y="650.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="667.0" text-anchor="middle" class="small">圆孔</text>
+<rect x="1215.0" y="650.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="667.0" text-anchor="middle" class="small">39</text>
+<rect x="1275.0" y="650.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="667.0" text-anchor="middle" class="small">72.5</text>
+<rect x="1365.0" y="650.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="667.0" text-anchor="middle" class="small">2922.5</text>
+<rect x="1455.0" y="650.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="667.0" text-anchor="middle" class="small">75</text>
+<rect x="1045.0" y="675.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="692.0" text-anchor="middle" class="small">面3-下</text>
+<rect x="1125.0" y="675.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="692.0" text-anchor="middle" class="small">梯形孔</text>
+<rect x="1215.0" y="675.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="692.0" text-anchor="middle" class="small">40</text>
+<rect x="1275.0" y="675.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="692.0" text-anchor="middle" class="small">35</text>
+<rect x="1365.0" y="675.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="692.0" text-anchor="middle" class="small">2960</text>
+<rect x="1455.0" y="675.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="692.0" text-anchor="middle" class="small">75</text>
+<rect x="1045.0" y="700.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="717.0" text-anchor="middle" class="small">面4-上</text>
+<rect x="1125.0" y="700.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="717.0" text-anchor="middle" class="small">圆孔</text>
+<rect x="1215.0" y="700.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="717.0" text-anchor="middle" class="small">40</text>
+<rect x="1275.0" y="700.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="717.0" text-anchor="middle" class="small">18</text>
+<rect x="1365.0" y="700.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="717.0" text-anchor="middle" class="small">2943</text>
+<rect x="1455.0" y="700.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="717.0" text-anchor="middle" class="small">75</text>
+<rect x="1045.0" y="725.0" width="80" height="25.0" class="table-cell"/><text x="1085.0" y="742.0" text-anchor="middle" class="small">面4-下</text>
+<rect x="1125.0" y="725.0" width="90" height="25.0" class="table-cell"/><text x="1170.0" y="742.0" text-anchor="middle" class="small">圆孔</text>
+<rect x="1215.0" y="725.0" width="60" height="25.0" class="table-cell"/><text x="1245.0" y="742.0" text-anchor="middle" class="small">40</text>
+<rect x="1275.0" y="725.0" width="90" height="25.0" class="table-cell"/><text x="1320.0" y="742.0" text-anchor="middle" class="small">18</text>
+<rect x="1365.0" y="725.0" width="90" height="25.0" class="table-cell"/><text x="1410.0" y="742.0" text-anchor="middle" class="small">2943</text>
+<rect x="1455.0" y="725.0" width="75" height="25.0" class="table-cell"/><text x="1492.5" y="742.0" text-anchor="middle" class="small">75</text>
+<text x="1048" y="772.0" class="label">材料：Q235 / GB/T 700</text>
+<text x="1048" y="795.0" class="label">厚度：2 mm　中性层半径：2 mm</text>
+<text x="1048" y="818.0" class="label">表面处理：喷粉</text>
+<text x="1048" y="841.0" class="label">原料类型：cold_formed_thin_walled_steel　原料宽：300 mm</text>
+<text x="1048" y="864.0" class="label">工艺：展开冲孔 → 冷弯成形 → 定尺切断；折弯扣除：industry_default</text>
+<text x="1048" y="887.0" class="label">校核：孔边距 / 孔至折弯线 / 切断余量采用 industry_default</text>
+<rect x="30" y="1050.0" width="1740" height="165" class="panel"/>
+<line x1="1030" y1="1050.0" x2="1030" y2="1215.0" class="thin"/>
+<text x="50" y="1082.0" font-size="20" font-weight="700">材料与工艺说明</text>
+<text x="50" y="1112.0" class="label">材料 Q235 冷弯薄壁钢 2.0mm 喷粉　t=2 mm　表面处理 喷粉</text>
+<text x="50" y="1138.0" class="label">立柱长度 3000 mm　展开宽 269.43 mm　孔距 75 mm</text>
+<text x="50" y="1164.0" class="label">工艺要求：真实冲孔、冷弯薄壁成形、行业默认折弯扣除与校核阈值；本文件为 SVG 生产图预览，不替代正式审签图。</text>
+<text x="50" y="1190.0" class="small">drawingRules.notes：material / thickness / surface treatment / height / tolerance / inspection requirements</text>
+<rect x="1045.0" y="1065.0" width="350.0" height="42.0" class="table-cell"/><text x="1055.0" y="1081.0" class="tiny">图名</text><text x="1120.0" y="1092.0" class="label">Ω形立柱生产图预览</text>
+<rect x="1395.0" y="1065.0" width="350.0" height="42.0" class="table-cell"/><text x="1405.0" y="1081.0" class="tiny">模板</text><text x="1470.0" y="1092.0" class="label">omega-column</text>
+<rect x="1045.0" y="1107.0" width="350.0" height="42.0" class="table-cell"/><text x="1055.0" y="1123.0" class="tiny">实例</text><text x="1120.0" y="1134.0" class="label">omega-column-standard</text>
+<rect x="1395.0" y="1107.0" width="350.0" height="42.0" class="table-cell"/><text x="1405.0" y="1123.0" class="tiny">版本</text><text x="1470.0" y="1134.0" class="label">0.1.0</text>
+<rect x="1045.0" y="1149.0" width="350.0" height="42.0" class="table-cell"/><text x="1055.0" y="1165.0" class="tiny">比例</text><text x="1120.0" y="1176.0" class="label">NTS</text>
+<rect x="1395.0" y="1149.0" width="350.0" height="42.0" class="table-cell"/><text x="1405.0" y="1165.0" class="tiny">单位</text><text x="1470.0" y="1176.0" class="label">mm</text>
+</svg>

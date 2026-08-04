@@ -1,0 +1,65 @@
+{
+  "templateId": "ctpl-http-smoke",
+  "componentTemplateId": null,
+  "templateName": "HTTP????",
+  "parameters": {
+    "beamLength": 1600,
+    "hookLength": 140
+  },
+  "slots": [
+    {
+      "slotId": "beam_body",
+      "slotName": "?????",
+      "partTemplateId": "tpl-002",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 1600
+      },
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "assets": {}
+    },
+    {
+      "slotId": "right_hook",
+      "slotName": "???",
+      "partTemplateId": "tpl-004",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 140
+      },
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "position": [
+          1600,
+          0,
+          -70.0
+        ]
+      },
+      "assets": {}
+    }
+  ],
+  "rules": [],
+  "constraints": [
+    {
+      "from": "beam_body.right_end",
+      "to": "right_hook.faceB_outer_plane",
+      "type": "weld-mate"
+    }
+  ]
+}

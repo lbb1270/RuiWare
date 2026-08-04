@@ -1,0 +1,109 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>睿维设计 RuiWare Design</title>
+    <link rel="stylesheet" href="./styles.css?v=20260715-native4" />
+  </head>
+  <body>
+    <main id="loginView" class="login-view">
+      <section class="login-canvas" aria-label="睿维设计登录">
+        <div class="login-brand-block">
+          <img class="login-logo-image" src="./assets/ruiware-logo.svg" alt="睿维设计" />
+          <div>
+            <h1>睿维设计</h1>
+            <p>RuiWare Design</p>
+          </div>
+        </div>
+        <div class="login-product-title">工业货架三维智能设计平台</div>
+        <form id="loginForm" class="login-card">
+          <h2>账号登录</h2>
+          <label class="login-field">
+            <span class="field-icon user-icon" aria-hidden="true"></span>
+            <input name="username" autocomplete="username" value="admin" placeholder="请输入账号" />
+          </label>
+          <label class="login-field">
+            <span class="field-icon lock-icon" aria-hidden="true"></span>
+            <input name="password" type="password" autocomplete="current-password" value="1234" placeholder="请输入密码" />
+            <span class="field-eye eye-icon" aria-hidden="true"></span>
+          </label>
+          <label class="remember-line">
+            <input name="remember" type="checkbox" checked />
+            <span>记住登录</span>
+          </label>
+          <button class="primary login-submit" type="submit">登录</button>
+          <p id="loginError" class="error-text"></p>
+          <div class="login-divider"><span>或</span></div>
+          <button class="enterprise-login" type="button"><span class="office-icon" aria-hidden="true"></span>企业账号登录</button>
+        </form>
+      </section>
+    </main>
+
+    <main id="appView" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <img class="sidebar-logo-image" src="./assets/ruiware-logo.svg" alt="睿维设计" />
+          <div>
+            <strong>睿维设计</strong>
+            <small>RuiWare Design</small>
+          </div>
+        </div>
+        <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="收起导航">‹</button>
+        <nav id="mainNav" class="main-nav"></nav>
+        <div class="sidebar-user">
+          <span class="avatar">AD</span>
+          <div>
+            <strong>admin</strong>
+            <small>睿维科技 · 设计部</small>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+      </aside>
+      <section class="main-area">
+        <header class="topbar">
+          <div>
+            <p id="pageKicker">RuiWare Platform</p>
+            <h1 id="pageTitle">工作台</h1>
+          </div>
+          <div class="top-actions">
+            <label class="global-search">
+              <span aria-hidden="true"></span>
+              <input placeholder="搜索项目名称或编号" />
+            </label>
+            <button class="notification-button" type="button" aria-label="通知"><span></span><i>12</i></button>
+            <span class="top-avatar">AD</span>
+            <button id="logoutButton" class="top-user-name">admin</button>
+          </div>
+        </header>
+        <section id="content" class="content"></section>
+      </section>
+    </main>
+
+    <dialog id="detailDialog" class="detail-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="关闭">×</button>
+      </form>
+      <div id="detailContent"></div>
+    </dialog>
+
+    <dialog id="editDialog" class="edit-dialog">
+      <form id="editForm" method="dialog">
+        <div class="dialog-head">
+          <div>
+            <p id="editKicker">编辑</p>
+            <h2 id="editTitle">编辑数据</h2>
+          </div>
+          <button class="dialog-close" type="button" value="cancel" aria-label="关闭">×</button>
+        </div>
+        <div id="editFields" class="edit-fields"></div>
+        <div class="dialog-actions">
+          <button class="ghost" type="button" value="cancel">取消</button>
+          <button class="primary" type="submit" value="save">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js?v=20260715-native4"></script>
+  </body>
+</html>

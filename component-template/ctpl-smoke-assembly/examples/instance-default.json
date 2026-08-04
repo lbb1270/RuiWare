@@ -1,0 +1,102 @@
+{
+  "templateId": "ctpl-smoke-assembly",
+  "componentTemplateId": null,
+  "templateName": "烟测-矩管梁柱抓组件",
+  "parameters": {
+    "beamLength": 1500,
+    "hookLength": 130
+  },
+  "slots": [
+    {
+      "slotId": "beam_body",
+      "slotName": "矩管梁主体",
+      "partTemplateId": "tpl-002",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 1500
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "assets": {
+        "glb": "../../part-templates/rectangular-tube-beam/examples/output-default.glb",
+        "interfaces": "../../part-templates/rectangular-tube-beam/examples/interfaces-default.json"
+      }
+    },
+    {
+      "slotId": "left_hook",
+      "slotName": "左柱抓",
+      "partTemplateId": "tpl-004",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 130
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          -65.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "assets": {
+        "glb": "../../part-templates/beam-hook/examples/output-default.glb",
+        "interfaces": "../../part-templates/beam-hook/examples/interfaces-default.json"
+      }
+    },
+    {
+      "slotId": "right_hook",
+      "slotName": "右柱抓",
+      "partTemplateId": "tpl-004",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 130
+      },
+      "transform": {
+        "position": [
+          1500,
+          0,
+          -65.0
+        ],
+        "rotation": [
+          0,
+          0,
+          180
+        ]
+      },
+      "assets": {
+        "glb": "../../part-templates/beam-hook/examples/output-default.glb",
+        "interfaces": "../../part-templates/beam-hook/examples/interfaces-default.json"
+      }
+    }
+  ],
+  "rules": [],
+  "constraints": [
+    {
+      "type": "weld-mate",
+      "from": "beam_body.left_end",
+      "to": "left_hook.faceB_outer_plane"
+    },
+    {
+      "type": "weld-mate",
+      "from": "beam_body.right_end",
+      "to": "right_hook.faceB_outer_plane"
+    }
+  ]
+}

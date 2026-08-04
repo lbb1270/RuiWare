@@ -1,0 +1,245 @@
+{
+  "instanceId": "rectangular-tube-beam-default-instance",
+  "templateId": "rectangular-tube-beam",
+  "templateVersion": "0.1.0",
+  "materialId": "TEST-RHS-6000-40-25-1.5-Q235",
+  "parameters": {
+    "length": 3000,
+    "materialId": "TEST-RHS-6000-40-25-1.5-Q235"
+  },
+  "computedParameters": {
+    "stockLength": 6000,
+    "sectionHeight": 40,
+    "sectionWidth": 25,
+    "wallThickness": 1.5,
+    "materialGrade": "Q235",
+    "materialCategory": "rectangular-hollow-section",
+    "profileStandard": "TEST-RHS-PROFILE-STANDARD",
+    "outerRadius": 3.0,
+    "innerRadius": 1.5,
+    "innerHeight": 37.0,
+    "innerWidth": 22.0,
+    "lengthAxis": "X",
+    "sectionOrientation": "height-along-Z-width-along-Y"
+  },
+  "parameterStates": {
+    "length": {
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true
+    },
+    "materialId": {
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true
+    },
+    "stockLength": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "sectionHeight": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "sectionWidth": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "wallThickness": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "materialGrade": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "materialCategory": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "profileStandard": {
+      "source": "material",
+      "visibleInInstance": false,
+      "editableInInstance": false
+    },
+    "outerRadius": {
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "innerRadius": {
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "innerHeight": {
+      "source": "computed",
+      "visibleInInstance": false,
+      "editableInInstance": false
+    },
+    "innerWidth": {
+      "source": "computed",
+      "visibleInInstance": false,
+      "editableInInstance": false
+    },
+    "lengthAxis": {
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false
+    },
+    "sectionOrientation": {
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    }
+  },
+  "interfaces": [
+    {
+      "interfaceId": "start_end",
+      "interfaceType": "end-face",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "datum": "X = 0"
+    },
+    {
+      "interfaceId": "end_end",
+      "interfaceType": "end-face",
+      "origin": [
+        3000,
+        0,
+        0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "datum": "X = 3000"
+    },
+    {
+      "interfaceId": "beam_axis",
+      "interfaceType": "axis",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "extent": [
+        0,
+        3000
+      ]
+    },
+    {
+      "interfaceId": "top_face",
+      "interfaceType": "longitudinal-face",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "datum": "Z = 20"
+    },
+    {
+      "interfaceId": "bottom_face",
+      "interfaceType": "longitudinal-face",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "datum": "Z = -20"
+    },
+    {
+      "interfaceId": "left_face",
+      "interfaceType": "longitudinal-face",
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "datum": "Y = -12.5"
+    },
+    {
+      "interfaceId": "right_face",
+      "interfaceType": "longitudinal-face",
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "datum": "Y = 12.5"
+    },
+    {
+      "interfaceId": "midpoint",
+      "interfaceType": "datum-plane",
+      "origin": [
+        1500,
+        0,
+        0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "interfaceId": "quarter_1",
+      "interfaceType": "datum-plane",
+      "origin": [
+        750,
+        0,
+        0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "interfaceId": "quarter_3",
+      "interfaceType": "datum-plane",
+      "origin": [
+        2250,
+        0,
+        0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "assets": {
+    "step": null,
+    "glb": null,
+    "drawing": null,
+    "preview": null
+  },
+  "notes": [
+    "厚度、材质、截面尺寸、原料长度和型材标准均来自 materialId 对应的原料数据库记录。",
+    "测试圆角采用原料测试标准中的派生值：外圆角 3.0 mm、内圆角 1.5 mm。",
+    "默认测试数据不生成 STEP 或其他几何资产。"
+  ]
+}

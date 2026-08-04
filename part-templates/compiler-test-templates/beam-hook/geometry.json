@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.2",
+  "operatorSetVersion": "1.2",
+  "units": "mm",
+  "nodes": [
+    {"id": "section", "operator": "sketch.closedProfile", "args": {"plane": {"normal": [1, 0, 0], "xDirection": [0, 1, 0]}, "segments": [
+      {"type": "line", "start": [0, 0], "end": [0, {"ref": "faceBWidth"}]},
+      {"type": "line", "start": [0, {"ref": "faceBWidth"}], "end": [{"ref": "thickness"}, {"ref": "faceBWidth"}]},
+      {"type": "line", "start": [{"ref": "thickness"}, {"ref": "faceBWidth"}], "end": [{"ref": "thickness"}, {"ref": "thickness"}]},
+      {"type": "line", "start": [{"ref": "thickness"}, {"ref": "thickness"}], "end": [{"ref": "faceATotalWidth"}, {"ref": "thickness"}]},
+      {"type": "line", "start": [{"ref": "faceATotalWidth"}, {"ref": "thickness"}], "end": [{"ref": "faceATotalWidth"}, 0]},
+      {"type": "line", "start": [{"ref": "faceATotalWidth"}, 0], "end": [0, 0]}
+    ]}},
+    {"id": "body", "operator": "solid.extrude", "inputs": {"profile": {"node": "section"}}, "args": {"distance": {"ref": "length"}, "direction": [1, 0, 0]}},
+    {"id": "hookProfile", "operator": "sketch.rectangle", "args": {"width": {"ref": "hookHoleHeight"}, "height": {"ref": "hookHoleWidth"}, "center": [{"ref": "firstHookCenter"}, {"ref": "hookHoleEdgeOffset"}], "plane": {"origin": [0, 0, -1], "normal": [0, 0, 1], "xDirection": [1, 0, 0]}}},
+    {"id": "hookTool", "operator": "solid.extrude", "inputs": {"profile": {"node": "hookProfile"}}, "args": {"distance": {"ref": "cutterDepth"}, "direction": [0, 0, 1]}},
+    {"id": "hookPattern", "operator": "pattern.linear", "inputs": {"source": {"node": "hookTool"}}, "args": {"count": {"ref": "hookHoleCount"}, "step": [{"ref": "hookHolePitch"}, 0, 0]}},
+    {"id": "roundProfile", "operator": "sketch.circle", "args": {"radius": {"op": "divide", "args": [{"ref": "roundHoleDiameterA"}, 2]}, "center": [{"ref": "roundHoleBottomDistA"}, {"ref": "hookHoleEdgeOffset"}], "plane": {"origin": [0, 0, -1], "normal": [0, 0, 1], "xDirection": [1, 0, 0]}}},
+    {"id": "roundTool", "operator": "solid.extrude", "inputs": {"profile": {"node": "roundProfile"}}, "args": {"distance": {"ref": "cutterDepth"}, "direction": [0, 0, 1]}},
+    {"id": "result", "operator": "boolean.cut", "inputs": {"target": {"node": "body"}, "tools": [{"node": "hookPattern"}, {"node": "roundTool"}]}}
+  ],
+  "output": "result"
+}

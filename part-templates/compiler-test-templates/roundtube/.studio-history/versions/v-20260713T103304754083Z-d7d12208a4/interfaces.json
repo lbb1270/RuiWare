@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.2",
+  "interfaces": [
+    {
+      "id": "startEndPlane",
+      "type": "plane",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "xDirection": [
+        1,
+        0,
+        0
+      ],
+      "usage": [
+        "end-reference",
+        "assembly-reference"
+      ],
+      "description": "圆管起始端面。"
+    },
+    {
+      "id": "endEndPlane",
+      "type": "plane",
+      "origin": [
+        0,
+        0,
+        {
+          "ref": "length"
+        }
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "xDirection": [
+        1,
+        0,
+        0
+      ],
+      "usage": [
+        "end-reference",
+        "assembly-reference"
+      ],
+      "description": "圆管末端端面。"
+    },
+    {
+      "id": "lengthAxis",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "usage": [
+        "centerline",
+        "assembly-reference"
+      ],
+      "description": "圆管中心轴。"
+    },
+    {
+      "id": "startHoleAxis",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        {
+          "ref": "holeOffset"
+        }
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "usage": [
+        "bolt-hole",
+        "connection"
+      ],
+      "description": "起始端连接孔轴线。"
+    },
+    {
+      "id": "endHoleAxis",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "ref": "length"
+            },
+            {
+              "ref": "holeOffset"
+            }
+          ]
+        }
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "usage": [
+        "bolt-hole",
+        "connection"
+      ],
+      "description": "末端连接孔轴线。"
+    },
+    {
+      "id": "startHoleNegativeXCircleCenter",
+      "type": "point",
+      "origin": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                {
+                  "ref": "outerDiameter"
+                },
+                2
+              ]
+            }
+          ]
+        },
+        0,
+        {
+          "ref": "holeOffset"
+        }
+      ],
+      "usage": [
+        "hole-circle-center",
+        "connection-point"
+      ],
+      "description": "起始端连接孔在负X侧外圆面上的圆孔中心。"
+    },
+    {
+      "id": "startHolePositiveXCircleCenter",
+      "type": "point",
+      "origin": [
+        {
+          "op": "divide",
+          "args": [
+            {
+              "ref": "outerDiameter"
+            },
+            2
+          ]
+        },
+        0,
+        {
+          "ref": "holeOffset"
+        }
+      ],
+      "usage": [
+        "hole-circle-center",
+        "connection-point"
+      ],
+      "description": "起始端连接孔在正X侧外圆面上的圆孔中心。"
+    },
+    {
+      "id": "endHoleNegativeXCircleCenter",
+      "type": "point",
+      "origin": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                {
+                  "ref": "outerDiameter"
+                },
+                2
+              ]
+            }
+          ]
+        },
+        0,
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "ref": "length"
+            },
+            {
+              "ref": "holeOffset"
+            }
+          ]
+        }
+      ],
+      "usage": [
+        "hole-circle-center",
+        "connection-point"
+      ],
+      "description": "末端连接孔在负X侧外圆面上的圆孔中心。"
+    },
+    {
+      "id": "endHolePositiveXCircleCenter",
+      "type": "point",
+      "origin": [
+        {
+          "op": "divide",
+          "args": [
+            {
+              "ref": "outerDiameter"
+            },
+            2
+          ]
+        },
+        0,
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "ref": "length"
+            },
+            {
+              "ref": "holeOffset"
+            }
+          ]
+        }
+      ],
+      "usage": [
+        "hole-circle-center",
+        "connection-point"
+      ],
+      "description": "末端连接孔在正X侧外圆面上的圆孔中心。"
+    },
+    {
+      "id": "startHoleLineAxisIntersection",
+      "type": "point",
+      "origin": [
+        0,
+        0,
+        {
+          "ref": "holeOffset"
+        }
+      ],
+      "usage": [
+        "hole-centerline-intersection",
+        "connection-point"
+      ],
+      "description": "起始端两个圆孔中心连线与圆管纵轴线的交点。"
+    },
+    {
+      "id": "endHoleLineAxisIntersection",
+      "type": "point",
+      "origin": [
+        0,
+        0,
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "ref": "length"
+            },
+            {
+              "ref": "holeOffset"
+            }
+          ]
+        }
+      ],
+      "usage": [
+        "hole-centerline-intersection",
+        "connection-point"
+      ],
+      "description": "末端两个圆孔中心连线与圆管纵轴线的交点。"
+    }
+  ],
+  "patterns": [
+    {
+      "idPrefix": "endHole",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        {
+          "ref": "holeOffset"
+        }
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "usage": [
+        "bolt-hole",
+        "connection"
+      ],
+      "description": "两端连接孔轴线阵列。",
+      "count": 2,
+      "step": [
+        0,
+        0,
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "ref": "length"
+            },
+            {
+              "op": "multiply",
+              "args": [
+                2,
+                {
+                  "ref": "holeOffset"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

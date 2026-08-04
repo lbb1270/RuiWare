@@ -1,0 +1,158 @@
+127.0.0.1 - - [14/Jul/2026 09:42:58] "GET /app.js?v=20260714-analysis-questions HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:42:58] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET /preview.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET /app.js?v=20260714-analysis-questions HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET /vendor/controls/OrbitControls.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET /vendor/loaders/GLTFLoader.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET /vendor/three/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET /vendor/utils/BufferGeometryUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET /vendor/utils/SkeletonUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:51:31] "GET /vendor/three/three.core.js HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 14249)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 14248)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "D:\ProgramData\anaconda3\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "D:\ProgramData\anaconda3\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "D:\ProgramData\anaconda3\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "D:\ProgramData\anaconda3\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\studio-compiler\server.py", line 1155, in do_GET
+    return self.send_json({"items": part_categories()})
+                                    ^^^^^^^^^^^^^^^^^
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\studio-compiler\server.py", line 247, in part_categories
+    from cad_compiler.standards import CATEGORY_TAXONOMY
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\cad_compiler\__init__.py", line 3, in <module>
+    from .compiler import COMPILER_VERSION, compile_instance, compile_preview
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\cad_compiler\compiler.py", line 19, in <module>
+    from .semantic import validate_bundle_semantics
+ImportError: cannot import name 'validate_bundle_semantics' from partially initialized module 'cad_compiler.semantic' (most likely due to a circular import) (G:\2026年科研\货架项目开发\RuiWare\part-templates\cad_compiler\semantic.py)
+----------------------------------------
+  File "D:\ProgramData\anaconda3\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "D:\ProgramData\anaconda3\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "D:\ProgramData\anaconda3\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "D:\ProgramData\anaconda3\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "D:\ProgramData\anaconda3\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\studio-compiler\server.py", line 1153, in do_GET
+    return self.send_json({"items": list_templates()})
+                                    ^^^^^^^^^^^^^^^^
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\studio-compiler\server.py", line 214, in list_templates
+    validate_bundle(bundle)
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\studio-compiler\server.py", line 134, in validate_bundle
+    from cad_compiler.semantic import validate_bundle_semantics
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\cad_compiler\semantic.py", line 10, in <module>
+    from .standards import CATEGORY_TAXONOMY
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\cad_compiler\__init__.py", line 3, in <module>
+    from .compiler import COMPILER_VERSION, compile_instance, compile_preview
+  File "G:\2026年科研\货架项目开发\RuiWare\part-templates\cad_compiler\compiler.py", line 19, in <module>
+    from .semantic import validate_bundle_semantics
+ImportError: cannot import name 'validate_bundle_semantics' from partially initialized module 'cad_compiler.semantic' (most likely due to a circular import) (G:\2026年科研\货架项目开发\RuiWare\part-templates\cad_compiler\semantic.py)
+----------------------------------------
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /preview.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /app.js?v=20260714-analysis-questions HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /vendor/controls/OrbitControls.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /vendor/loaders/GLTFLoader.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /vendor/three/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /vendor/utils/SkeletonUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /vendor/utils/BufferGeometryUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /vendor/three/three.core.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /api/categories HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:04] "GET /api/templates HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:52:13] "POST /api/preview HTTP/1.1" 201 -
+127.0.0.1 - - [14/Jul/2026 09:52:13] "GET /preview/preview-0c9f358d968e4bf4a502d7f500c9d1a8/preview.glb?v=1783993933609 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:55:35] "POST /api/ai/analyze HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 09:59:13] "POST /api/ai/refine-analysis HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:01:53] "POST /api/ai/refine-analysis HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:03:52] "POST /api/ai/refine-analysis HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:04:18] "POST /api/analysis/validate HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:07:31] "POST /api/ai/generate HTTP/1.1" 400 -
+127.0.0.1 - - [14/Jul/2026 10:10:19] "POST /api/ai/refine-analysis HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:10:27] "POST /api/analysis/validate HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:13:54] "POST /api/ai/generate HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:13:54] "GET /conversation-preview/8f07f20e-41eb-4840-9fc6-241beb659625/turn-0001/interfaces.json?v=008f0c748c747729595e8a1f5114098c93920a4b413fc5c04a5e7fd343e18a60 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:13:54] "GET /conversation-preview/8f07f20e-41eb-4840-9fc6-241beb659625/turn-0001/parameter-states.json?v=008f0c748c747729595e8a1f5114098c93920a4b413fc5c04a5e7fd343e18a60 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:13:54] "GET /conversation-preview/8f07f20e-41eb-4840-9fc6-241beb659625/turn-0001/preview.glb?v=008f0c748c747729595e8a1f5114098c93920a4b413fc5c04a5e7fd343e18a60 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 10:14:57] "POST /api/preview HTTP/1.1" 400 -
+127.0.0.1 - - [14/Jul/2026 10:15:12] "POST /api/preview HTTP/1.1" 400 -
+127.0.0.1 - - [14/Jul/2026 10:16:36] "POST /api/preview HTTP/1.1" 400 -
+127.0.0.1 - - [14/Jul/2026 10:16:49] "POST /api/preview HTTP/1.1" 400 -
+127.0.0.1 - - [14/Jul/2026 10:16:55] "POST /api/preview HTTP/1.1" 400 -
+127.0.0.1 - - [14/Jul/2026 10:17:07] "POST /api/preview HTTP/1.1" 400 -
+127.0.0.1 - - [14/Jul/2026 12:18:00] "GET /api/template/omega-column HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:18:02] "POST /api/preview HTTP/1.1" 201 -
+127.0.0.1 - - [14/Jul/2026 12:18:02] "GET /preview/preview-84575853d2c34f61a1c1ce788f7844b7/preview.glb?v=1784002682612 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:21:13] "GET /api/template/beam-hook HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:21:15] "POST /api/preview HTTP/1.1" 201 -
+127.0.0.1 - - [14/Jul/2026 12:21:15] "GET /preview/preview-5a3ae5082ce7400f9d6447faedf97668/preview.glb?v=1784002875061 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:23:48] "GET /api/templates HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:54] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:54] "GET /style.css?v=20260714-instance-definition HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:54] "GET /app.js?v=20260714-instance-definition HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:54] "GET /preview.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:54] "GET /vendor/controls/OrbitControls.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:54] "GET /vendor/loaders/GLTFLoader.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:54] "GET /vendor/utils/BufferGeometryUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:54] "GET /vendor/utils/SkeletonUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:54] "GET /vendor/three/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:55] "GET /vendor/three/three.core.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:55] "GET /api/categories HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:29:55] "GET /api/templates HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:30:00] "GET /api/template/roundtube HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 12:30:01] "POST /api/preview HTTP/1.1" 201 -
+127.0.0.1 - - [14/Jul/2026 12:30:01] "GET /preview/preview-0ea48f6f9e544a39ad96a4f9e2bac817/preview.glb?v=1784003401984 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /style.css?v=20260714-fixed-instance-sections HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /app.js?v=20260714-fixed-instance-sections HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /preview.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /vendor/controls/OrbitControls.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /vendor/loaders/GLTFLoader.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /vendor/three/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /vendor/utils/BufferGeometryUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /vendor/utils/SkeletonUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /vendor/three/three.core.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /api/categories HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:54] "GET /api/templates HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:00:58] "GET /api/template/roundtube HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:01:00] "POST /api/preview HTTP/1.1" 201 -
+127.0.0.1 - - [14/Jul/2026 14:01:00] "GET /preview/preview-4fd0fed42afe4e8e8fb0679858ad8c8c/preview.glb?v=1784008860426 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /app.js?v=20260714-instance-generator HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /vendor/loaders/GLTFLoader.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /vendor/controls/OrbitControls.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /preview.css HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /vendor/three/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /vendor/utils/BufferGeometryUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /vendor/utils/SkeletonUtils.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /style.css?v=20260714-fixed-instance-sections HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /vendor/three/three.core.js HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:12] "GET /api/categories HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:13] "GET /api/templates HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:23] "GET /api/template/roundtube HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:24] "POST /api/preview HTTP/1.1" 201 -
+127.0.0.1 - - [14/Jul/2026 14:52:24] "GET /preview/preview-38e4757118744e968886b0141aa67169/preview.glb?v=1784011944926 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:52:28] code 404, message Not Found
+127.0.0.1 - - [14/Jul/2026 14:52:28] "GET /instance-generator.html HTTP/1.1" 404 -
+127.0.0.1 - - [14/Jul/2026 14:52:46] code 404, message Not Found
+127.0.0.1 - - [14/Jul/2026 14:52:46] "GET /instance-generator.html HTTP/1.1" 404 -
+127.0.0.1 - - [14/Jul/2026 14:53:35] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Jul/2026 14:53:35] code 404, message Not Found
+127.0.0.1 - - [14/Jul/2026 14:53:35] "GET /instance-generator.html HTTP/1.1" 404 -
+127.0.0.1 - - [14/Jul/2026 14:53:35] code 404, message Not Found
+127.0.0.1 - - [14/Jul/2026 14:53:35] "GET /instance-generator.js HTTP/1.1" 404 -
+127.0.0.1 - - [14/Jul/2026 14:53:35] "GET /api/templates HTTP/1.1" 200 -

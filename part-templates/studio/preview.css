@@ -1,0 +1,45 @@
+.param {
+  grid-template-columns: minmax(140px, 1fr) minmax(90px, 120px) 115px;
+}
+
+.viewer-error {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.viewer-error b { color: #ffb4a9; }
+.viewer-error span { max-width: 620px; color: #f0c4bc; }
+.viewer-error small { color: #8fa6c2; }
+
+#viewer {
+  position: relative;
+}
+
+#viewer.box-zoom-mode {
+  cursor: crosshair;
+}
+
+.viewer-tools button.active {
+  border-color: #246bfd;
+  background: #e9f1ff;
+  color: #184fa8;
+}
+
+.box-zoom-rect {
+  position: absolute;
+  z-index: 3;
+  border: 1px solid #8eb7ff;
+  background: rgba(36, 107, 253, 0.16);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.35) inset;
+  pointer-events: none;
+}
+
+.box-zoom-rect.hidden {
+  display: none;
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.2",
+  "rules": [
+    {"id": "length-within-stock", "assert": {"op": "lessOrEqual", "args": [{"ref": "length"}, {"ref": "stockLength"}]}, "message": "斜撑长度不得超过原料长度。"},
+    {"id": "hole-edge-valid", "assert": {"op": "greaterOrEqual", "args": [{"ref": "holeEdgeDistance"}, {"op": "divide", "args": [{"ref": "holeDiameter"}, 2]}]}, "message": "安装孔端距不得小于孔半径。"},
+    {"id": "channel-wall-valid", "assert": {"op": "and", "args": [{"op": "greaterThan", "args": [{"ref": "webInnerY"}, 0]}, {"op": "greaterThan", "args": [{"ref": "topInnerZ"}, {"ref": "bottomInnerZ"}]}]}, "message": "C形截面尺寸必须大于壁厚。"}
+  ]
+}

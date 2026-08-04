@@ -1,0 +1,49 @@
+{
+  "instanceId": "RW-PART-4432",
+  "templateId": "tpl-001",
+  "templateVersion": "0.1.0",
+  "materialId": "dg005",
+  "parameters": {
+    "height": 3000.0,
+    "topReserve": 0.0,
+    "sectionHeight": 65.0,
+    "sectionWidth": 50.0,
+    "openingWidth": 50.0,
+    "face3Width": 35.0,
+    "face5LipWidth": 5.0,
+    "holePitch": 75.0,
+    "roundHoleDiameter": 11.0,
+    "face12HoleMode": "round_diamond_alternating",
+    "face3HoleMode": "trapezoid_round_alternating",
+    "face4HoleMode": "all_round",
+    "face12HoleCenterSpacing": 60.0,
+    "face3HoleEdgeOffset": 17.5,
+    "face4HoleOpeningOffset": 7.5,
+    "diamondHoleHeight": 20.0,
+    "diamondHoleMiddleWidth": 12.0,
+    "diamondHoleEndWidth": 8.0,
+    "trapezoidHoleTopWidth": 12.0,
+    "trapezoidHoleBottomWidth": 10.0,
+    "trapezoidHoleHeight": 14.0,
+    "trapezoidHoleStraightHeight": 10.0,
+    "face12FirstHoleOffset": 20.5,
+    "face3FirstHoleOffset": 35.0,
+    "face4FirstHoleOffset": 18.0
+  },
+  "computedParameters": {},
+  "interfaces": [],
+  "assets": {
+    "glb": "./generated/parts/RW-PART-4432/model.glb",
+    "instance": "./generated/parts/RW-PART-4432/instance.json",
+    "material": "./generated/parts/RW-PART-4432/material.json",
+    "interfaces": "./generated/parts/RW-PART-4432/interfaces.json",
+    "validationReport": "./generated/parts/RW-PART-4432/validation-report.json",
+    "drawingUpload": "",
+    "modelUpload": "",
+    "generatorError": "参数校验失败：原料宽度必须不小于展开宽度；当前原料宽度为 '170' mm，计算展开宽度为 180.37578810694788 mm。；至少一个孔型超出对应有效面边界，请检查孔宽、孔中心偏置和面宽参数。",
+    "generatorResult": {}
+  },
+  "notes": [
+    "由 RuiWare Design 零部件设计页生成。"
+  ]
+}

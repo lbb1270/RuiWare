@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RuiWare 组件模板代码生成器</title>
+    <link rel="stylesheet" href="./builder.css" />
+  </head>
+  <body>
+    <header class="builder-topbar">
+      <div class="builder-brand">
+        <span class="builder-mark">R</span>
+        <div>
+          <strong>组件模板代码生成器</strong>
+          <small>RuiWare Component Template Builder</small>
+        </div>
+      </div>
+      <div class="builder-top-actions">
+        <button class="ghost" data-action="new" type="button">新建</button>
+        <label class="ghost" for="fileOpen">打开JSON</label>
+        <input id="fileOpen" type="file" accept=".json" hidden />
+        <button class="ghost" data-action="save" type="button">保存JSON</button>
+        <button class="ghost" data-action="view-prompt" type="button">查看提示词</button>
+        <button class="ghost" data-action="open-instance-builder" type="button">实例生成器</button>
+        <button class="primary" data-action="generate" type="button">生成代码</button>
+      </div>
+    </header>
+
+    <main class="builder-layout">
+      <!-- ① 零部件库 -->
+      <aside class="builder-pane builder-left">
+        <div class="pane-head">
+          <strong>零部件库</strong>
+          <span data-count="parts">0</span>
+        </div>
+        <div class="pane-body" id="partLibrary"></div>
+        <div class="pane-head sub">
+          <strong>已加入槽位</strong>
+          <span data-count="slots">0</span>
+        </div>
+        <div class="pane-body slot-list" id="slotList"></div>
+      </aside>
+
+      <!-- ② 三维预览区 -->
+      <section class="builder-stage">
+        <div class="stage-toolbar">
+          <div class="tool-group">
+            <button class="tool active" data-mode="translate" type="button" title="移动 (W)">移动</button>
+            <button class="tool" data-mode="rotate" type="button" title="旋转 (E)">旋转</button>
+          </div>
+          <div class="tool-group">
+            <button class="tool active" data-space="world" type="button">世界</button>
+            <button class="tool" data-space="local" type="button">局部</button>
+          </div>
+          <div class="tool-group">
+            <label class="snap-label">网格
+              <input type="number" data-grid-snap value="10" min="0" />mm
+            </label>
+            <label class="snap-label">角度
+              <input type="number" data-angle-snap value="15" min="0" />°
+            </label>
+          </div>
+          <div class="tool-group">
+            <button class="tool active" data-toggle="axes" type="button">坐标轴</button>
+            <button class="tool" data-toggle="interfaces" type="button">接口</button>
+            <button class="tool" data-toggle="local-axes" type="button">局部轴</button>
+          </div>
+          <div class="tool-group">
+            <button class="tool" data-action="undo" type="button">撤销</button>
+            <button class="tool" data-action="redo" type="button">重做</button>
+            <button class="tool danger" data-action="delete" type="button">删除</button>
+          </div>
+        </div>
+        <div class="stage-host" id="threeHost">
+          <div class="stage-empty">从左侧零部件库选择零件加入，开始装配预览</div>
+        </div>
+        <div class="stage-legend">
+          <span><i class="dot x"></i>X 红</span>
+          <span><i class="dot y"></i>Y 绿</span>
+          <span><i class="dot z"></i>Z 蓝</span>
+          <span class="legend-hint">拖拽零件调整位姿 · 查看提示词后交给 Codex 细化装配规则</span>
+        </div>
+      </section>
+
+      <!-- ③ 模板结构 -->
+      <aside class="builder-pane builder-right">
+        <details class="struct-section" open>
+          <summary>元信息</summary>
+          <div class="struct-body">
+            <label>模板编号<input data-meta="templateId" placeholder="upright-frame" /></label>
+            <label>模板名称<input data-meta="templateName" placeholder="立柱片组件" /></label>
+            <label>组件类型<input data-meta="componentType" placeholder="rack-frame" /></label>
+            <label>状态
+              <select data-meta="status">
+                <option>设计中</option>
+                <option>审核中</option>
+                <option>已发布</option>
+                <option>已归档</option>
+              </select>
+            </label>
+            <label>版本<input data-meta="version" value="0.1.0" /></label>
+            <label>描述<textarea data-meta="description" rows="2" placeholder="组件用途说明"></textarea></label>
+          </div>
+        </details>
+
+        <details class="struct-section" open>
+          <summary>用户参数 <button class="add-btn" data-add="parameter" type="button">+ 添加</button></summary>
+          <div class="struct-body" id="paramTable"></div>
+        </details>
+
+        <details class="struct-section" open>
+          <summary>Codex 修改提示词</summary>
+          <div class="struct-body prompt-builder">
+            <label>修改目标
+              <textarea id="promptGoalInput" rows="2" placeholder="例如：根据当前装配语义，把拖拽得到的位姿改为由参数和约束驱动的生成公式"></textarea>
+            </label>
+            <label>补充约束
+              <textarea id="promptConstraintInput" rows="2" placeholder="例如：保留槽位、接口、约束 ID；不要把实例验证逻辑写回模板生成器"></textarea>
+            </label>
+            <label>验收要求
+              <textarea id="promptAcceptanceInput" rows="2" placeholder="例如：生成代码后可通过语法检查，参数变化时槽位位置自动重算"></textarea>
+            </label>
+            <button class="ghost full" data-action="view-prompt" type="button">查看提示词文本</button>
+          </div>
+        </details>
+
+        <details class="struct-section" open>
+          <summary>零件槽位 <button class="add-btn" data-add="slot" type="button">+ 添加</button></summary>
+          <div class="struct-body" id="slotTable"></div>
+        </details>
+
+        <details class="struct-section" open>
+          <summary>选中零部件参数</summary>
+          <div class="struct-body" id="partParameterPanel"></div>
+        </details>
+
+        <details class="struct-section" open>
+          <summary>装配规则与约束 <button class="add-btn" data-add="rule" type="button">+ 添加</button></summary>
+          <div class="struct-body" id="ruleTable"></div>
+        </details>
+
+        <details class="struct-section" open>
+          <summary>接口贴合（自动装配）</summary>
+          <div class="struct-body">
+            <p class="mate-hint">选择源零件的接口点/面，再选目标零件的接口，点"贴合"自动对齐位姿。</p>
+            <label>源零件
+              <select id="mateSourceSlot"><option value="">选择零件</option></select>
+            </label>
+            <label>源接口
+              <select id="mateSourceIface"><option value="">选择接口</option></select>
+            </label>
+            <label>目标零件
+              <select id="mateTargetSlot"><option value="">选择零件</option></select>
+            </label>
+            <label>目标接口
+              <select id="mateTargetIface"><option value="">选择接口</option></select>
+            </label>
+            <label>贴合偏移(mm) <input id="mateOffset" type="number" value="0" /></label>
+            <label class="mate-check"><input id="mateAlignNormal" type="checkbox" checked />对齐法向（面贴合）</label>
+            <div class="mate-actions">
+              <button class="primary" data-action="do-mate" type="button">贴合</button>
+              <button class="ghost" data-action="highlight-iface" type="button">高亮选中接口</button>
+            </div>
+            <div id="mateConstraints" class="mate-list"></div>
+          </div>
+        </details>
+
+        <details class="struct-section" open>
+          <summary>CAD 技能辅助</summary>
+          <div class="struct-body">
+            <label>自然语言需求
+              <textarea id="cadPromptInput" rows="4" placeholder="例如：生成一个带左右柱抓的矩管横梁组件，横梁长度可调，柱抓贴合横梁两端，并保留装配约束用于 CAD 检查"></textarea>
+            </label>
+            <div class="cad-actions">
+              <button class="primary" data-action="cad-draft" type="button">辅助生成初始模板</button>
+              <button class="ghost" data-action="cad-handoff" type="button">生成 CAD 检查包</button>
+              <button class="ghost" data-action="copy-cad-brief" type="button">复制 CAD Brief</button>
+            </div>
+            <div id="cadAssistView" class="cad-assist-view">
+              <p class="cad-empty">可用 CAD/text-to-CAD 技能检查装配关系、接口贴合、包围盒、STEP 输出和几何快照。</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="struct-section" open>
+          <summary>模板 JSON</summary>
+          <div class="struct-body">
+            <textarea id="jsonPreview" spellcheck="false"></textarea>
+            <div class="json-actions">
+              <button class="ghost" data-action="apply-json" type="button">应用JSON</button>
+              <button class="ghost" data-action="copy-json" type="button">复制</button>
+            </div>
+          </div>
+        </details>
+      </aside>
+    </main>
+
+    <footer class="builder-statusbar">
+      <span id="statusText">就绪 · 从左侧选择零部件开始</span>
+      <span id="statusHint" class="status-hint"></span>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <dialog id="promptDialog" class="prompt-dialog">
+      <form method="dialog" class="prompt-dialog-card">
+        <div class="prompt-dialog-head">
+          <strong>Codex 修改提示词</strong>
+          <button class="ghost" value="cancel" type="submit">关闭</button>
+        </div>
+        <textarea id="promptTextOutput" spellcheck="false" readonly></textarea>
+        <div class="prompt-dialog-actions">
+          <button class="ghost" data-action="copy-prompt" type="button">复制提示词</button>
+          <button class="primary" value="cancel" type="submit">完成</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./builder.js"></script>
+  </body>
+</html>

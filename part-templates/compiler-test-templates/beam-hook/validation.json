@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.2",
+  "rules": [
+    {"id": "length-within-stock", "assert": {"op": "lessOrEqual", "args": [{"ref": "length"}, {"ref": "stockLength"}]}, "message": "柱抓长度不得超过原料长度。"},
+    {"id": "hook-holes-fit", "assert": {"op": "lessOrEqual", "args": [{"op": "add", "args": [{"ref": "firstHookCenter"}, {"op": "multiply", "args": [{"op": "subtract", "args": [{"ref": "hookHoleCount"}, 1]}, {"ref": "hookHolePitch"}]}, {"op": "divide", "args": [{"ref": "hookHoleHeight"}, 2]}]}, {"ref": "length"}]}, "message": "挂钩孔阵列不得超出柱抓长度。"},
+    {"id": "hook-width-fit", "assert": {"op": "lessOrEqual", "args": [{"ref": "hookHoleWidth"}, {"ref": "faceANetWidth"}]}, "message": "挂钩孔宽度不得超过A面净宽。"}
+  ]
+}

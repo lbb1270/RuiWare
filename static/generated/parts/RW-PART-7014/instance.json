@@ -1,0 +1,144 @@
+{
+  "instanceId": "RW-PART-7014",
+  "templateId": "tpl-002",
+  "templateVersion": "0.1.0",
+  "materialId": "jg004",
+  "parameters": {
+    "length": 3000.0
+  },
+  "assemblyVariableParameters": [
+    "length"
+  ],
+  "lockedGeometryParameters": [],
+  "assemblyParameters": {
+    "length": 3000.0
+  },
+  "parameterEditPolicy": {
+    "variableInAssembly": [
+      "length"
+    ],
+    "lockedAfterPartDesign": []
+  },
+  "computedParameters": {},
+  "interfaces": [],
+  "assets": {
+    "glb": "./generated/parts/RW-PART-7014/model.glb",
+    "instance": "./generated/parts/RW-PART-7014/instance.json",
+    "material": "./generated/parts/RW-PART-7014/material.json",
+    "interfaces": "./generated/parts/RW-PART-7014/interfaces.json",
+    "validationReport": "./generated/parts/RW-PART-7014/validation-report.json",
+    "drawingUpload": "",
+    "modelUpload": "",
+    "generatorError": "",
+    "generatorResult": {
+      "status": "ok",
+      "output": "C:\\Users\\pc\\AppData\\Local\\Temp\\ruiware-part-ec_q63iz\\model.step",
+      "glbOutput": "G:\\2026年科研\\货架项目开发\\RuiWare\\static\\generated\\parts\\RW-PART-7014\\model.glb",
+      "interfacesOutput": "G:\\2026年科研\\货架项目开发\\RuiWare\\static\\generated\\parts\\RW-PART-7014\\interfaces.json",
+      "validationReport": "G:\\2026年科研\\货架项目开发\\RuiWare\\static\\generated\\parts\\RW-PART-7014\\validation-report.json",
+      "templateId": "rectangular-tube-beam",
+      "materialId": "jg004",
+      "resolvedParameters": {
+        "length": 3000.0,
+        "stockLength": 6000.0,
+        "sectionHeight": 100.0,
+        "sectionWidth": 100.0,
+        "wallThickness": 6.0,
+        "materialGrade": "Q235",
+        "outerRadius": 12.0,
+        "innerRadius": 6.0,
+        "innerHeight": 88.0,
+        "innerWidth": 88.0
+      },
+      "parameterSources": {
+        "length": "instance",
+        "stockLength": "material",
+        "sectionHeight": "material",
+        "sectionWidth": "material",
+        "wallThickness": "material",
+        "materialGrade": "material",
+        "outerRadius": "computed-from-material-standard",
+        "innerRadius": "computed-from-material-standard",
+        "innerHeight": "computed",
+        "innerWidth": "computed"
+      },
+      "boundingBox": {
+        "minX": -1.0000000000000002e-07,
+        "minY": -50.0000001,
+        "minZ": -50.0000001,
+        "maxX": 3000.0000001,
+        "maxY": 50.0000001,
+        "maxZ": 50.0000001,
+        "sizeX": 3000.0000001999997,
+        "sizeY": 100.0000002,
+        "sizeZ": 100.0000002
+      },
+      "glb": {
+        "version": 2,
+        "byteLength": 18424,
+        "meshCount": 1,
+        "nodeCount": 1,
+        "sceneCount": 1
+      },
+      "interfaceSummary": {
+        "fixedInterfaceCount": 3,
+        "ruleInterfaceCount": 7,
+        "totalInterfaceCount": 10,
+        "skippedParameterizedRuleCount": 3
+      },
+      "interfaceValidation": {
+        "firstInterface": {
+          "id": "start_end",
+          "type": "end-face",
+          "featureType": "planar-end-face",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "compatibleWith": [
+            "end-face",
+            "planar-mating-face",
+            "datum-plane"
+          ],
+          "drivenBy": [
+            "template.interfaceRules.fixedInterfaces.start_end"
+          ],
+          "group": "fixed"
+        },
+        "endInterface": {
+          "id": "end_end",
+          "type": "end-face",
+          "featureType": "planar-end-face",
+          "position": [
+            3000.0,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "compatibleWith": [
+            "end-face",
+            "planar-mating-face",
+            "datum-plane"
+          ],
+          "drivenBy": [
+            "length"
+          ],
+          "group": "fixed"
+        }
+      }
+    }
+  },
+  "notes": [
+    "由 RuiWare Design 矩管梁零部件设计页生成。"
+  ]
+}

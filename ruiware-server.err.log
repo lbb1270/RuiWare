@@ -1,0 +1,82 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59772)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62095)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\47570\Desktop\debug\server.py", line 556, in do_GET
+    return self.handle_api_get(parsed.path, parse_qs(parsed.query))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\47570\Desktop\debug\server.py", line 556, in do_GET
+    return self.handle_api_get(parsed.path, parse_qs(parsed.query))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\47570\Desktop\debug\server.py", line 688, in handle_api_get
+    return self.send_json({"items": studio.part_categories()})
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\47570\Desktop\debug\server.py", line 686, in handle_api_get
+    return self.send_json({"items": studio.list_templates()})
+                                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\47570\Desktop\debug\part-templates\studio-compiler\server.py", line 252, in part_categories
+    from cad_compiler.standards import CATEGORY_TAXONOMY
+  File "C:\Users\47570\Desktop\debug\part-templates\studio-compiler\server.py", line 218, in list_templates
+    validate_bundle(bundle)
+  File "C:\Users\47570\Desktop\debug\part-templates\cad_compiler\__init__.py", line 3, in <module>
+    from .compiler import COMPILER_VERSION, compile_instance, compile_preview
+  File "C:\Users\47570\Desktop\debug\part-templates\studio-compiler\server.py", line 134, in validate_bundle
+    from cad_compiler.semantic import validate_bundle_semantics
+  File "C:\Users\47570\Desktop\debug\part-templates\cad_compiler\semantic.py", line 10, in <module>
+    from .standards import CATEGORY_TAXONOMY
+  File "C:\Users\47570\Desktop\debug\part-templates\cad_compiler\compiler.py", line 20, in <module>
+    from .semantic import validate_bundle_semantics
+  File "C:\Users\47570\Desktop\debug\part-templates\cad_compiler\__init__.py", line 3, in <module>
+    from .compiler import COMPILER_VERSION, compile_instance, compile_preview
+ImportError: cannot import name 'validate_bundle_semantics' from partially initialized module 'cad_compiler.semantic' (most likely due to a circular import) (C:\Users\47570\Desktop\debug\part-templates\cad_compiler\semantic.py)
+  File "C:\Users\47570\Desktop\debug\part-templates\cad_compiler\compiler.py", line 20, in <module>
+    from .semantic import validate_bundle_semantics
+
+During handling of the above exception, another exception occurred:
+
+ImportError: cannot import name 'validate_bundle_semantics' from partially initialized module 'cad_compiler.semantic' (most likely due to a circular import) (C:\Users\47570\Desktop\debug\part-templates\cad_compiler\semantic.py)
+Traceback (most recent call last):
+
+During handling of the above exception, another exception occurred:
+
+  File "C:\Users\47570\anaconda3\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+  File "C:\Users\47570\anaconda3\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\47570\anaconda3\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\47570\anaconda3\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\47570\anaconda3\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\47570\anaconda3\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\47570\anaconda3\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\47570\anaconda3\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\47570\anaconda3\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\47570\Desktop\debug\server.py", line 560, in do_GET
+    return self.send_json({"error": f"处理失败：{error}"}, HTTPStatus.INTERNAL_SERVER_ERROR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\47570\anaconda3\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\47570\Desktop\debug\server.py", line 525, in send_json
+    self.wfile.write(body)
+  File "C:\Users\47570\Desktop\debug\server.py", line 560, in do_GET
+    return self.send_json({"error": f"处理失败：{error}"}, HTTPStatus.INTERNAL_SERVER_ERROR)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\47570\anaconda3\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+  File "C:\Users\47570\Desktop\debug\server.py", line 525, in send_json
+    self.wfile.write(body)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+  File "C:\Users\47570\anaconda3\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+----------------------------------------
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------

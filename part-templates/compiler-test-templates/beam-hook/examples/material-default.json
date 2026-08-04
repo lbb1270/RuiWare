@@ -1,0 +1,22 @@
+{
+  "materialId": "MAT-FSP-Q235-3.0-GI-1200",
+  "materialName": "平钢板 Q235 厚3.0mm 镀锌（定尺1200mm）",
+  "materialCategory": "flat-steel-plate",
+  "materialType": "carbon-steel",
+  "materialGrade": "Q235",
+  "standard": "GB/T 700",
+  "thickness": 3.0,
+  "stockLength": 1200,
+  "stockWidth": 1000,
+  "surfaceTreatment": "galvanized",
+  "coatingThickness": 0.027,
+  "neutralBendRadius": 4.5,
+  "minInnerBendRadius": 4.5,
+  "yieldStrength": 235,
+  "tensileStrength": 375,
+  "elongation": 26,
+  "density": 7850,
+  "status": "active",
+  "source": "materialDatabase",
+  "updatedAt": "2026-06-25"
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "0.3.0",
+  "templateId": "ctpl-mre7lsoq",
+  "templateName": "新组件模板",
+  "componentType": "rack-component",
+  "status": "设计中",
+  "version": "0.1.0",
+  "description": "生成一个带左右柱抓的矩管横梁组件，横梁长度可调，柱抓贴合横梁两端，用于查看矩管梁截面和柱抓装配关系",
+  "parameters": [
+    {
+      "key": "beamLength",
+      "label": "横梁长度",
+      "type": "number",
+      "defaultValue": 3000,
+      "unit": "mm"
+    },
+    {
+      "key": "hookLength",
+      "label": "柱抓长度",
+      "type": "number",
+      "defaultValue": 120,
+      "unit": "mm"
+    }
+  ],
+  "partSlots": [
+    {
+      "slotId": "beam_body",
+      "slotName": "矩管横梁",
+      "partTemplateId": "tpl-002",
+      "quantity": 1,
+      "drivenParams": {
+        "length": "beamLength"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "assets": {
+        "glb": "/part-templates/rectangular-tube-beam/examples/output-default.glb",
+        "interfaces": "/part-templates/rectangular-tube-beam/examples/interfaces-default.json"
+      }
+    },
+    {
+      "slotId": "left_hook",
+      "slotName": "左柱抓",
+      "partTemplateId": "tpl-004",
+      "quantity": 1,
+      "drivenParams": {
+        "length": "hookLength"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "assets": {
+        "glb": "/part-templates/beam-hook/examples/output-default.glb",
+        "interfaces": "/part-templates/beam-hook/examples/interfaces-default.json"
+      }
+    },
+    {
+      "slotId": "right_hook",
+      "slotName": "右柱抓",
+      "partTemplateId": "tpl-004",
+      "quantity": 1,
+      "drivenParams": {
+        "length": "hookLength"
+      },
+      "transform": {
+        "position": [
+          "beamLength",
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "assets": {
+        "glb": "/part-templates/beam-hook/examples/output-default.glb",
+        "interfaces": "/part-templates/beam-hook/examples/interfaces-default.json"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-beam-length",
+      "type": "formula",
+      "target": "beam_body.drivenParams.length",
+      "expression": "beamLength",
+      "enabled": true
+    },
+    {
+      "id": "rule-hook-length",
+      "type": "formula",
+      "target": "*.hook.drivenParams.length",
+      "expression": "hookLength",
+      "enabled": true
+    }
+  ],
+  "constraints": [
+    {
+      "id": "mate-left-hook-to-beam",
+      "type": "plane-mate",
+      "sourceSlotId": "left_hook",
+      "sourceInterfaceId": "faceB_outer_surface",
+      "targetSlotId": "beam_body",
+      "targetInterfaceId": "start_end",
+      "from": "left_hook.faceB_outer_surface",
+      "to": "beam_body.start_end",
+      "offsetMm": 0,
+      "alignNormal": true,
+      "drivesTransformOf": "left_hook",
+      "status": "active",
+      "createdBy": "cad-draft",
+      "note": "柱抓外表面贴合矩管横梁起始端面，需通过 CAD align/measure 复核。"
+    },
+    {
+      "id": "mate-right-hook-to-beam",
+      "type": "plane-mate",
+      "sourceSlotId": "right_hook",
+      "sourceInterfaceId": "faceB_outer_surface",
+      "targetSlotId": "beam_body",
+      "targetInterfaceId": "end_end",
+      "from": "right_hook.faceB_outer_surface",
+      "to": "beam_body.end_end",
+      "offsetMm": 0,
+      "alignNormal": true,
+      "drivesTransformOf": "right_hook",
+      "status": "active",
+      "createdBy": "cad-draft",
+      "note": "柱抓外表面贴合矩管横梁末端端面，右侧旋转方向需结合实际零件复核。"
+    }
+  ],
+  "outputs": [
+    "componentInstanceJson",
+    "assemblyPreview",
+    "glbPreview",
+    "cadHandoff"
+  ],
+  "cadAssist": {
+    "source": "text-to-cad/cad skill brief",
+    "validationTargets": [
+      "STEP generation",
+      "refs facts planes positioning",
+      "mate align/measure",
+      "snapshot review"
+    ]
+  }
+}

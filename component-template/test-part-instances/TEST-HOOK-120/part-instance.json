@@ -1,0 +1,25 @@
+{
+  "id": "TEST-HOOK-120",
+  "code": "TEST-HOOK-120",
+  "name": "测试柱抓 120",
+  "category": "连接件",
+  "subCategory": "柱抓",
+  "sectionShape": "bent-plate-hook",
+  "status": "测试件",
+  "updatedAt": "2026-07-11T00:00:00+08:00",
+  "partTemplateId": "tpl-004",
+  "partTemplateName": "柱抓模板",
+  "parameters": {
+    "length": 120,
+    "thickness": 3,
+    "faceB_width": 55,
+    "faceA_netWidth": 27,
+    "materialGrade": "Q235"
+  },
+  "assets": {
+    "glb": "/component-template/test-part-instances/TEST-HOOK-120/model.glb",
+    "interfaces": "/component-template/test-part-instances/TEST-HOOK-120/interfaces.json",
+    "instance": "/component-template/test-part-instances/TEST-HOOK-120/instance.json"
+  },
+  "source": "component-template-local"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.2",
+  "rules": [
+    {
+      "id": "holes-fit-width",
+      "assert": {
+        "op": "greaterOrEqual",
+        "args": [
+          {"op": "subtract", "args": [{"ref": "width"}, {"ref": "holeSpacing"}]},
+          {"op": "multiply", "args": [{"ref": "holeRadius"}, 2]}
+        ]
+      },
+      "message": "The holes must fit within the plate width."
+    },
+    {
+      "id": "holes-fit-height",
+      "assert": {
+        "op": "greaterOrEqual",
+        "args": [{"ref": "height"}, {"op": "multiply", "args": [{"ref": "holeRadius"}, 2]}]
+      },
+      "message": "The holes must fit within the plate height."
+    }
+  ]
+}

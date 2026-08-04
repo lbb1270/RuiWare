@@ -1,0 +1,97 @@
+你现在在 RuiWare 项目中开发一个独立的组件模板。
+
+目标：
+开发“带柱抓的矩管横梁”组件模板，用于将矩管梁和两个柱抓装配成一个横梁组件。最终用户只通过参数化界面输入组件长度、柱抓配置等参数生成组件实例，不直接编辑公式。
+
+现有零部件模板：
+1. 矩管梁
+   - 模板目录：RuiWare/part-templates/rectangular-tube-beam
+   - 模板编号：tpl-002
+   - 组件中用途：横梁主体
+   - 在组件装配中允许变化的参数：length
+   - 不允许在组件装配中变化的参数：截面外高、截面外宽、壁厚、圆角、材质等原料/截面参数
+
+2. 柱抓
+   - 模板目录：RuiWare/part-templates/beam-hook
+   - 模板编号：tpl-004
+   - 组件中用途：横梁两端与立柱连接的挂接件
+   - 在组件装配中允许变化的参数：如柱抓长度、孔数量、孔距等以 beam-hook 模板实际定义为准
+   - 不允许在组件装配中变化的参数：材料厚度、折弯基础规则等由零部件实例确定的参数
+
+请先阅读以上两个目录中的 template.json、generator.py、examples 或实例 json，理解矩管梁和柱抓的参数、接口、坐标轴、模型输出和可装配资产。除非我明确同意，不要修改 rectangular-tube-beam 或 beam-hook 的 generator.py。
+
+组件模板要求：
+- 组件模板目录放在：RuiWare/component-template/beam-with-hooks
+- 组件模板编号：ctpl-002
+- 组件模板名称：带柱抓的矩管横梁
+- 生成或维护以下文件：
+  - template.json
+  - generator.py
+  - README.md
+
+组件用户参数：
+- beamLength：横梁组件总长度，单位 mm，默认 1200
+- beamBodyLength：矩管梁主体长度，单位 mm，默认根据 beamLength 和柱抓安装规则计算
+- hookLength：柱抓长度，单位 mm，默认 120
+- hookCountPerSide：每端柱抓数量，默认2
+- leftHookEnabled：是否启用左端柱抓，默认 true
+- rightHookEnabled：是否启用右端柱抓，默认 true
+
+装配规则：
+- 矩管梁作为主体，沿组件 X 方向布置。
+- 左柱抓安装在矩管梁左端，右柱抓安装在矩管梁右端。
+- 组件总长 beamLength 改变时，矩管梁主体 length 自动调整，两端柱抓位置自动更新。
+- 左右柱抓几何相同，右端柱抓相对左端柱抓绕竖向轴旋转 180 度。
+- 柱抓与矩管梁端部贴合，优先使用零部件 interfaces.json 中的端面接口；如果暂无接口，则在组件模板中定义 left_end、right_end、hook_mount_face 等临时接口。
+- 组件实例 json 中必须记录每个零部件槽位、引用的零部件模板或实例、参数、transform、接口约束。
+
+坐标和接口要求：
+- 组件坐标系：X 为横梁长度方向，Y 为横梁截面宽度方向，Z 为高度方向。
+- 矩管梁局部 X 轴作为长度方向；如果实际模板不是 X 轴，请根据读取结果修正。
+- 左端柱抓基准点与矩管梁 left_end 接口重合。
+- 右端柱抓基准点与矩管梁 right_end 接口重合。
+
+输出要求：
+- 输出组件实例 json，用于后续货架单元装配。
+- 输出或引用组件预览 glb；如果暂不合并 glb，实例 json 中保存矩管梁和柱抓各自 glb 路径及 transform。
+- 不需要输出 dxf、svg。
+- 保持该组件模板独立，不修改 RuiWare Design 平台其他无关文件。
+
+请完成：
+1. 阅读 rectangular-tube-beam 和 beam-hook 相关文件，说明两个模板可用参数、输出文件和接口情况。
+2. 设计“带柱抓的矩管横梁”的 template.json。
+3. 实现 generator.py，支持根据 beamLength、hookLength、左右柱抓启用状态生成组件实例 json。
+4. 生成 README.md，说明参数、坐标系、装配规则和输出结构。
+5. 给出一个默认参数生成结果示例。
+6. 运行 python 语法检查；如有可用测试入口，运行最小验证。
+7. 输出示例结果图片 
+
+
+
+请基于已标注坐标轴重新实现 beam-with-hooks 组件装配。
+矩管梁：
+- 局部 +X 为横梁长度方向。
+- 局部 +Y 为截面宽度方向。
+- 局部 +Z 为截面高度方向。
+- start_end 为左端面，end_end 为右端面。
+
+柱抓：
+- 局部 +X 是柱抓长度轴，即带挂孔竖向排列方向。
+- faceA 是带柱抓挂孔的面，用于朝向立柱并挂接立柱。
+- faceB / 与 faceA 垂直的 L 形翼面用于与矩管梁端部焊接或贴合。
+- 柱抓不沿横梁 X 方向外伸，不能把柱抓 length 当成组件 X 向长度扣减量。
+- 柱抓挂钩在faceA内表面，所有矩管梁与faceB外表面焊接
+
+组件装配要求：
+- beamBodyLength 默认等于 beamLength。
+- 左柱抓安装在矩管梁左端，faceA 挂孔面朝组件 -X 方向的立柱。
+- 右柱抓安装在矩管梁右端，faceA 挂孔面朝组件 +X 方向的立柱。
+- 柱抓局部 +X 应映射到组件竖向 +Z。
+- 柱抓焊接翼面应贴合端部侧面，而不是让柱抓与梁端面按长度方向对接。
+- 实例 JSON 必须明确记录每个柱抓的 basis transform：localX/localY/localZ 分别映射到组件坐标的哪个方向。
+- 重新生成 component-default.glb，用简单几何表达：蓝色矩管梁，橙色端部竖向 L 形柱抓，A 面在外侧，焊接翼朝梁体。
+
+
+
+
+

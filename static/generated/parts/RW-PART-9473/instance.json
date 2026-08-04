@@ -1,0 +1,148 @@
+{
+  "instanceId": "RW-PART-9473",
+  "templateId": "tpl-003",
+  "templateVersion": "0.6.0",
+  "materialId": "dg044",
+  "parameters": {
+    "length": 3000.0,
+    "sectionHeight": 40.0,
+    "flangeWidth": 30.0,
+    "lipHeight": 5.0,
+    "holeDiameter": 12.0,
+    "holeEdgeDistance": 20.0
+  },
+  "assemblyVariableParameters": [
+    "length"
+  ],
+  "lockedGeometryParameters": [
+    "flangeWidth",
+    "holeDiameter",
+    "holeEdgeDistance",
+    "lipHeight",
+    "sectionHeight"
+  ],
+  "assemblyParameters": {
+    "length": 3000.0
+  },
+  "parameterEditPolicy": {
+    "variableInAssembly": [
+      "length"
+    ],
+    "lockedAfterPartDesign": [
+      "flangeWidth",
+      "holeDiameter",
+      "holeEdgeDistance",
+      "lipHeight",
+      "sectionHeight"
+    ]
+  },
+  "computedParameters": {},
+  "interfaces": [],
+  "assets": {
+    "glb": "./generated/parts/RW-PART-9473/model.glb",
+    "instance": "./generated/parts/RW-PART-9473/instance.json",
+    "material": "./generated/parts/RW-PART-9473/material.json",
+    "interfaces": "./generated/parts/RW-PART-9473/interfaces.json",
+    "validationReport": "./generated/parts/RW-PART-9473/validation-report.json",
+    "drawingUpload": "",
+    "modelUpload": "",
+    "generatorError": "",
+    "generatorResult": {
+      "status": "ok",
+      "output": "C:\\Users\\pc\\AppData\\Local\\Temp\\ruiware-part-eoi_0t12\\model.step",
+      "glb": "G:\\2026年科研\\货架项目开发\\RuiWare\\static\\generated\\parts\\RW-PART-9473\\model.glb",
+      "validationReport": "G:\\2026年科研\\货架项目开发\\RuiWare\\static\\generated\\parts\\RW-PART-9473\\validation-report.json",
+      "templateId": "c-shaped-brace",
+      "templateVersion": "0.6.0",
+      "materialId": "dg044",
+      "resolvedHoles": [
+        {
+          "holeSystemId": "end_mounting_holes",
+          "x": 20.0,
+          "y": 29.25,
+          "z": 0.0,
+          "axis": "Y",
+          "diameter": 12.0
+        },
+        {
+          "holeSystemId": "end_mounting_holes",
+          "x": 2980.0,
+          "y": 29.25,
+          "z": 0.0,
+          "axis": "Y",
+          "diameter": 12.0
+        }
+      ],
+      "resolvedParameters": {
+        "length": 3000.0,
+        "stockLength": 1000000,
+        "sectionHeight": 40.0,
+        "flangeWidth": 30.0,
+        "lipHeight": 5.0,
+        "wallThickness": 1.5,
+        "materialStripWidth": 175.0,
+        "materialGrade": "Q235",
+        "materialCategory": "cold-formed-steel",
+        "surfaceTreatment": "喷塑",
+        "profileStandard": "GB/T 6725",
+        "outerRadius": 3.0,
+        "innerRadius": 1.5,
+        "neutralBendRadius": 2.25,
+        "innerHeight": 37.0,
+        "flangeClearWidth": 28.5,
+        "lipClearHeight": 3.5,
+        "developedLength": 112.83442360233099,
+        "holeDiameter": 12.0,
+        "holeEdgeDistance": 20.0,
+        "holePitch": 2960.0
+      },
+      "parameterSources": {
+        "length": "instance",
+        "sectionHeight": "instance",
+        "flangeWidth": "instance",
+        "lipHeight": "instance",
+        "holeDiameter": "instance",
+        "holeEdgeDistance": "instance",
+        "stockLength": "material",
+        "wallThickness": "material",
+        "materialStripWidth": "material",
+        "materialGrade": "material",
+        "materialCategory": "material",
+        "profileStandard": "material",
+        "outerRadius": "computed-from-material-standard",
+        "innerRadius": "computed-from-material-standard",
+        "neutralBendRadius": "computed",
+        "innerHeight": "computed",
+        "flangeClearWidth": "computed",
+        "lipClearHeight": "computed",
+        "developedLength": "computed",
+        "holePitch": "computed"
+      },
+      "boundingBox": {
+        "minX": -1.0000000000000002e-07,
+        "minY": -1.0000000000000002e-07,
+        "minZ": -20.0000001,
+        "maxX": 3000.0000001,
+        "maxY": 30.0000001,
+        "maxZ": 20.0000001,
+        "sizeX": 3000.0000001999997,
+        "sizeY": 30.000000200000002,
+        "sizeZ": 40.0000002
+      },
+      "glbBoundingBox": {
+        "minX": 0.0,
+        "minY": 0.0,
+        "minZ": -20.00000000000001,
+        "maxX": 3000.0000000000014,
+        "maxY": 30.000000000000014,
+        "maxZ": 20.00000000000001,
+        "sizeX": 3000.0000000000014,
+        "sizeY": 30.000000000000014,
+        "sizeZ": 40.00000000000002
+      }
+    }
+  },
+  "notes": [
+    "由 RuiWare Design C型斜撑零部件设计页生成。"
+  ]
+}

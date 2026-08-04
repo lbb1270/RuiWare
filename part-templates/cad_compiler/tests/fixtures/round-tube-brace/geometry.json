@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.2",
+  "operatorSetVersion": "1.2",
+  "units": "mm",
+  "nodes": [
+    {
+      "id": "outerProfile",
+      "operator": "sketch.circle",
+      "args": {
+        "radius": {"ref": "outerRadius"},
+        "plane": {"origin": [0, 0, 0], "xDirection": [0, 1, 0], "normal": [1, 0, 0]}
+      }
+    },
+    {
+      "id": "outerBody",
+      "operator": "solid.extrude",
+      "inputs": {"profile": {"node": "outerProfile"}},
+      "args": {"distance": {"ref": "length"}}
+    },
+    {
+      "id": "innerProfile",
+      "operator": "sketch.circle",
+      "args": {
+        "radius": {"ref": "innerRadius"},
+        "plane": {"origin": [-1, 0, 0], "xDirection": [0, 1, 0], "normal": [1, 0, 0]}
+      }
+    },
+    {
+      "id": "innerTool",
+      "operator": "solid.extrude",
+      "inputs": {"profile": {"node": "innerProfile"}},
+      "args": {"distance": {"op": "add", "args": [{"ref": "length"}, 2]}}
+    },
+    {
+      "id": "tubeShell",
+      "operator": "boolean.cut",
+      "inputs": {"target": {"node": "outerBody"}, "tools": {"node": "innerTool"}}
+    },
+    {
+      "id": "baseHoleProfile",
+      "operator": "sketch.circle",
+      "args": {
+        "radius": {"ref": "holeRadius"},
+        "plane": {"origin": [0, 0, {"ref": "toolStart"}], "xDirection": [1, 0, 0], "normal": [0, 0, 1]}
+      }
+    },
+    {
+      "id": "nearHoleProfile",
+      "operator": "transform.place",
+      "inputs": {"source": {"node": "baseHoleProfile"}},
+      "args": {"translation": [{"ref": "endOffset"}, 0, 0]}
+    },
+    {
+      "id": "nearHoleTool",
+      "operator": "solid.extrude",
+      "inputs": {"profile": {"node": "nearHoleProfile"}},
+      "args": {"distance": {"ref": "toolDistance"}}
+    },
+    {
+      "id": "farHoleTool",
+      "operator": "transform.place",
+      "inputs": {"source": {"node": "nearHoleTool"}},
+      "args": {"translation": [{"ref": "holeSpacing"}, 0, 0]}
+    },
+    {
+      "id": "result",
+      "operator": "boolean.cut",
+      "inputs": {
+        "target": {"node": "tubeShell"},
+        "tools": [{"node": "nearHoleTool"}, {"node": "farHoleTool"}]
+      }
+    },
+    {
+      "id": "orientedResult",
+      "operator": "transform.place",
+      "inputs": {"source": {"node": "result"}},
+      "args": {"rotation": {"axis": [1, 1, 1], "center": [0, 0, 0], "degrees": 37}}
+    }
+  ],
+  "output": "orientedResult"
+}

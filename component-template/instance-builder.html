@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RuiWare 组件实例生成器</title>
+    <link rel="stylesheet" href="./builder.css" />
+    <link rel="stylesheet" href="./instance-builder.css" />
+  </head>
+  <body class="instance-page">
+    <header class="builder-topbar">
+      <div class="builder-brand">
+        <span class="builder-mark">R</span>
+        <div>
+          <strong>组件实例生成器</strong>
+          <small>Independent Component Instance Tester</small>
+        </div>
+      </div>
+      <div class="builder-top-actions">
+        <a class="ghost-link" href="./builder.html">模板生成器</a>
+        <button class="ghost" data-action="reload" type="button">刷新模板</button>
+        <button class="ghost" data-action="copy-json" type="button">复制实例JSON</button>
+        <button class="primary" data-action="generate" type="button">生成实例</button>
+      </div>
+    </header>
+
+    <main class="instance-layout">
+      <aside class="instance-sidebar">
+        <div class="pane-head">
+          <strong>组件模板</strong>
+          <span id="templateCount">0</span>
+        </div>
+        <div class="instance-search">
+          <input id="templateSearch" placeholder="搜索模板编号或名称" />
+        </div>
+        <div id="templateList" class="template-list"></div>
+      </aside>
+
+      <section class="instance-main">
+        <div class="instance-summary">
+          <div>
+            <p>INSTANCE TEST</p>
+            <h1 id="templateTitle">请选择组件模板</h1>
+            <span id="templateMeta" class="muted">等待加载模板列表</span>
+          </div>
+          <div class="summary-actions">
+            <a id="templateJsonLink" class="ghost-link" href="#" target="_blank" rel="noreferrer">模板JSON</a>
+            <a id="instanceJsonLink" class="ghost-link disabled" href="#" target="_blank" rel="noreferrer">实例JSON</a>
+          </div>
+        </div>
+
+        <div class="instance-grid">
+          <section class="instance-panel controls-panel">
+            <div class="panel-head">
+              <strong>用户输入</strong>
+              <span id="inputHint">模板参数和槽位用件</span>
+            </div>
+            <div class="panel-scroll">
+              <div class="form-section">
+                <h2>组件参数</h2>
+                <div id="parameterForm" class="parameter-form"></div>
+              </div>
+              <div class="form-section">
+                <h2>可用零部件实例</h2>
+                <div id="slotForm" class="slot-form"></div>
+              </div>
+              <div class="run-box">
+                <button class="primary wide" data-action="generate" type="button">生成组件实例</button>
+                <p id="runMessage">选择模板、确认零部件和参数后生成实例。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="instance-panel preview-panel">
+            <div class="panel-head">
+              <strong>装配预览</strong>
+              <span id="previewHint">生成后显示</span>
+            </div>
+            <div id="instancePreview" class="instance-preview">
+              <div class="stage-empty">生成组件实例后，将在这里加载 slots、assets 和 transform。</div>
+            </div>
+          </section>
+
+          <section class="instance-panel result-panel">
+            <div class="panel-head">
+              <strong>实例验证</strong>
+              <span id="validationSummary">未生成</span>
+            </div>
+            <div class="panel-scroll">
+              <div id="slotResult" class="result-section"></div>
+              <div id="constraintResult" class="result-section"></div>
+              <textarea id="instanceJson" spellcheck="false" readonly></textarea>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="builder-statusbar">
+      <span id="statusText">正在初始化实例生成器...</span>
+      <span id="statusHint" class="status-hint"></span>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="./instance-builder.js"></script>
+  </body>
+</html>

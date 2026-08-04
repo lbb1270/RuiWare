@@ -1,0 +1,206 @@
+{
+  "templateId": "ctpl-mre7lsoq",
+  "componentTemplateId": null,
+  "templateName": "新组件模板",
+  "parameters": {
+    "beamLength": 3000,
+    "hookLength": 120
+  },
+  "slots": [
+    {
+      "slotId": "beam_body",
+      "slotName": "矩管横梁",
+      "partTemplateId": "tpl-002",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 3000
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "assets": {
+        "glb": "/part-templates/rectangular-tube-beam/examples/output-default.glb",
+        "interfaces": "/part-templates/rectangular-tube-beam/examples/interfaces-default.json"
+      },
+      "derivedFromConstraints": [
+        "mate-left-hook-to-beam",
+        "mate-right-hook-to-beam"
+      ]
+    },
+    {
+      "slotId": "left_hook",
+      "slotName": "左柱抓",
+      "partTemplateId": "tpl-004",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 120
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "assets": {
+        "glb": "/part-templates/beam-hook/examples/output-default.glb",
+        "interfaces": "/part-templates/beam-hook/examples/interfaces-default.json"
+      },
+      "derivedFromConstraints": [
+        "mate-left-hook-to-beam"
+      ]
+    },
+    {
+      "slotId": "right_hook",
+      "slotName": "右柱抓",
+      "partTemplateId": "tpl-004",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 120
+      },
+      "transform": {
+        "position": [
+          3000,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "assets": {
+        "glb": "/part-templates/beam-hook/examples/output-default.glb",
+        "interfaces": "/part-templates/beam-hook/examples/interfaces-default.json"
+      },
+      "derivedFromConstraints": [
+        "mate-right-hook-to-beam"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-beam-length",
+      "type": "formula",
+      "target": "beam_body.drivenParams.length",
+      "expression": "beamLength",
+      "enabled": true
+    },
+    {
+      "id": "rule-hook-length",
+      "type": "formula",
+      "target": "*.hook.drivenParams.length",
+      "expression": "hookLength",
+      "enabled": true
+    }
+  ],
+  "constraints": [
+    {
+      "id": "mate-left-hook-to-beam",
+      "type": "plane-mate",
+      "sourceSlotId": "left_hook",
+      "sourceInterfaceId": "faceB_outer_surface",
+      "targetSlotId": "beam_body",
+      "targetInterfaceId": "start_end",
+      "from": "left_hook.faceB_outer_surface",
+      "to": "beam_body.start_end",
+      "offsetMm": 0,
+      "alignNormal": true,
+      "drivesTransformOf": "left_hook",
+      "status": "active",
+      "createdBy": "cad-draft",
+      "note": "柱抓外表面贴合矩管横梁起始端面，需通过 CAD align/measure 复核。"
+    },
+    {
+      "id": "mate-right-hook-to-beam",
+      "type": "plane-mate",
+      "sourceSlotId": "right_hook",
+      "sourceInterfaceId": "faceB_outer_surface",
+      "targetSlotId": "beam_body",
+      "targetInterfaceId": "end_end",
+      "from": "right_hook.faceB_outer_surface",
+      "to": "beam_body.end_end",
+      "offsetMm": 0,
+      "alignNormal": true,
+      "drivesTransformOf": "right_hook",
+      "status": "active",
+      "createdBy": "cad-draft",
+      "note": "柱抓外表面贴合矩管横梁末端端面，右侧旋转方向需结合实际零件复核。"
+    }
+  ],
+  "constraintValidation": [
+    {
+      "id": "mate-left-hook-to-beam",
+      "type": "plane-mate",
+      "passed": true,
+      "message": "ok",
+      "from": "left_hook.faceB_outer_surface",
+      "to": "beam_body.start_end",
+      "drivesTransformOf": "left_hook"
+    },
+    {
+      "id": "mate-right-hook-to-beam",
+      "type": "plane-mate",
+      "passed": true,
+      "message": "ok",
+      "from": "right_hook.faceB_outer_surface",
+      "to": "beam_body.end_end",
+      "drivesTransformOf": "right_hook"
+    },
+    {
+      "id": "transform-beam_body",
+      "type": "transform",
+      "passed": true,
+      "message": "numeric transform",
+      "slotId": "beam_body"
+    },
+    {
+      "id": "transform-left_hook",
+      "type": "transform",
+      "passed": true,
+      "message": "numeric transform",
+      "slotId": "left_hook"
+    },
+    {
+      "id": "transform-right_hook",
+      "type": "transform",
+      "passed": true,
+      "message": "numeric transform",
+      "slotId": "right_hook"
+    }
+  ],
+  "assemblySummary": "RuiWare component assembly summary\n\nParameters:\n- beamLength: 3000\n- hookLength: 120\n\nSlots:\n- beam_body: part=tpl-002; driven={\"length\": 3000}; derivedFrom=mate-left-hook-to-beam,mate-right-hook-to-beam\n- left_hook: part=tpl-004; driven={\"length\": 120}; derivedFrom=mate-left-hook-to-beam\n- right_hook: part=tpl-004; driven={\"length\": 120}; derivedFrom=mate-right-hook-to-beam\n\nConstraints:\n- mate-left-hook-to-beam: plane-mate left_hook.faceB_outer_surface -> beam_body.start_end\n- mate-right-hook-to-beam: plane-mate right_hook.faceB_outer_surface -> beam_body.end_end\n\nValidation:\n- PASS mate-left-hook-to-beam: ok\n- PASS mate-right-hook-to-beam: ok\n- PASS transform-beam_body: numeric transform\n- PASS transform-left_hook: numeric transform\n- PASS transform-right_hook: numeric transform"
+}

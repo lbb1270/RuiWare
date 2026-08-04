@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>零部件实例生成器</title>
+  <link rel="stylesheet" href="instance-generator.css?v=20260715-qa1">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><b>R</b><span>零部件实例生成器<small>LOCAL INSTANCE VALIDATION</small></span></div>
+    <div class="top-actions">
+      <span class="local-badge">独立本地测试工具</span>
+      <a class="button secondary" href="./index.html">返回模板工作台</a>
+      <button id="generateInstance" class="button primary" type="button" disabled>生成并验证实例</button>
+    </div>
+  </header>
+  <div class="isolation-notice" role="note"><b>隔离说明</b><span>本页面只使用 Studio 本地模板与可信 CAD 编译器，不连接 RuiWare 数据库、原料库或零部件库。</span></div>
+  <main>
+    <section class="editor-column">
+      <section class="card context-card">
+        <div class="card-head"><div><span class="eyebrow">INSTANCE CONTEXT</span><h1>实例上下文</h1></div><span id="templateReadiness" class="status neutral">等待模板</span></div>
+        <div class="context-grid">
+          <label for="templateSelect">零部件模板<select id="templateSelect"><option value="">正在加载模板…</option></select></label>
+          <label for="instanceId">实例编号<input id="instanceId" autocomplete="off" placeholder="TEST-PART-001"></label>
+        </div>
+        <div id="templateSummary" class="template-summary">选择模板后显示分类、版本和参数数量。</div>
+      </section>
+      <form id="instanceForm" novalidate>
+        <div id="instanceSections" class="sections"><div class="card empty-state">正在准备实例表单…</div></div>
+      </form>
+    </section>
+    <aside class="preview-column">
+      <section class="card preview-card">
+        <div class="card-head"><div><span class="eyebrow">TRUSTED CAD OUTPUT</span><h2>真实模型验证</h2></div><span id="previewStatus" class="status neutral" role="status" aria-live="polite">尚未生成</span></div>
+        <div class="viewer-tools" aria-label="三维视图控制">
+          <button type="button" data-view="iso">等轴测</button>
+          <button type="button" data-view="front">前视</button>
+          <button type="button" data-view="top">顶视</button>
+          <label><input id="showAxes" type="checkbox" checked> 坐标轴</label>
+        </div>
+        <div id="viewer" aria-label="零部件三维模型"><div class="viewer-empty"><b>等待实例生成</b><span>填写左侧信息后，生成 STEP、GLB 和实例 JSON。</span></div></div>
+        <div id="assets" class="assets" aria-label="实例产物"></div>
+      </section>
+      <section class="card result-card">
+        <div class="card-head"><div><span class="eyebrow">VALIDATION</span><h2>校验结果</h2></div></div>
+        <div id="resultSummary" class="result-summary"><p class="empty-state">尚未执行实例验证。</p></div>
+        <details><summary>运行日志</summary><pre id="runLog">尚未运行。</pre></details>
+      </section>
+    </aside>
+  </main>
+  <footer id="pageStatus" role="status" aria-live="polite">正在加载本地模板列表…</footer>
+  <script type="module" src="instance-generator.js?v=20260715-qa1"></script>
+</body>
+</html>

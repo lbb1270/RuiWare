@@ -1,0 +1,136 @@
+{
+  "templateId": "tpl-003",
+  "instanceId": "RW-PART-9473",
+  "coordinateSystem": {
+    "space": "part-local",
+    "origin": "start-end-face-center",
+    "lengthAxis": "+X",
+    "widthAxis": "Y",
+    "heightAxis": "Z",
+    "unit": "mm"
+  },
+  "summary": {
+    "totalInterfaceCount": 9,
+    "holeInterfaceCount": 2
+  },
+  "interfaces": [
+    {
+      "id": "END_1_CENTER",
+      "type": "point",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "END_2_CENTER",
+      "type": "point",
+      "position": [
+        3000.0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "LENGTH_AXIS",
+      "type": "axis",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "WEB_PLANE",
+      "type": "plane",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "OPEN_SIDE_FACE",
+      "type": "plane",
+      "position": [
+        0,
+        30.0,
+        0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "TOP_FLANGE_FACE",
+      "type": "plane",
+      "position": [
+        0,
+        0,
+        20.0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "BOTTOM_FLANGE_FACE",
+      "type": "plane",
+      "position": [
+        0,
+        0,
+        -20.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "MOUNTING_HOLE_1",
+      "type": "cylindrical-hole",
+      "position": [
+        20.0,
+        29.25,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "diameter": 12.0
+    },
+    {
+      "id": "MOUNTING_HOLE_2",
+      "type": "cylindrical-hole",
+      "position": [
+        2980.0,
+        29.25,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "diameter": 12.0
+    }
+  ]
+}

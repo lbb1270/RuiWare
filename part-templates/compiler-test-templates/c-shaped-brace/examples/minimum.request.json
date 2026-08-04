@@ -1,0 +1,1 @@
+{"instanceId":"c-brace-minimum","templateId":"c-shaped-brace","parameters":{"length":800,"sectionHeight":20,"flangeWidth":15,"holeDiameter":5,"holeEdgeDistance":5},"material":{"materialId":"TEST-C-MINIMUM","stockLength":6000,"wallThickness":0.5,"materialGrade":"Q235"}}

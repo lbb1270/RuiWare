@@ -1,0 +1,182 @@
+{
+  "templateId": "tpl-004",
+  "instanceId": "IF-hook-160",
+  "coordinateSystem": {
+    "space": "part-local",
+    "origin": "start-end-face-inner-corner",
+    "lengthAxis": "+X",
+    "faceAAxis": "+Y",
+    "faceBAxis": "+Z",
+    "unit": "mm"
+  },
+  "summary": {
+    "totalInterfaceCount": 9,
+    "faceBOuterSurface": 1,
+    "faceBEdgeMidpoints": 2,
+    "holeEdgeMidpoints": 6
+  },
+  "interfaces": [
+    {
+      "id": "faceB_outer_surface",
+      "type": "plane",
+      "featureType": "planar-mating-face",
+      "position": [
+        80,
+        0,
+        27.5
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "datum": "faceB 外表面（背向折弯的 Y=0 大面），用于与矩管梁端面焊接贴合"
+    },
+    {
+      "id": "faceB_top_edge_mid",
+      "type": "point",
+      "featureType": "edge-midpoint",
+      "position": [
+        160,
+        0,
+        27.5
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "datum": "faceB 外表面上边中点（柱抓顶端 X=length 处）"
+    },
+    {
+      "id": "faceB_bottom_edge_mid",
+      "type": "point",
+      "featureType": "edge-midpoint",
+      "position": [
+        0,
+        0,
+        27.5
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "datum": "faceB 外表面下边中点（柱抓底端 X=0 处）"
+    },
+    {
+      "id": "hookHole_1_top_edge_mid",
+      "type": "point",
+      "featureType": "hook-hole-top-edge-midpoint",
+      "sourceId": "faceA-hook-1",
+      "face": "faceA",
+      "holeType": "rectangular",
+      "position": [
+        60,
+        12,
+        1.5
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "datum": "第 1 个孔上口边中点（孔 +X 端）"
+    },
+    {
+      "id": "hookHole_1_bottom_edge_mid",
+      "type": "point",
+      "featureType": "hook-hole-bottom-edge-midpoint",
+      "sourceId": "faceA-hook-1",
+      "face": "faceA",
+      "holeType": "rectangular",
+      "position": [
+        40,
+        12,
+        1.5
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "datum": "第 1 个孔下口边中点（孔 -X 端）"
+    },
+    {
+      "id": "hookHole_2_top_edge_mid",
+      "type": "point",
+      "featureType": "hook-hole-top-edge-midpoint",
+      "sourceId": "faceA-hook-2",
+      "face": "faceA",
+      "holeType": "rectangular",
+      "position": [
+        126.72,
+        12,
+        1.5
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "datum": "第 2 个孔上口边中点（孔 +X 端）"
+    },
+    {
+      "id": "hookHole_2_bottom_edge_mid",
+      "type": "point",
+      "featureType": "hook-hole-bottom-edge-midpoint",
+      "sourceId": "faceA-hook-2",
+      "face": "faceA",
+      "holeType": "rectangular",
+      "position": [
+        106.72,
+        12,
+        1.5
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "datum": "第 2 个孔下口边中点（孔 -X 端）"
+    },
+    {
+      "id": "hookHole_3_top_edge_mid",
+      "type": "point",
+      "featureType": "hook-hole-top-edge-midpoint",
+      "sourceId": "faceA-round-1",
+      "face": "faceA",
+      "holeType": "round",
+      "position": [
+        85.5,
+        13.5,
+        1.5
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "datum": "第 3 个孔上口边中点（孔 +X 端）"
+    },
+    {
+      "id": "hookHole_3_bottom_edge_mid",
+      "type": "point",
+      "featureType": "hook-hole-bottom-edge-midpoint",
+      "sourceId": "faceA-round-1",
+      "face": "faceA",
+      "holeType": "round",
+      "position": [
+        74.5,
+        13.5,
+        1.5
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "datum": "第 3 个孔下口边中点（孔 -X 端）"
+    }
+  ]
+}

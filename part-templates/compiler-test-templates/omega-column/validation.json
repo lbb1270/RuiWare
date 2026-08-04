@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.2",
+  "rules": [
+    {"id": "section-size-valid", "assert": {"op": "and", "args": [{"op": "greaterThan", "args": [{"ref": "sectionHeight"}, {"op": "multiply", "args": [4, {"ref": "thickness"}]}]}, {"op": "greaterThan", "args": [{"ref": "sectionWidth"}, {"op": "multiply", "args": [4, {"ref": "thickness"}]}]}]}, "message": "Omega截面尺寸必须明显大于材料厚度。"},
+    {"id": "opening-valid", "assert": {"op": "lessThan", "args": [{"ref": "openingWidth"}, {"ref": "sectionHeight"}]}, "message": "开口宽度必须小于截面高度。"},
+    {"id": "holes-fit-height", "assert": {"op": "lessOrEqual", "args": [{"op": "add", "args": [{"ref": "lastHoleCenter"}, {"op": "divide", "args": [{"ref": "roundHoleDiameter"}, 2]}]}, {"ref": "height"}]}, "message": "孔阵列不得超出立柱高度。"}
+  ]
+}

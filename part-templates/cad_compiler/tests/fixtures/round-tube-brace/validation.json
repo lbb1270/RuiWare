@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.2",
+  "rules": [
+    {
+      "id": "positive-inner-radius",
+      "assert": {"op": "greaterThan", "args": [{"ref": "outerRadius"}, {"ref": "wallThickness"}]},
+      "message": "Wall thickness must be smaller than the outer radius."
+    },
+    {
+      "id": "holes-separated",
+      "assert": {"op": "greaterThan", "args": [{"ref": "length"}, {"op": "multiply", "args": [{"ref": "endOffset"}, 2]}]},
+      "message": "End offsets must leave positive spacing between holes."
+    },
+    {
+      "id": "holes-inside-ends",
+      "assert": {"op": "greaterOrEqual", "args": [{"ref": "endOffset"}, {"ref": "holeRadius"}]},
+      "message": "Each hole must remain inside its tube end."
+    }
+  ]
+}

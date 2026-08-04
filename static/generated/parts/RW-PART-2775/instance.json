@@ -1,0 +1,205 @@
+{
+  "instanceId": "RW-PART-2775",
+  "templateId": "tpl-001",
+  "templateVersion": "0.1.0",
+  "materialId": "dg067",
+  "parameters": {
+    "height": 3000.0,
+    "topReserve": 0.0,
+    "sectionHeight": 100.0,
+    "sectionWidth": 80.0,
+    "openingWidth": 50.0,
+    "face3Width": 35.0,
+    "face4Width": 15.0,
+    "face5LipWidth": 5.0,
+    "holePitch": 75.0,
+    "roundHoleDiameter": 11.0,
+    "face12HoleMode": "round_diamond_alternating",
+    "face3HoleMode": "all_round",
+    "face4HoleMode": "all_round",
+    "face12HoleCenterSpacing": 60.0,
+    "face3HoleEdgeOffset": 17.5,
+    "face4HoleOpeningOffset": 7.5,
+    "diamondHoleHeight": 20.0,
+    "diamondHoleMiddleWidth": 12.0,
+    "diamondHoleEndWidth": 8.0,
+    "trapezoidHoleTopWidth": 12.0,
+    "trapezoidHoleBottomWidth": 10.0,
+    "trapezoidHoleHeight": 14.0,
+    "trapezoidHoleStraightHeight": 1.0,
+    "face12FirstHoleOffset": 30.0,
+    "face3FirstHoleOffset": 35.0,
+    "face4FirstHoleOffset": 18.0,
+    "face12HoleCount": 158.0,
+    "face3HoleCount": 80.0,
+    "face4HoleCount": 80.0,
+    "developedBlankWidth": 282.3
+  },
+  "assemblyVariableParameters": [
+    "height"
+  ],
+  "lockedGeometryParameters": [
+    "developedBlankWidth",
+    "diamondHoleEndWidth",
+    "diamondHoleHeight",
+    "diamondHoleMiddleWidth",
+    "face12FirstHoleOffset",
+    "face12HoleCenterSpacing",
+    "face12HoleCount",
+    "face12HoleMode",
+    "face3FirstHoleOffset",
+    "face3HoleCount",
+    "face3HoleEdgeOffset",
+    "face3HoleMode",
+    "face3Width",
+    "face4FirstHoleOffset",
+    "face4HoleCount",
+    "face4HoleMode",
+    "face4HoleOpeningOffset",
+    "face4Width",
+    "face5LipWidth",
+    "holePitch",
+    "openingWidth",
+    "roundHoleDiameter",
+    "sectionHeight",
+    "sectionWidth",
+    "topReserve",
+    "trapezoidHoleBottomWidth",
+    "trapezoidHoleHeight",
+    "trapezoidHoleStraightHeight",
+    "trapezoidHoleTopWidth"
+  ],
+  "assemblyParameters": {
+    "height": 3000.0
+  },
+  "parameterEditPolicy": {
+    "variableInAssembly": [
+      "height"
+    ],
+    "lockedAfterPartDesign": [
+      "developedBlankWidth",
+      "diamondHoleEndWidth",
+      "diamondHoleHeight",
+      "diamondHoleMiddleWidth",
+      "face12FirstHoleOffset",
+      "face12HoleCenterSpacing",
+      "face12HoleCount",
+      "face12HoleMode",
+      "face3FirstHoleOffset",
+      "face3HoleCount",
+      "face3HoleEdgeOffset",
+      "face3HoleMode",
+      "face3Width",
+      "face4FirstHoleOffset",
+      "face4HoleCount",
+      "face4HoleMode",
+      "face4HoleOpeningOffset",
+      "face4Width",
+      "face5LipWidth",
+      "holePitch",
+      "openingWidth",
+      "roundHoleDiameter",
+      "sectionHeight",
+      "sectionWidth",
+      "topReserve",
+      "trapezoidHoleBottomWidth",
+      "trapezoidHoleHeight",
+      "trapezoidHoleStraightHeight",
+      "trapezoidHoleTopWidth"
+    ]
+  },
+  "computedParameters": {},
+  "interfaces": [],
+  "assets": {
+    "glb": "./generated/parts/RW-PART-2775/model.glb",
+    "instance": "./generated/parts/RW-PART-2775/instance.json",
+    "material": "./generated/parts/RW-PART-2775/material.json",
+    "interfaces": "./generated/parts/RW-PART-2775/interfaces.json",
+    "validationReport": "./generated/parts/RW-PART-2775/validation-report.json",
+    "drawingUpload": "",
+    "modelUpload": "",
+    "generatorError": "",
+    "generatorResult": {
+      "output": "C:\\Users\\pc\\AppData\\Local\\Temp\\ruiware-part-2vk4h1cj\\model.step",
+      "glb": "G:\\2026年科研\\货架项目开发\\RuiWare\\static\\generated\\parts\\RW-PART-2775\\model.glb",
+      "interfaces": "G:\\2026年科研\\货架项目开发\\RuiWare\\static\\generated\\parts\\RW-PART-2775\\interfaces.json",
+      "validationReport": "G:\\2026年科研\\货架项目开发\\RuiWare\\static\\generated\\parts\\RW-PART-2775\\validation-report.json",
+      "drawingPreview": "C:\\Users\\pc\\AppData\\Local\\Temp\\ruiware-part-2vk4h1cj\\drawing-preview.svg",
+      "parameters": {
+        "height": 3000.0,
+        "sectionHeight": 100.0,
+        "sectionWidth": 80.0,
+        "thickness": "2.5",
+        "materialGrade": "Q235",
+        "surfaceTreatment": "阳极氧化",
+        "neutralBendRadius": "2.5",
+        "face3Width": 35.0,
+        "face4Width": 15.0,
+        "face5LipWidth": 5.0
+      },
+      "computedParameters": {
+        "face12HoleCount": 79,
+        "face3HoleCount": 40,
+        "face4HoleCount": 40
+      },
+      "holeCutCounts": {
+        "face1": 79,
+        "face2": 79,
+        "face3_top": 40,
+        "face3_bottom": 40,
+        "face4_top": 40,
+        "face4_bottom": 40
+      },
+      "interfaceCounts": {
+        "fixedInterfaceCount": 6,
+        "ruleInterfaceCount": 318,
+        "totalInterfaceCount": 324,
+        "drivenBy": [
+          "template.interfaceRules",
+          "template.holeRules",
+          "instance.parameters",
+          "material.parameters"
+        ]
+      },
+      "drawingSummary": {
+        "output": "C:\\Users\\pc\\AppData\\Local\\Temp\\ruiware-part-2vk4h1cj\\drawing-preview.svg",
+        "viewCount": 6,
+        "holeTableRowCount": 8,
+        "holeCount": 318,
+        "drawingRuleViewIds": [
+          "section",
+          "xz",
+          "yz",
+          "hole-details",
+          "perspective",
+          "flat-pattern"
+        ]
+      },
+      "boundingBox": {
+        "minX": -50.00000015,
+        "minY": -40.00000015,
+        "minZ": -1.5e-07,
+        "maxX": 50.00000015,
+        "maxY": 40.00010054223274,
+        "maxZ": 3000.00000015,
+        "sizeX": 100.0000003,
+        "sizeY": 80.00010069223273,
+        "sizeZ": 3000.0000002999996
+      },
+      "glbBoundingBox": {
+        "minX": -50.00000000000002,
+        "minY": -40.00000000000002,
+        "minZ": 0.0,
+        "maxX": 50.00000000000002,
+        "maxY": 40.00010039226254,
+        "maxZ": 3000.0000000000014,
+        "sizeX": 100.00000000000004,
+        "sizeY": 80.00010039226257,
+        "sizeZ": 3000.0000000000014
+      }
+    }
+  },
+  "notes": [
+    "由 RuiWare Design 零部件设计页生成。"
+  ]
+}

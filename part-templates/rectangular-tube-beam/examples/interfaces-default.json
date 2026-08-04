@@ -1,0 +1,276 @@
+{
+  "templateId": "rectangular-tube-beam",
+  "instanceId": "rectangular-tube-beam-default-instance",
+  "coordinateSystem": {
+    "space": "part-local",
+    "origin": "start-end-face-center",
+    "lengthAxis": "+X",
+    "widthAxis": "Y",
+    "heightAxis": "Z",
+    "unit": "mm"
+  },
+  "summary": {
+    "fixedInterfaceCount": 3,
+    "ruleInterfaceCount": 7,
+    "totalInterfaceCount": 10,
+    "skippedParameterizedRuleCount": 3
+  },
+  "interfaces": [
+    {
+      "id": "start_end",
+      "type": "end-face",
+      "featureType": "planar-end-face",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "compatibleWith": [
+        "end-face",
+        "planar-mating-face",
+        "datum-plane"
+      ],
+      "drivenBy": [
+        "template.interfaceRules.fixedInterfaces.start_end"
+      ],
+      "group": "fixed"
+    },
+    {
+      "id": "end_end",
+      "type": "end-face",
+      "featureType": "planar-end-face",
+      "position": [
+        3000.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "compatibleWith": [
+        "end-face",
+        "planar-mating-face",
+        "datum-plane"
+      ],
+      "drivenBy": [
+        "length"
+      ],
+      "group": "fixed"
+    },
+    {
+      "id": "beam_axis",
+      "type": "axis",
+      "featureType": "center-axis",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "compatibleWith": [
+        "axis",
+        "linear-axis"
+      ],
+      "drivenBy": [
+        "length",
+        "sectionWidth",
+        "sectionHeight"
+      ],
+      "group": "fixed"
+    },
+    {
+      "id": "top_face",
+      "type": "longitudinal-face",
+      "featureType": "planar-mounting-face",
+      "position": [
+        1500.0,
+        0.0,
+        20.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "compatibleWith": [
+        "planar-mounting-face",
+        "support-face",
+        "datum-plane"
+      ],
+      "drivenBy": [
+        "length",
+        "sectionHeight"
+      ],
+      "group": "rule"
+    },
+    {
+      "id": "bottom_face",
+      "type": "longitudinal-face",
+      "featureType": "planar-mounting-face",
+      "position": [
+        1500.0,
+        0.0,
+        -20.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "compatibleWith": [
+        "planar-mounting-face",
+        "support-face",
+        "datum-plane"
+      ],
+      "drivenBy": [
+        "length",
+        "sectionHeight"
+      ],
+      "group": "rule"
+    },
+    {
+      "id": "left_face",
+      "type": "longitudinal-face",
+      "featureType": "planar-mounting-face",
+      "position": [
+        1500.0,
+        -12.5,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "compatibleWith": [
+        "planar-mounting-face",
+        "support-face",
+        "datum-plane"
+      ],
+      "drivenBy": [
+        "length",
+        "sectionWidth"
+      ],
+      "group": "rule"
+    },
+    {
+      "id": "right_face",
+      "type": "longitudinal-face",
+      "featureType": "planar-mounting-face",
+      "position": [
+        1500.0,
+        12.5,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "compatibleWith": [
+        "planar-mounting-face",
+        "support-face",
+        "datum-plane"
+      ],
+      "drivenBy": [
+        "length",
+        "sectionWidth"
+      ],
+      "group": "rule"
+    },
+    {
+      "id": "midpoint",
+      "type": "datum-plane",
+      "featureType": "transverse-datum-plane",
+      "position": [
+        1500.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "compatibleWith": [
+        "datum-plane",
+        "planar-mating-face"
+      ],
+      "drivenBy": [
+        "length"
+      ],
+      "group": "rule"
+    },
+    {
+      "id": "quarter_1",
+      "type": "datum-plane",
+      "featureType": "transverse-datum-plane",
+      "position": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "compatibleWith": [
+        "datum-plane",
+        "planar-mating-face"
+      ],
+      "drivenBy": [
+        "length"
+      ],
+      "group": "rule"
+    },
+    {
+      "id": "quarter_3",
+      "type": "datum-plane",
+      "featureType": "transverse-datum-plane",
+      "position": [
+        2250.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "compatibleWith": [
+        "datum-plane",
+        "planar-mating-face"
+      ],
+      "drivenBy": [
+        "length"
+      ],
+      "group": "rule"
+    }
+  ],
+  "skippedParameterizedRules": [
+    {
+      "id": "ratio_position",
+      "reason": "missing optional rule parameter: ratio"
+    },
+    {
+      "id": "start_offset",
+      "reason": "missing optional rule parameter: startOffset"
+    },
+    {
+      "id": "end_offset",
+      "reason": "missing optional rule parameter: endOffset"
+    }
+  ]
+}

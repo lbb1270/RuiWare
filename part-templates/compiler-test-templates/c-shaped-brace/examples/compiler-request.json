@@ -1,0 +1,6 @@
+{
+  "instanceId": "compiler-c-brace-default",
+  "templateId": "c-shaped-brace",
+  "parameters": {"length": 3000, "sectionHeight": 40, "flangeWidth": 30, "holeDiameter": 12, "holeEdgeDistance": 20},
+  "material": {"materialId": "TEST-STRIP-125-1.5-Q235", "materialRevision": "test-1", "stockLength": 6000, "wallThickness": 1.5, "materialGrade": "Q235"}
+}

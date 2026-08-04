@@ -1,0 +1,94 @@
+{
+  "templateId": "rectangular-tube-beam",
+  "instanceId": "RW-PART-7014",
+  "generatedAt": "2026-06-24T03:33:18.162303+00:00",
+  "status": "passed",
+  "summary": {
+    "ruleCount": 8,
+    "passedCount": 8,
+    "failedCount": 0
+  },
+  "checks": [
+    {
+      "id": "length-positive",
+      "type": "range",
+      "status": "passed",
+      "message": "梁长度必须大于 0。",
+      "actual": 3000.0,
+      "parameter": "length"
+    },
+    {
+      "id": "length-within-stock",
+      "type": "computed",
+      "status": "passed",
+      "message": "梁长度不得超过所绑定原料的长度。",
+      "actual": true,
+      "expression": "length <= stockLength"
+    },
+    {
+      "id": "section-height-valid",
+      "type": "computed",
+      "status": "passed",
+      "message": "截面外高必须大于两倍壁厚。",
+      "actual": true,
+      "expression": "sectionHeight > 2 * wallThickness"
+    },
+    {
+      "id": "section-width-valid",
+      "type": "computed",
+      "status": "passed",
+      "message": "截面外宽必须大于两倍壁厚。",
+      "actual": true,
+      "expression": "sectionWidth > 2 * wallThickness"
+    },
+    {
+      "id": "wall-thickness-positive",
+      "type": "range",
+      "status": "passed",
+      "message": "原料壁厚必须大于 0。",
+      "actual": 6.0,
+      "parameter": "wallThickness"
+    },
+    {
+      "id": "material-category-rhs",
+      "type": "enum",
+      "status": "passed",
+      "message": "绑定的原料记录必须为矩形管。",
+      "actual": "rectangular-hollow-section",
+      "parameter": "materialCategory"
+    },
+    {
+      "id": "outer-radius-valid",
+      "type": "computed",
+      "status": "passed",
+      "message": "型材标准派生的外圆角半径无效。",
+      "actual": true,
+      "expression": "outerRadius >= 0 && outerRadius <= min(sectionHeight, sectionWidth) / 2"
+    },
+    {
+      "id": "inner-radius-valid",
+      "type": "computed",
+      "status": "passed",
+      "message": "型材标准派生的内圆角半径无效。",
+      "actual": true,
+      "expression": "innerRadius >= 0 && innerRadius <= min(innerHeight, innerWidth) / 2"
+    }
+  ],
+  "resolvedParameters": {
+    "length": 3000.0,
+    "materialId": "TEST-RHS-6000-40-25-1.5-Q235",
+    "stockLength": 6000.0,
+    "sectionHeight": 100.0,
+    "sectionWidth": 100.0,
+    "wallThickness": 6.0,
+    "materialGrade": "Q235",
+    "materialCategory": "rectangular-hollow-section",
+    "profileStandard": "企业标准",
+    "lengthAxis": "X",
+    "sectionOrientation": "height-along-Z-width-along-Y",
+    "outerRadius": 12.0,
+    "innerRadius": 6.0,
+    "innerHeight": 88.0,
+    "innerWidth": 88.0
+  }
+}

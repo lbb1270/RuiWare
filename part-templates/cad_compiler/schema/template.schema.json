@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruiware.local/schema/template.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "templateId", "templateVersion", "name", "category",
+    "subCategory", "materialCategory", "status", "description", "coordinateSystem", "bodyPolicy",
+    "units", "parameters"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "1.2"},
+    "templateId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"},
+    "templateVersion": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 200},
+    "category": {
+      "enum": ["立柱类", "横梁类", "支撑/拉杆类", "连接件类", "附件类", "测试件类"]
+    },
+    "subCategory": {
+      "enum": ["立柱", "横梁", "斜撑", "横撑", "拉杆", "柱抓", "连接件", "底脚", "隔撑", "其他附件", "测试件"]
+    },
+    "materialCategory": {
+      "enum": ["卷材", "板材", "管材", "型钢", "五金", "粉末"]
+    },
+    "materialRequirement": {"$ref": "#/$defs/materialRequirement"},
+    "datumDefinitions": {
+      "type": "array", "maxItems": 64,
+      "items": {"$ref": "#/$defs/datumDefinition"}
+    },
+    "criticalTolerances": {
+      "type": "array", "maxItems": 128,
+      "items": {"$ref": "#/$defs/criticalTolerance"}
+    },
+    "status": {"enum": ["draft", "validated", "published"]},
+    "description": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "coordinateSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handedness", "primaryAxis", "originPolicy"],
+      "properties": {
+        "handedness": {"const": "right"},
+        "primaryAxis": {"enum": ["x", "y", "z"]},
+        "originPolicy": {"enum": ["sectionCenterAtStart", "geometryCenter", "assemblyDatum"]}
+      }
+    },
+    "bodyPolicy": {"enum": ["singleBody", "multiBody"]},
+    "units": {"const": "mm"},
+    "parameters": {
+      "type": "object",
+      "maxProperties": 512,
+      "propertyNames": {"pattern": "^[a-z][A-Za-z0-9]{0,127}$"},
+      "additionalProperties": {"$ref": "#/$defs/parameter"}
+    },
+    "instanceDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["material", "forming", "processing", "hardware", "other", "attachments"],
+      "properties": {
+        "material": {"$ref": "#/$defs/instanceSection"},
+        "forming": {"$ref": "#/$defs/instanceSection"},
+        "processing": {"$ref": "#/$defs/instanceSection"},
+        "hardware": {"$ref": "#/$defs/instanceSection"},
+        "other": {"$ref": "#/$defs/instanceSection"},
+        "attachments": {"$ref": "#/$defs/instanceSection"}
+      }
+    }
+  },
+  "$defs": {
+    "scalar": {"type": ["number", "integer", "string", "boolean", "null"]},
+    "materialRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selection", "materialType", "requiredProperties"],
+      "properties": {
+        "selection": {"enum": ["required", "optional", "none"]},
+        "materialType": {"type": "string", "minLength": 1, "maxLength": 200},
+        "requiredProperties": {
+          "type": "array", "maxItems": 128, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"}
+        }
+      }
+    },
+    "datumDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "type", "reference", "purpose"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{0,15}$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 200},
+        "type": {"enum": ["plane", "axis", "centerPlane", "holeCenter"]},
+        "reference": {"type": "string", "minLength": 1, "maxLength": 200},
+        "purpose": {"enum": ["manufacturing", "inspection", "assembly"]}
+      }
+    },
+    "criticalTolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "parameterRef", "lowerDeviation", "upperDeviation", "unit", "purpose"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 200},
+        "parameterRef": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"},
+        "lowerDeviation": {"type": "number"},
+        "upperDeviation": {"type": "number"},
+        "unit": {"type": "string", "minLength": 1, "maxLength": 32},
+        "purpose": {"enum": ["manufacturing", "inspection", "assembly"]}
+      }
+    },
+    "routeDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["routeId", "name", "requiredProcesses", "alternativeProcesses"],
+      "properties": {
+        "routeId": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$"},
+        "name": {"type": "string", "minLength": 1, "maxLength": 200},
+        "requiredProcesses": {
+          "type": "array", "maxItems": 64, "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 100}
+        },
+        "alternativeProcesses": {
+          "type": "array", "maxItems": 64, "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 100}
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "source", "required"],
+      "properties": {
+        "type": {"enum": ["number", "integer", "string", "boolean", "enum"]},
+        "source": {"enum": ["user", "template", "material", "computed"]},
+        "unit": {"type": "string", "maxLength": 32},
+        "label": {"type": "string", "maxLength": 200},
+        "description": {"type": "string", "maxLength": 1000},
+        "required": {"type": "boolean"},
+        "default": {"$ref": "#/$defs/scalar"},
+        "min": {"type": "number"},
+        "max": {"type": "number"},
+        "enum": {
+          "type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/scalar"}
+        },
+        "expression": {"$ref": "#/$defs/expression"},
+        "bindingPolicy": {"$ref": "#/$defs/bindingPolicy"},
+        "lockPolicy": {"$ref": "#/$defs/lockPolicy"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"source": {"const": "computed"}}, "required": ["source"]},
+          "then": {"required": ["expression"], "not": {"required": ["default"]}},
+          "else": {"required": ["default"], "not": {"required": ["expression"]}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "number"}}, "required": ["type"]},
+          "then": {"properties": {"default": {"type": "number"}}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "integer"}}, "required": ["type"]},
+          "then": {"properties": {"default": {"type": "integer"}}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "string"}}, "required": ["type"]},
+          "then": {"properties": {"default": {"type": "string"}}, "not": {"anyOf": [{"required": ["min"]}, {"required": ["max"]}, {"required": ["enum"]}]}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "boolean"}}, "required": ["type"]},
+          "then": {"properties": {"default": {"type": "boolean"}}, "not": {"anyOf": [{"required": ["min"]}, {"required": ["max"]}, {"required": ["enum"]}]}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "enum"}}, "required": ["type"]},
+          "then": {"required": ["enum"], "not": {"anyOf": [{"required": ["min"]}, {"required": ["max"]}]}}
+        },
+        {
+          "if": {"properties": {"source": {"const": "user"}}, "required": ["source"]},
+          "then": {"required": ["bindingPolicy", "lockPolicy"]},
+          "else": {
+            "if": {"properties": {"source": {"const": "material"}}, "required": ["source"]},
+            "then": {"required": ["lockPolicy"], "not": {"required": ["bindingPolicy"]}},
+            "else": {"not": {"anyOf": [{"required": ["bindingPolicy"]}, {"required": ["lockPolicy"]}]}}
+          }
+        }
+      ]
+    },
+    "bindingPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["componentBindable", "whenBound"],
+      "properties": {
+        "componentBindable": {"type": "boolean"},
+        "whenBound": {"enum": ["parentControlled", "notAllowed"]},
+        "bindingMode": {"enum": ["optional", "required"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"componentBindable": {"const": true}}, "required": ["componentBindable"]},
+          "then": {"properties": {"whenBound": {"const": "parentControlled"}}},
+          "else": {
+            "properties": {"whenBound": {"const": "notAllowed"}},
+            "not": {"required": ["bindingMode"]}
+          }
+        }
+      ]
+    },
+    "lockPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lockAt", "changeAction"],
+      "properties": {
+        "lockAt": {"enum": ["instancePublished", "componentPublished", "manufacturingReleased", "never"]},
+        "changeAction": {"const": "newRevision"},
+        "reason": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    },
+    "instanceSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "collection", "fields"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1, "maxLength": 100},
+        "description": {"type": "string", "maxLength": 1000},
+        "collection": {"type": "boolean"},
+        "minItems": {"type": "integer", "minimum": 0, "maximum": 1000},
+        "maxItems": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "routeDefinition": {"$ref": "#/$defs/routeDefinition"},
+        "fields": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {"$ref": "#/$defs/instanceField"}
+        }
+      }
+    },
+    "instanceField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "type", "source", "required", "editableInInstance"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 200},
+        "type": {"enum": ["number", "integer", "string", "boolean", "enum", "libraryRef", "file"]},
+        "source": {"enum": ["material", "parameter", "user", "computed", "system"]},
+        "required": {"type": "boolean"},
+        "editableInInstance": {"type": "boolean"},
+        "unit": {"type": "string", "maxLength": 32},
+        "default": {"$ref": "#/$defs/scalar"},
+        "parameterRef": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"},
+        "library": {"enum": ["materials", "parts", "hardware", "attachments"]},
+        "allowedCategories": {
+          "type": "array", "maxItems": 128, "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 200}
+        },
+        "options": {
+          "type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/scalar"}
+        },
+        "accept": {"type": "string", "maxLength": 500},
+        "description": {"type": "string", "maxLength": 1000}
+      }
+    },
+    "expression": {
+      "oneOf": [
+        {"$ref": "#/$defs/scalar"},
+        {
+          "type": "object", "additionalProperties": false, "required": ["ref"],
+          "properties": {"ref": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "args"],
+          "properties": {
+            "op": {"type": "string", "minLength": 1, "maxLength": 64},
+            "args": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/expression"}}
+          }
+        }
+      ]
+    }
+  }
+}

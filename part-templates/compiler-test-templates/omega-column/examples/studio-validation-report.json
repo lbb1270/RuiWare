@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "0.1.0",
+  "templateId": "omega-column",
+  "instanceId": "studio-omega-column-20260712152117",
+  "materialId": "mat-q235-cold-formed-2p0-powder",
+  "checkedAt": "2026-07-12T07:21:18.339849+00:00",
+  "status": "failed",
+  "modelGenerated": false,
+  "summary": {
+    "total": 18,
+    "passed": 12,
+    "failed": 6
+  },
+  "computed": {
+    "developedBlankWidth": null,
+    "rawWidth": 300.0,
+    "face12HoleCount": null,
+    "face3HoleCount": null,
+    "face4HoleCount": null
+  },
+  "checks": [
+    {
+      "id": "template-id-match",
+      "status": "passed",
+      "message": "实例 templateId 与模板一致。",
+      "source": "generator",
+      "details": {
+        "templateId": "omega-column",
+        "instanceTemplateId": "omega-column"
+      }
+    },
+    {
+      "id": "material-required",
+      "status": "passed",
+      "message": "实例已绑定有效材料库记录。",
+      "source": "template.materialBinding",
+      "details": {
+        "materialId": "mat-q235-cold-formed-2p0-powder",
+        "instanceMaterialId": "mat-q235-cold-formed-2p0-powder"
+      }
+    },
+    {
+      "id": "numeric-parameters",
+      "status": "failed",
+      "message": "以下参数缺失或不是有限数值：height。",
+      "source": "generator",
+      "details": {
+        "invalidParameters": [
+          "height"
+        ]
+      }
+    },
+    {
+      "id": "height-positive",
+      "status": "failed",
+      "message": "立柱高度必须大于 0。 当前值：''。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "height",
+        "value": "",
+        "rule": {
+          "id": "height-positive",
+          "type": "range",
+          "parameter": "height",
+          "minExclusive": 0,
+          "message": "立柱高度必须大于 0。"
+        }
+      }
+    },
+    {
+      "id": "face5-width-range",
+      "status": "passed",
+      "message": "face5LipWidth 通过模板范围校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "face5LipWidth",
+        "value": 5,
+        "rule": {
+          "id": "face5-width-range",
+          "type": "range",
+          "parameter": "face5LipWidth",
+          "min": 0,
+          "max": 8,
+          "message": "面5卷边宽度必须在 0-8 mm 范围内。"
+        }
+      }
+    },
+    {
+      "id": "top-reserve-non-negative",
+      "status": "passed",
+      "message": "topReserve 通过模板范围校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "topReserve",
+        "value": 0,
+        "rule": {
+          "id": "top-reserve-non-negative",
+          "type": "range",
+          "parameter": "topReserve",
+          "min": 0,
+          "message": "顶部预留长度不能为负。"
+        }
+      }
+    },
+    {
+      "id": "face12-mode-no-none",
+      "status": "passed",
+      "message": "face12HoleMode 通过模板枚举校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "face12HoleMode",
+        "value": "round_diamond_alternating",
+        "allowed": [
+          "all_diamond",
+          "round_diamond_alternating"
+        ]
+      }
+    },
+    {
+      "id": "face3-mode",
+      "status": "passed",
+      "message": "face3HoleMode 通过模板枚举校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "face3HoleMode",
+        "value": "trapezoid_round_alternating",
+        "allowed": [
+          "none",
+          "all_round",
+          "trapezoid_round_alternating"
+        ]
+      }
+    },
+    {
+      "id": "face4-mode",
+      "status": "passed",
+      "message": "face4HoleMode 通过模板枚举校验。",
+      "source": "template.validationRules",
+      "details": {
+        "parameter": "face4HoleMode",
+        "value": "all_round",
+        "allowed": [
+          "none",
+          "all_round"
+        ]
+      }
+    },
+    {
+      "id": "industry-default-clearance",
+      "status": "passed",
+      "message": "孔边最小边距、孔到折弯线最小距离、切断余量未显式配置时采用行业默认数值。",
+      "source": "template.validationRules",
+      "details": {
+        "resolvedValues": {
+          "minimumHoleEdgeDistance": "industry_default",
+          "minimumHoleToBendLineDistance": "industry_default",
+          "cutAllowance": "industry_default"
+        }
+      }
+    },
+    {
+      "id": "face3-face4-width-sum",
+      "status": "passed",
+      "message": "面3宽度与面4宽度之和小于截面总宽。",
+      "source": "template.validationRules",
+      "details": {
+        "face3Width": 35.0,
+        "face4Width": 15.0,
+        "sectionWidth": 70.0
+      }
+    },
+    {
+      "id": "material-type",
+      "status": "passed",
+      "message": "原料类型为冷弯薄壁钢。",
+      "source": "generator",
+      "details": {
+        "actual": "cold_formed_thin_walled_steel",
+        "allowed": [
+          "cold_formed_thin_walled_steel"
+        ]
+      }
+    },
+    {
+      "id": "thickness-range",
+      "status": "passed",
+      "message": "材料厚度在 0.5-6.0 mm 范围内。",
+      "source": "generator",
+      "details": {
+        "value": 2.0,
+        "min": 0.5,
+        "max": 6.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "raw-width-vs-developed-width",
+      "status": "failed",
+      "message": "原料宽度必须不小于展开宽度；当前原料宽度为 300 mm，计算展开宽度为 None mm。",
+      "source": "generator",
+      "details": {
+        "rawWidth": 300.0,
+        "developedBlankWidth": null,
+        "calculatedDevelopedBlankWidth": null,
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "hole-pitch-vs-hole-height",
+      "status": "passed",
+      "message": "孔距 75.000 mm 大于最大启用孔高 20.000 mm。",
+      "source": "generator",
+      "details": {
+        "holePitch": 75.0,
+        "maximumEnabledHoleHeight": 20.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "first-hole-and-end-reserve",
+      "status": "failed",
+      "message": "首孔或末孔超出立柱长度，或顶部预留使启用孔列无法放置完整孔型。",
+      "source": "generator",
+      "details": {
+        "height": null,
+        "topReserve": 0.0,
+        "streams": []
+      }
+    },
+    {
+      "id": "holes-within-effective-faces",
+      "status": "failed",
+      "message": "至少一个孔型超出对应有效面边界，请检查孔宽、孔中心偏置和面宽参数。",
+      "source": "generator",
+      "details": {
+        "availableHalfWidths": {
+          "face1/face2": -1,
+          "face3": -1,
+          "face4": -1
+        },
+        "requiredHalfWidths": {
+          "face1/face2": 6.0,
+          "face3": 6.0,
+          "face4": 5.5
+        },
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "hole-count-non-negative",
+      "status": "failed",
+      "message": "孔数量为负、异常过大，或与实际孔序列不一致。",
+      "source": "template.validationRules",
+      "details": {}
+    }
+  ]
+}

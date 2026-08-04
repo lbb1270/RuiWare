@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.2",
+  "templateId": "compiler-round-tube-brace",
+  "templateVersion": "1.0.0",
+  "name": "Round tube brace with transverse end holes",
+  "category": "支撑/拉杆类",
+  "subCategory": "斜撑",
+  "materialCategory": "管材",
+  "status": "validated",
+  "description": "Round tube brace with transverse connection holes near both ends.",
+  "coordinateSystem": {"handedness": "right", "primaryAxis": "x", "originPolicy": "sectionCenterAtStart"},
+  "bodyPolicy": "singleBody",
+  "units": "mm",
+  "parameters": {
+    "outerRadius": {"type": "number", "source": "user", "required": true, "default": 15, "min": 5, "max": 100, "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"}, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "wallThickness": {"type": "number", "source": "user", "required": true, "default": 2, "min": 0.5, "max": 20, "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"}, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "length": {"type": "number", "source": "user", "required": true, "default": 300, "min": 50, "max": 3000, "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"}, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "holeRadius": {"type": "number", "source": "user", "required": true, "default": 4, "min": 1, "max": 20, "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"}, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "endOffset": {"type": "number", "source": "user", "required": true, "default": 25, "min": 5, "max": 200, "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"}, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "toolMargin": {"type": "number", "source": "template", "required": true, "default": 2},
+    "innerRadius": {
+      "type": "number",
+      "source": "computed",
+      "required": true,
+      "expression": {"op": "subtract", "args": [{"ref": "outerRadius"}, {"ref": "wallThickness"}]}
+    },
+    "holeSpacing": {
+      "type": "number",
+      "source": "computed",
+      "required": true,
+      "expression": {"op": "subtract", "args": [{"ref": "length"}, {"op": "multiply", "args": [{"ref": "endOffset"}, 2]}]}
+    },
+    "toolStart": {
+      "type": "number",
+      "source": "computed",
+      "required": true,
+      "expression": {"op": "negate", "args": [{"op": "add", "args": [{"ref": "outerRadius"}, {"ref": "toolMargin"}]}]}
+    },
+    "toolDistance": {
+      "type": "number",
+      "source": "computed",
+      "required": true,
+      "expression": {"op": "multiply", "args": [{"op": "add", "args": [{"ref": "outerRadius"}, {"ref": "toolMargin"}]}, 2]}
+    }
+  }
+}

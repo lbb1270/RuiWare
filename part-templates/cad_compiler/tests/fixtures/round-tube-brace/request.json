@@ -1,0 +1,12 @@
+{
+  "instanceId": "round-tube-brace-test-001",
+  "templateId": "compiler-round-tube-brace",
+  "parameters": {
+    "outerRadius": 15,
+    "wallThickness": 2,
+    "length": 300,
+    "holeRadius": 4,
+    "endOffset": 25
+  },
+  "material": {"materialId": "TEST-TUBE"}
+}

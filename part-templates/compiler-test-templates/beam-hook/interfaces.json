@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.2",
+  "interfaces": [
+    {"id": "lengthAxis", "type": "axis", "origin": [0, 0, 0], "axis": [1, 0, 0], "usage": ["assembly-reference"]},
+    {"id": "faceBOuter", "type": "plane", "origin": [{"op": "divide", "args": [{"ref": "length"}, 2]}, 0, {"op": "divide", "args": [{"ref": "faceBWidth"}, 2]}], "normal": [0, -1, 0], "usage": ["beam-mating", "weld-surface"]}
+  ],
+  "patterns": [
+    {"idPrefix": "hookHoleCenter", "type": "point", "count": {"ref": "hookHoleCount"}, "origin": [{"ref": "firstHookCenter"}, {"ref": "hookHoleEdgeOffset"}, {"op": "divide", "args": [{"ref": "thickness"}, 2]}], "step": [{"ref": "hookHolePitch"}, 0, 0], "usage": ["hook-engagement"]}
+  ]
+}

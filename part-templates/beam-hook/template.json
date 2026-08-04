@@ -1,0 +1,813 @@
+{
+  "templateId": "beam-hook",
+  "templateName": "柱抓",
+  "category": "rack-connector",
+  "materialCategory": "板材",
+  "sectionType": "L-shaped-bent-plate",
+  "version": "0.1.0",
+  "status": "draft",
+  "parameters": {
+    "length": {
+      "label": "柱抓长度（轴向总长）",
+      "type": "number",
+      "unit": "mm",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "柱抓长度方向（轴向）总长，即正视图中的高度值。",
+      "assemblyVariable": true,
+      "lockedAfterPartDesign": false
+    },
+    "materialId": {
+      "label": "原料数据库记录 ID",
+      "type": "string",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "用于绑定原料数据库中的平钢板记录。"
+    },
+    "thickness": {
+      "label": "板厚",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取的平钢板厚度，决定实体厚度与折弯圆角派生。"
+    },
+    "materialGrade": {
+      "label": "材质牌号",
+      "type": "string",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取，如 Q235、Q345。"
+    },
+    "materialCategory": {
+      "label": "原料类型",
+      "type": "string",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取，用于确认绑定记录属于平钢板原料。"
+    },
+    "stockLength": {
+      "label": "原料长度",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取的平钢板定尺长度。"
+    },
+    "surfaceTreatment": {
+      "label": "表面处理",
+      "type": "string",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": false,
+      "description": "从原料数据库读取，如镀锌、喷塑。"
+    },
+    "neutralBendRadius": {
+      "label": "折弯中性层半径",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": false,
+      "description": "从原料数据库读取，用于折弯几何与展开计算。"
+    },
+    "yieldStrength": {
+      "label": "屈服强度",
+      "type": "number",
+      "unit": "MPa",
+      "source": "material",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false
+    },
+    "density": {
+      "label": "密度",
+      "type": "number",
+      "unit": "kg/m3",
+      "source": "material",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false
+    },
+    "faceA_netWidth": {
+      "label": "A 面净翼宽（不含板厚）",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 27,
+      "description": "A 面（挂钩所在面）竖直主立面的净翼宽，不含板厚。含板厚后 A 面总宽 = faceA_netWidth + thickness = 30。",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "faceB_width": {
+      "label": "B 面翼宽",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 55,
+      "description": "B 面（另一翼面、折弯翼）的翼宽。",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "bendAngle": {
+      "label": "折弯角度",
+      "type": "number",
+      "unit": "deg",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "default": 90,
+      "description": "A 面与 B 面之间的折弯角度，L 形截面固定 90°。"
+    },
+    "bendInnerRadiusFactor": {
+      "label": "折弯内圆角系数",
+      "type": "number",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 1.5,
+      "description": "折弯内圆角半径 = bendInnerRadiusFactor × thickness，默认 1.5t。"
+    },
+    "endOuterCornerRadius": {
+      "label": "端部外轮廓圆角半径",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 3,
+      "description": "L 形零件两端 A 面自由外角和 B 面自由外角的端部外轮廓圆角半径，默认等于板厚。"
+    },
+    "hookHoleCount": {
+      "label": "挂钩孔数量",
+      "type": "integer",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 2,
+      "description": "A 面挂钩孔数量，中型柱抓为 2 钩。",
+      "assemblyVariable": false,
+      "lockedAfterPartDesign": true
+    },
+    "hookHoleWidth": {
+      "label": "挂钩孔宽度（翼宽方向）",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 15,
+      "description": "挂钩孔沿 A 面翼宽方向的宽度。"
+    },
+    "hookHoleHeight": {
+      "label": "挂钩孔高度（长度方向）",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 20,
+      "description": "挂钩孔沿轴向的高度。"
+    },
+    "hookHolePitch": {
+      "label": "相邻挂钩孔中心间距",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 50,
+      "description": "相邻挂钩孔中心到中心的轴向间距。"
+    },
+    "hookHoleBottomClearance": {
+      "label": "末个挂钩孔上沿到 A 面底部距离",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 45,
+      "description": "末个（最下方）挂钩孔上沿到 A 面底部的轴向距离，作为挂钩孔排布基准。"
+    },
+    "hookHoleEdgeOffset": {
+      "label": "挂钩孔中心到截面边缘距离",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 12,
+      "description": "挂钩孔中心在翼宽方向到截面边缘的距离，确定挂钩孔在翼宽方向的定位。"
+    },
+    "roundHoleDiameter_A": {
+      "label": "A 面圆孔直径",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 11,
+      "description": "A 面圆孔直径，位于两挂钩孔之间。"
+    },
+    "roundHoleBottomDist_A": {
+      "label": "A 面圆孔中心距底部距离",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 60,
+      "description": "A 面圆孔中心到 A 面底部的轴向距离，默认 60（两挂钩孔间空隙 [45,75] 居中）。"
+    },
+    "roundHoleCount_A": {
+      "label": "A 面圆孔数量",
+      "type": "integer",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": true,
+      "default": 1,
+      "description": "A 面圆孔数量，位于两挂钩孔之间，实际数量不固定，默认 1。"
+    },
+    "faceB_holeMode": {
+      "label": "B 面开孔模式",
+      "type": "enum",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "options": [
+        "none",
+        "round_only",
+        "round_plus_oblong"
+      ],
+      "default": "none",
+      "description": "B 面开孔配置：无孔 / 仅圆孔 / 圆孔+长圆孔。"
+    },
+    "roundHoleDiameter_B": {
+      "label": "B 面圆孔直径",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": false,
+      "default": 11,
+      "description": "B 面圆孔直径，仅在 faceB_holeMode 含圆孔时生效。"
+    },
+    "roundHoleCount_B": {
+      "label": "B 面圆孔数量",
+      "type": "integer",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": false,
+      "default": 0,
+      "description": "B 面圆孔数量，仅在 faceB_holeMode 含圆孔时生效。"
+    },
+    "oblongHoleLength_B": {
+      "label": "B 面长圆孔长度",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": false,
+      "default": 25,
+      "description": "B 面长圆孔长度，仅在 faceB_holeMode=round_plus_oblong 时生效。"
+    },
+    "oblongHoleWidth_B": {
+      "label": "B 面长圆孔宽度",
+      "type": "number",
+      "unit": "mm",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": false,
+      "default": 9,
+      "description": "B 面长圆孔宽度，仅在 faceB_holeMode=round_plus_oblong 时生效。"
+    },
+    "oblongHoleCount_B": {
+      "label": "B 面长圆孔数量",
+      "type": "integer",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true,
+      "visibleInTemplate": true,
+      "editableInTemplate": true,
+      "required": false,
+      "default": 0,
+      "description": "B 面长圆孔数量，仅在 faceB_holeMode=round_plus_oblong 时生效。"
+    },
+    "faceA_totalWidth": {
+      "label": "A 面总翼宽（含板厚）",
+      "type": "number",
+      "unit": "mm",
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "formula": "faceA_netWidth + thickness",
+      "description": "A 面含板厚后的总翼宽 = faceA_netWidth + thickness。"
+    },
+    "bendInnerRadius": {
+      "label": "折弯内圆角半径",
+      "type": "number",
+      "unit": "mm",
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "formula": "bendInnerRadiusFactor * thickness",
+      "description": "折弯内圆角半径 = bendInnerRadiusFactor × thickness，默认 1.5t。"
+    },
+    "developedBlankWidth": {
+      "label": "展开料宽",
+      "type": "number",
+      "unit": "mm",
+      "source": "computed",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "formula": "faceA_netWidth + faceB_width + bendAllowance(bendInnerRadius, thickness, neutralBendRadius)",
+      "description": "平钢板展开料宽度，由 A 面净翼宽、B 面翼宽与折弯余量求和。"
+    },
+    "lengthAxis": {
+      "label": "长度轴",
+      "type": "enum",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "options": [
+        "X"
+      ],
+      "default": "X",
+      "description": "模板固定沿局部 X 轴生成柱抓长度。"
+    }
+  },
+  "defaultParameters": {
+    "length": 120,
+    "thickness": 3,
+    "faceA_netWidth": 27,
+    "faceB_width": 55,
+    "bendAngle": 90,
+    "bendInnerRadiusFactor": 1.5,
+    "endOuterCornerRadius": 3,
+    "hookHoleCount": 2,
+    "hookHoleWidth": 15,
+    "hookHoleHeight": 20,
+    "hookHolePitch": 50,
+    "hookHoleBottomClearance": 45,
+    "hookHoleEdgeOffset": 12,
+    "roundHoleDiameter_A": 11,
+    "roundHoleBottomDist_A": 60,
+    "roundHoleCount_A": 1,
+    "faceB_holeMode": "none",
+    "roundHoleDiameter_B": 11,
+    "roundHoleCount_B": 0,
+    "oblongHoleLength_B": 25,
+    "oblongHoleWidth_B": 9,
+    "oblongHoleCount_B": 0,
+    "materialGrade": "Q235",
+    "materialCategory": "flat-steel-plate",
+    "lengthAxis": "X"
+  },
+  "materialBinding": {
+    "source": "materialDatabase",
+    "required": true,
+    "lookupBy": "materialId",
+    "acceptedCategories": [
+      "flat-steel-plate"
+    ],
+    "readFields": [
+      "thickness",
+      "materialGrade",
+      "materialCategory",
+      "stockLength",
+      "surfaceTreatment",
+      "neutralBendRadius",
+      "yieldStrength",
+      "density"
+    ],
+    "testBinding": {
+      "materialId": "TEST-FSP-1200-3-Q235",
+      "thickness": 3,
+      "materialGrade": "Q235",
+      "materialCategory": "flat-steel-plate",
+      "stockLength": 1200,
+      "surfaceTreatment": "galvanized",
+      "neutralBendRadius": 4.5,
+      "yieldStrength": 235,
+      "density": 7850
+    },
+    "rules": [
+      {
+        "id": "material-required",
+        "message": "零部件实例必须绑定原料数据库中的平钢板记录。"
+      },
+      {
+        "id": "material-controls-thickness",
+        "message": "板厚只能从原料数据库读取，不在实例中手动编辑。"
+      },
+      {
+        "id": "thickness-drives-bend-radius",
+        "message": "折弯内圆角半径由板厚派生（1.5t），不在实例中手动编辑。"
+      }
+    ]
+  },
+  "validationRules": [
+    {
+      "id": "length-positive",
+      "type": "range",
+      "parameter": "length",
+      "minExclusive": 0,
+      "message": "柱抓长度必须大于 0。"
+    },
+    {
+      "id": "length-within-stock",
+      "type": "computed",
+      "expression": "length <= stockLength",
+      "message": "柱抓长度不得超过所绑定原料的长度。"
+    },
+    {
+      "id": "thickness-positive",
+      "type": "range",
+      "parameter": "thickness",
+      "minExclusive": 0,
+      "message": "板厚必须大于 0。"
+    },
+    {
+      "id": "faceA-width-fits-holes",
+      "type": "computed",
+      "expression": "faceA_netWidth >= hookHoleWidth + 2 * thickness",
+      "message": "A 面净翼宽必须能容纳挂钩孔宽度并保留板厚以上边距。"
+    },
+    {
+      "id": "faceB-width-fits-holes",
+      "type": "computed",
+      "expression": "faceB_holeMode == 'none' || faceB_width >= roundHoleDiameter_B + 2 * thickness",
+      "message": "B 面翼宽必须能容纳 B 面圆孔并保留板厚以上边距。"
+    },
+    {
+      "id": "hook-holes-fit-in-length",
+      "type": "computed",
+      "expression": "hookHoleBottomClearance + hookHoleHeight + (hookHoleCount - 1) * hookHolePitch <= length",
+      "message": "挂钩孔排布不得超出 A 面长度范围。"
+    },
+    {
+      "id": "round-hole-a-in-gap",
+      "type": "computed",
+      "expression": "roundHoleCount_A == 0 || (roundHoleBottomDist_A - roundHoleDiameter_A / 2 >= hookHoleBottomClearance && roundHoleBottomDist_A + roundHoleDiameter_A / 2 <= hookHoleBottomClearance + hookHoleHeight + (hookHoleCount - 1) * hookHolePitch)",
+      "message": "A 面圆孔必须落在两挂钩孔之间的空隙区间内。"
+    },
+    {
+      "id": "bend-angle-valid",
+      "type": "computed",
+      "expression": "bendAngle == 90",
+      "message": "L 形截面要求折弯角度为 90°。"
+    },
+    {
+      "id": "material-category-flat-plate",
+      "type": "enum",
+      "parameter": "materialCategory",
+      "allowed": [
+        "flat-steel-plate"
+      ],
+      "message": "绑定的原料记录必须为平钢板。"
+    },
+    {
+      "id": "faceB-mode-valid",
+      "type": "enum",
+      "parameter": "faceB_holeMode",
+      "allowed": [
+        "none",
+        "round_only",
+        "round_plus_oblong"
+      ],
+      "message": "B 面开孔模式只支持 none / round_only / round_plus_oblong。"
+    },
+    {
+      "id": "oblong-holes-require-mode",
+      "type": "computed",
+      "expression": "faceB_holeMode == 'round_plus_oblong' || oblongHoleCount_B == 0",
+      "message": "只有 faceB_holeMode=round_plus_oblong 时才允许 B 面长圆孔数量大于 0。"
+    },
+    {
+      "id": "industry-default-clearance",
+      "type": "industryDefault",
+      "parameters": [
+        "minimumHoleEdgeDistance",
+        "minimumHoleToBendLineDistance"
+      ],
+      "message": "孔边最小边距、孔到折弯线最小距离未显式配置时采用行业默认数值。"
+    }
+  ],
+  "geometryRules": {
+    "coordinateSystem": {
+      "origin": "bend-inner-corner (A 面与 B 面折弯内圆角起点的内侧角点)",
+      "lengthAxis": "+X",
+      "widthAxis": "Y",
+      "heightAxis": "Z",
+      "sectionPlane": "Y-Z"
+    },
+    "sectionProfile": {
+      "type": "L-shaped-bent-plate",
+      "formedBy": "flat_steel_plate_bending",
+      "surfaceModel": "constant-thickness",
+      "faces": [
+        {
+          "faceId": "faceA",
+          "role": "hook-bearing-main-face (挂钩所在面，竖直主立面)",
+          "netWidthParameter": "faceA_netWidth",
+          "totalWidthParameter": "faceA_totalWidth"
+        },
+        {
+          "faceId": "faceB",
+          "role": "bend-flange-face (折弯翼，安装/固定翼)",
+          "widthParameter": "faceB_width"
+        }
+      ],
+      "bend": {
+        "angleParameter": "bendAngle",
+        "innerRadiusParameter": "bendInnerRadius",
+        "neutralBendRadiusParameter": "neutralBendRadius",
+        "bendAllowance": "industry_default"
+      },
+      "arcRule": "inner and outer arcs share the same center",
+      "generationOrder": [
+        "resolve material database binding",
+        "validate plate and section parameters",
+        "derive bend radius and developed blank width",
+        "build flat L-shaped blank outline (A 面 + B 面 + 折弯区)",
+        "cut holes on flat blank: A 面挂钩孔 + 圆孔; B 面按模式",
+        "bend 90° along bend line with inner radius to form L section",
+        "compute fixed and rule-based interfaces",
+        "prepare instance preview metadata"
+      ]
+    },
+    "templateLibraryExportPolicy": {
+      "exportsStep": false,
+      "exportsGlb": false,
+      "exportsDxf": false,
+      "note": "模板库本身不导出 STEP/GLB/DXF；STEP/GLB/DXF 由零部件实例生成。"
+    }
+  },
+  "holeSystems": {
+    "global": {
+      "plateThicknessParameter": "thickness",
+      "minimumHoleEdgeDistance": "industry_default",
+      "minimumHoleToBendLineDistance": "industry_default",
+      "noHoleAcrossBendArc": true
+    },
+    "faceA": {
+      "face": "faceA",
+      "hookHoles": {
+        "countParameter": "hookHoleCount",
+        "widthParameter": "hookHoleWidth",
+        "heightParameter": "hookHoleHeight",
+        "pitchParameter": "hookHolePitch",
+        "bottomClearanceParameter": "hookHoleBottomClearance",
+        "edgeOffsetParameter": "hookHoleEdgeOffset",
+        "positionRule": "自底部起算：末孔(孔N)上沿 y=hookHoleBottomClearance；各孔上沿=hookHoleBottomClearance+(N-i)*hookHolePitch，孔高=hookHoleHeight；中心间距=hookHolePitch",
+        "shape": "rectangular (简化：忽略挂钩钩形凸起)",
+        "modelingMethod": "rectangular through hole"
+      },
+      "roundHoles": {
+        "countParameter": "roundHoleCount_A",
+        "diameterParameter": "roundHoleDiameter_A",
+        "bottomDistanceParameter": "roundHoleBottomDist_A",
+        "positionRule": "圆孔中心 y=roundHoleBottomDist_A，位于两挂钩孔之间的空隙区间内居中",
+        "shape": "circular",
+        "modelingMethod": "circular through hole"
+      }
+    },
+    "faceB": {
+      "face": "faceB",
+      "modeParameter": "faceB_holeMode",
+      "allowedModes": [
+        "none",
+        "round_only",
+        "round_plus_oblong"
+      ],
+      "roundHoles": {
+        "countParameter": "roundHoleCount_B",
+        "diameterParameter": "roundHoleDiameter_B",
+        "positionRule": "沿轴向排列，翼宽方向居中"
+      },
+      "oblongHoles": {
+        "countParameter": "oblongHoleCount_B",
+        "lengthParameter": "oblongHoleLength_B",
+        "widthParameter": "oblongHoleWidth_B",
+        "orientation": "axial",
+        "positionRule": "沿轴向排列，翼宽方向居中"
+      }
+    }
+  },
+  "interfaceRules": {
+    "outputs": [
+      "interfaceId",
+      "interfaceType",
+      "origin",
+      "normal",
+      "axis",
+      "datum",
+      "usage"
+    ],
+    "fixedInterfaces": [
+      {
+        "interfaceId": "faceB_outer_surface",
+        "interfaceType": "face-plane",
+        "normal": [0, -1, 0],
+        "originExpression": ["length / 2", 0, "faceB_width / 2"],
+        "datum": "faceB 外表面（背向折弯的 Y=0 大面），用于与矩管梁端面焊接贴合",
+        "usage": ["beam-mating", "weld-surface", "assembly-reference"]
+      },
+      {
+        "interfaceId": "faceB_top_edge_mid",
+        "interfaceType": "edge-midpoint",
+        "originExpression": ["length", 0, "faceB_width / 2"],
+        "normal": [1, 0, 0],
+        "datum": "faceB 外表面上边中点（柱抓顶端 X=length 处）",
+        "usage": ["assembly-reference"]
+      },
+      {
+        "interfaceId": "faceB_bottom_edge_mid",
+        "interfaceType": "edge-midpoint",
+        "originExpression": [0, 0, "faceB_width / 2"],
+        "normal": [-1, 0, 0],
+        "datum": "faceB 外表面下边中点（柱抓底端 X=0 处）",
+        "usage": ["assembly-reference"]
+      }
+    ],
+    "ruleInterfaces": [
+      {
+        "interfaceId": "hookHole_top_edge_midpoints",
+        "interfaceType": "parameterized-point",
+        "face": "faceA",
+        "holeType": "rectangular",
+        "rule": "每个挂钩孔上口边中点 = 孔中心 + lengthX/2（朝柱抓顶端 +X 方向偏移），用于组件装配定位",
+        "usage": ["assembly-reference", "hook-engagement", "beam-hook"]
+      },
+      {
+        "interfaceId": "hookHole_bottom_edge_midpoints",
+        "interfaceType": "parameterized-point",
+        "face": "faceA",
+        "holeType": "rectangular",
+        "rule": "每个挂钩孔下口边中点 = 孔中心 - lengthX/2（朝柱抓底端 -X 方向偏移），用于组件装配定位",
+        "usage": ["assembly-reference", "hook-engagement", "beam-hook"]
+      }
+    ]
+  },
+  "generator": {
+    "type": "python",
+    "entry": "generator.py",
+    "function": "generate",
+    "templateLibraryExports": [],
+    "instanceExports": [
+      "STEP",
+      "GLB",
+      "DXF"
+    ],
+    "notes": "模板库本身不导出 STEP/GLB/DXF；STEP/GLB/DXF 由零部件实例生成。"
+  },
+  "previewRules": {
+    "templatePreview": {
+      "enabled": true,
+      "mode": "lightweight-parametric-preview",
+      "usesDefaultParameters": true,
+      "exportArtifacts": false,
+      "note": "模板预览只在界面中显示默认参数几何，不写出 GLB。"
+    },
+    "instancePreview": {
+      "enabled": true,
+      "mode": "generated-instance-preview",
+      "source": "instance-generated-glb",
+      "generateGlb": true,
+      "canShowHoleSystems": true,
+      "canShowInterfaces": true
+    },
+    "display": {
+      "showCoordinateAxes": true,
+      "showFaceLabels": true,
+      "showHoleCenterLines": true,
+      "showInterfaceMarkers": true,
+      "defaultView": "isometric",
+      "fitToObject": true
+    }
+  },
+  "instanceParameterPolicy": {
+    "assemblyVariableParameters": [
+      "length"
+    ],
+    "lockedGeometryParameters": [
+      "faceA_netWidth",
+      "faceB_width",
+      "bendAngle",
+      "bendInnerRadiusFactor",
+      "hookHoleCount",
+      "hookHoleWidth",
+      "hookHoleHeight",
+      "hookHolePitch",
+      "hookHoleBottomClearance",
+      "hookHoleEdgeOffset",
+      "roundHoleDiameter_A",
+      "roundHoleBottomDist_A",
+      "roundHoleCount_A",
+      "faceA_totalWidth",
+      "bendInnerRadius",
+      "developedBlankWidth"
+    ],
+    "note": "除 length 和 faceB 相关孔模式/数量参数外，其余几何参数在零部件设计完成后锁定，不在装配中修改。"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "instanceId": "studio-omega-column-20260712152117",
+  "templateId": "omega-column",
+  "templateVersion": "0.1.0",
+  "materialId": "mat-q235-cold-formed-2p0-powder",
+  "parameters": {
+    "height": "",
+    "topReserve": 0,
+    "face5LipWidth": 5,
+    "holePitch": 75,
+    "face12HoleMode": "round_diamond_alternating",
+    "face3HoleMode": "trapezoid_round_alternating",
+    "face4HoleMode": "all_round",
+    "materialId": ""
+  },
+  "computedParameters": {
+    "materialGrade": "Q235",
+    "thickness": 2.0,
+    "neutralBendRadius": 2.0,
+    "surfaceTreatment": "powder_coated",
+    "sectionHeight": 100,
+    "sectionWidth": 70,
+    "openingWidth": 50,
+    "face3Width": 35,
+    "face12HoleCount": 80,
+    "face3HoleCount": 79,
+    "face4HoleCount": 40,
+    "developedBlankWidth": null
+  },
+  "parameterStates": {
+    "height": {
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true
+    },
+    "materialId": {
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true
+    },
+    "materialGrade": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "thickness": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "neutralBendRadius": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "surfaceTreatment": {
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "face12HoleCount": {
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "face3HoleCount": {
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    },
+    "face4HoleCount": {
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false
+    }
+  },
+  "interfaces": [],
+  "assets": {
+    "step": null,
+    "glb": null,
+    "dxf": null,
+    "drawing": null
+  },
+  "notes": [
+    "默认实例不预生成 STEP/GLB/DXF；导出资产由零部件实例生成流程产生。",
+    "本轮最小 CAD 生成器仅使用实例参数生成 examples/output-default.step。"
+  ]
+}

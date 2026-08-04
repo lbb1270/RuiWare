@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruiware.local/schema/validation.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "rules"],
+  "properties": {
+    "schemaVersion": {"const": "1.2"},
+    "rules": {
+      "type": "array", "maxItems": 512,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "assert", "message"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"},
+          "assert": {"allOf": [{"$ref": "#/$defs/expression"}, {"type": "object"}]},
+          "message": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "severity": {"enum": ["error", "warning"]},
+          "category": {"enum": ["design", "manufacturing", "assembly"]},
+          "process": {"type": "string", "minLength": 1, "maxLength": 100},
+          "affectedParameters": {
+            "type": "array", "maxItems": 64, "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {"type": ["number", "integer", "string", "boolean", "null"]},
+        {"type": "object", "additionalProperties": false, "required": ["ref"], "properties": {"ref": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "args"], "properties": {"op": {"type": "string", "minLength": 1, "maxLength": 64}, "args": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/expression"}}}}
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.2",
+  "interfaces": [
+    {"id": "lengthAxis", "type": "axis", "origin": [0, 0, 0], "axis": [1, 0, 0], "usage": ["brace-axis"]},
+    {"id": "startFace", "type": "plane", "origin": [0, 0, 0], "normal": [-1, 0, 0], "usage": ["brace-end"]},
+    {"id": "endFace", "type": "plane", "origin": [{"ref": "length"}, 0, 0], "normal": [1, 0, 0], "usage": ["brace-end"]}
+  ],
+  "patterns": [
+    {"idPrefix": "mountHoleCenter", "type": "point", "count": 2, "origin": [{"ref": "holeEdgeDistance"}, {"op": "subtract", "args": [{"ref": "flangeWidth"}, {"op": "divide", "args": [{"ref": "wallThickness"}, 2]}]}, 0], "step": [{"ref": "secondHoleStep"}, 0, 0], "usage": ["bolt-connection"]}
+  ]
+}

@@ -1,0 +1,13 @@
+请在 RuiWare/part-templates/omega-diamond-column 中迭代开发 Ω形立柱模板。
+
+本轮只完成以下目标：
+1. 根据 source-analysis.md 修正 template.json；
+2. 不修改其他模板；
+3. 生成默认 instance-default.json；
+4. 运行 generator.py 生成 STEP；
+5. 校核外包尺寸、截面尺寸、孔距、首孔位置；
+6. 打开模型；
+7. 更新 change-log.md；
+8. 输出本轮修改内容、验证结果和遗留问题。
+
+注意：不要重构无关代码；不要删除已有文件；如果图纸信息不确定，先写入 known-issues.md，不要擅自扩大假设。

@@ -1,0 +1,589 @@
+{
+  "templateId": "rectangular-tube-beam",
+  "templateName": "矩形管梁",
+  "category": "rack-beam",
+  "materialCategory": "管材",
+  "sectionType": "rectangular-hollow-section",
+  "version": "0.1.0",
+  "status": "draft",
+  "parameters": {
+    "length": {
+      "label": "梁长度",
+      "type": "number",
+      "unit": "mm",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "矩形管梁沿 X 轴方向的成品总长。",
+      "assemblyVariable": true,
+      "lockedAfterPartDesign": false
+    },
+    "materialId": {
+      "label": "原料数据库记录 ID",
+      "type": "string",
+      "source": "user",
+      "visibleInInstance": true,
+      "editableInInstance": true,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "用于绑定原料数据库中的矩形管记录。测试阶段使用 6000×40×25×1.5 mm、Q235 矩形管对应的测试记录。"
+    },
+    "stockLength": {
+      "label": "原料长度",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取的矩形管定尺长度。"
+    },
+    "sectionHeight": {
+      "label": "截面外高",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取，沿局部 Z 轴。"
+    },
+    "sectionWidth": {
+      "label": "截面外宽",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取，沿局部 Y 轴。"
+    },
+    "wallThickness": {
+      "label": "壁厚",
+      "type": "number",
+      "unit": "mm",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取，不作为梁实例的自由设计参数。"
+    },
+    "materialGrade": {
+      "label": "材质牌号",
+      "type": "string",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取。测试阶段为 Q235。"
+    },
+    "materialCategory": {
+      "label": "原料类型",
+      "type": "string",
+      "source": "material",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取，用于确认绑定记录属于矩形管原料。"
+    },
+    "profileStandard": {
+      "label": "型材标准",
+      "type": "string",
+      "source": "material",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "required": true,
+      "description": "从原料数据库读取，用于派生矩形管内外圆角。"
+    },
+    "outerRadius": {
+      "label": "外圆角半径",
+      "type": "number",
+      "unit": "mm",
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "formula": "profileStandard.cornerRadius(sectionHeight, sectionWidth, wallThickness).outerRadius",
+      "description": "根据原料所采用的型材标准派生。"
+    },
+    "innerRadius": {
+      "label": "内圆角半径",
+      "type": "number",
+      "unit": "mm",
+      "source": "computed",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "formula": "profileStandard.cornerRadius(sectionHeight, sectionWidth, wallThickness).innerRadius ?? max(outerRadius - wallThickness, 0)",
+      "description": "优先按型材标准派生；标准未提供时采用理想等壁厚关系。"
+    },
+    "innerHeight": {
+      "label": "截面内高",
+      "type": "number",
+      "unit": "mm",
+      "source": "computed",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "formula": "sectionHeight - 2 * wallThickness"
+    },
+    "innerWidth": {
+      "label": "截面内宽",
+      "type": "number",
+      "unit": "mm",
+      "source": "computed",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "formula": "sectionWidth - 2 * wallThickness"
+    },
+    "lengthAxis": {
+      "label": "长度轴",
+      "type": "enum",
+      "source": "template",
+      "visibleInInstance": false,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "options": [
+        "X"
+      ],
+      "default": "X",
+      "description": "模板固定沿局部 X 轴生成梁长度。"
+    },
+    "sectionOrientation": {
+      "label": "截面方向",
+      "type": "enum",
+      "source": "template",
+      "visibleInInstance": true,
+      "editableInInstance": false,
+      "visibleInTemplate": true,
+      "editableInTemplate": false,
+      "options": [
+        "height-along-Z-width-along-Y"
+      ],
+      "default": "height-along-Z-width-along-Y",
+      "description": "截面高度沿局部 Z 轴，截面宽度沿局部 Y 轴。"
+    }
+  },
+  "defaultParameters": {
+    "length": 3000,
+    "materialId": "TEST-RHS-6000-40-25-1.5-Q235",
+    "stockLength": 6000,
+    "sectionHeight": 40,
+    "sectionWidth": 25,
+    "wallThickness": 1.5,
+    "materialGrade": "Q235",
+    "materialCategory": "rectangular-hollow-section",
+    "profileStandard": "material-record-profile-standard",
+    "lengthAxis": "X",
+    "sectionOrientation": "height-along-Z-width-along-Y"
+  },
+  "materialBinding": {
+    "source": "materialDatabase",
+    "required": true,
+    "lookupBy": "materialId",
+    "acceptedCategories": [
+      "rectangular-hollow-section"
+    ],
+    "readFields": [
+      "stockLength",
+      "sectionHeight",
+      "sectionWidth",
+      "wallThickness",
+      "materialGrade",
+      "materialCategory",
+      "profileStandard"
+    ],
+    "testBinding": {
+      "materialId": "TEST-RHS-6000-40-25-1.5-Q235",
+      "stockLength": 6000,
+      "sectionHeight": 40,
+      "sectionWidth": 25,
+      "wallThickness": 1.5,
+      "materialGrade": "Q235",
+      "materialCategory": "rectangular-hollow-section",
+      "profileStandard": "material-record-profile-standard"
+    },
+    "rules": [
+      {
+        "id": "material-required",
+        "message": "零部件实例必须绑定原料数据库中的矩形管记录。"
+      },
+      {
+        "id": "material-controls-section",
+        "message": "截面外高、外宽、壁厚、材质、原料长度及型材标准只能从原料数据库读取。"
+      },
+      {
+        "id": "profile-standard-controls-radii",
+        "message": "内外圆角半径由原料记录关联的型材标准派生，不在实例中手动编辑。"
+      }
+    ]
+  },
+  "validationRules": [
+    {
+      "id": "length-positive",
+      "type": "range",
+      "parameter": "length",
+      "minExclusive": 0,
+      "message": "梁长度必须大于 0。"
+    },
+    {
+      "id": "length-within-stock",
+      "type": "computed",
+      "expression": "length <= stockLength",
+      "message": "梁长度不得超过所绑定原料的长度。"
+    },
+    {
+      "id": "section-height-valid",
+      "type": "computed",
+      "expression": "sectionHeight > 2 * wallThickness",
+      "message": "截面外高必须大于两倍壁厚。"
+    },
+    {
+      "id": "section-width-valid",
+      "type": "computed",
+      "expression": "sectionWidth > 2 * wallThickness",
+      "message": "截面外宽必须大于两倍壁厚。"
+    },
+    {
+      "id": "wall-thickness-positive",
+      "type": "range",
+      "parameter": "wallThickness",
+      "minExclusive": 0,
+      "message": "原料壁厚必须大于 0。"
+    },
+    {
+      "id": "material-category-rhs",
+      "type": "enum",
+      "parameter": "materialCategory",
+      "allowed": [
+        "rectangular-hollow-section"
+      ],
+      "message": "绑定的原料记录必须为矩形管。"
+    },
+    {
+      "id": "outer-radius-valid",
+      "type": "computed",
+      "expression": "outerRadius >= 0 && outerRadius <= min(sectionHeight, sectionWidth) / 2",
+      "message": "型材标准派生的外圆角半径无效。"
+    },
+    {
+      "id": "inner-radius-valid",
+      "type": "computed",
+      "expression": "innerRadius >= 0 && innerRadius <= min(innerHeight, innerWidth) / 2",
+      "message": "型材标准派生的内圆角半径无效。"
+    }
+  ],
+  "geometryRules": {
+    "coordinateSystem": {
+      "origin": "start-end-face-center",
+      "lengthAxis": "+X",
+      "widthAxis": "Y",
+      "heightAxis": "Z",
+      "sectionPlane": "Y-Z"
+    },
+    "sectionProfile": {
+      "type": "rounded-rectangular-hollow-section",
+      "outerSize": {
+        "widthParameter": "sectionWidth",
+        "heightParameter": "sectionHeight",
+        "radiusParameter": "outerRadius"
+      },
+      "innerSize": {
+        "widthParameter": "innerWidth",
+        "heightParameter": "innerHeight",
+        "radiusParameter": "innerRadius"
+      },
+      "surfaceModel": "constant-thickness",
+      "radiusRule": "derive from profileStandard; if inner radius is unavailable, use max(outerRadius - wallThickness, 0)"
+    },
+    "solid": {
+      "operation": "linear-extrusion",
+      "profile": "outer rounded rectangle minus inner rounded rectangle",
+      "direction": "+X",
+      "distanceParameter": "length",
+      "startEnd": "plane at X = 0",
+      "finishEnd": "plane at X = length"
+    },
+    "generationOrder": [
+      "resolve material database binding",
+      "validate stock and section parameters",
+      "derive profile radii and inner dimensions",
+      "build rounded rectangular hollow section on Y-Z plane",
+      "extrude section along +X by length",
+      "compute fixed and rule-based interfaces",
+      "prepare instance preview metadata"
+    ],
+    "templateLibraryExportPolicy": {
+      "exportsStep": false,
+      "exportsGlb": false,
+      "exportsDxf": false,
+      "note": "模板库仅保存参数、规则和预览配置，不导出几何文件；GLB 由零部件实例生成。"
+    }
+  },
+  "interfaceRules": {
+    "outputs": [
+      "interfaceId",
+      "interfaceType",
+      "origin",
+      "normal",
+      "axis",
+      "datum",
+      "usage"
+    ],
+    "fixedInterfaces": [
+      {
+        "interfaceId": "start_end",
+        "interfaceType": "end-face",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "datum": "start end face at X = 0",
+        "usage": [
+          "length-datum",
+          "end-mating",
+          "assembly-reference"
+        ]
+      },
+      {
+        "interfaceId": "end_end",
+        "interfaceType": "end-face",
+        "originExpression": [
+          "length",
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "datum": "finish end face at X = length",
+        "usage": [
+          "end-mating",
+          "assembly-reference"
+        ]
+      },
+      {
+        "interfaceId": "beam_axis",
+        "interfaceType": "axis",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "extentExpression": "0 <= X <= length",
+        "usage": [
+          "alignment",
+          "linear-pattern",
+          "load-direction"
+        ]
+      }
+    ],
+    "ruleInterfaces": [
+      {
+        "interfaceId": "top_face",
+        "interfaceType": "longitudinal-face",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "datumExpression": "Z = sectionHeight / 2"
+      },
+      {
+        "interfaceId": "bottom_face",
+        "interfaceType": "longitudinal-face",
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "datumExpression": "Z = -sectionHeight / 2"
+      },
+      {
+        "interfaceId": "left_face",
+        "interfaceType": "longitudinal-face",
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "datumExpression": "Y = -sectionWidth / 2"
+      },
+      {
+        "interfaceId": "right_face",
+        "interfaceType": "longitudinal-face",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "datumExpression": "Y = sectionWidth / 2"
+      },
+      {
+        "interfaceId": "midpoint",
+        "interfaceType": "datum-plane",
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "originExpression": [
+          "length / 2",
+          0,
+          0
+        ]
+      },
+      {
+        "interfaceId": "quarter_1",
+        "interfaceType": "datum-plane",
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "originExpression": [
+          "length / 4",
+          0,
+          0
+        ]
+      },
+      {
+        "interfaceId": "quarter_3",
+        "interfaceType": "datum-plane",
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "originExpression": [
+          "3 * length / 4",
+          0,
+          0
+        ]
+      },
+      {
+        "interfaceId": "ratio_position",
+        "interfaceType": "parameterized-datum-plane",
+        "ruleParameter": "ratio",
+        "parameterRange": {
+          "min": 0,
+          "max": 1
+        },
+        "originExpression": [
+          "ratio * length",
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "interfaceId": "start_offset",
+        "interfaceType": "parameterized-datum-plane",
+        "ruleParameter": "startOffset",
+        "parameterRangeExpression": "0 <= startOffset <= length",
+        "originExpression": [
+          "startOffset",
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "interfaceId": "end_offset",
+        "interfaceType": "parameterized-datum-plane",
+        "ruleParameter": "endOffset",
+        "parameterRangeExpression": "0 <= endOffset <= length",
+        "originExpression": [
+          "length - endOffset",
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "generator": {
+    "type": "python",
+    "entry": "generator.py",
+    "function": "generate",
+    "templateLibraryExports": [],
+    "instanceExports": [
+      "STEP",
+      "GLB"
+    ],
+    "notes": "模板库本身不导出 GLB 或其他几何文件；GLB 仅在零部件实例生成流程中导出。"
+  },
+  "previewRules": {
+    "templatePreview": {
+      "enabled": true,
+      "mode": "lightweight-parametric-preview",
+      "usesDefaultParameters": true,
+      "exportArtifacts": false,
+      "note": "模板预览只在界面中显示默认参数几何，不写出 GLB。"
+    },
+    "instancePreview": {
+      "enabled": true,
+      "mode": "generated-instance-preview",
+      "source": "instance-generated-glb",
+      "generateGlb": true,
+      "canShowInterfaces": true
+    },
+    "display": {
+      "showCoordinateAxes": true,
+      "showSectionOutline": true,
+      "showWallThickness": true,
+      "showInterfaceMarkers": true,
+      "defaultView": "isometric",
+      "fitToObject": true
+    }
+  }
+}

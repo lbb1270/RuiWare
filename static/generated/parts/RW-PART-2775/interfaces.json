@@ -1,0 +1,6745 @@
+{
+  "schemaVersion": "0.1.0",
+  "templateId": "omega-column",
+  "coordinateSystem": {
+    "origin": "part-local",
+    "unit": "mm",
+    "axes": {
+      "x": "section height",
+      "y": "section width",
+      "z": "column length"
+    }
+  },
+  "summary": {
+    "fixedInterfaceCount": 6,
+    "ruleInterfaceCount": 318,
+    "totalInterfaceCount": 324,
+    "drivenBy": [
+      "template.interfaceRules",
+      "template.holeRules",
+      "instance.parameters",
+      "material.parameters"
+    ]
+  },
+  "interfaces": [
+    {
+      "id": "fixed-bottom-end",
+      "type": "fixed",
+      "featureType": "endFace",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "normal": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "compatibleWith": [
+        "base-plate",
+        "foot-plate"
+      ],
+      "drivenBy": "interfaceRules.bottom-connection"
+    },
+    {
+      "id": "fixed-top-end",
+      "type": "fixed",
+      "featureType": "endFace",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 3000.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "compatibleWith": [
+        "extension-piece",
+        "top-brace",
+        "cap"
+      ],
+      "drivenBy": "interfaceRules.top-connection"
+    },
+    {
+      "id": "fixed-right-web-mounting-plane",
+      "type": "fixed",
+      "featureType": "mountingPlane",
+      "position": {
+        "x": 0,
+        "y": 38.75,
+        "z": 1500.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "front-accessory"
+      ],
+      "drivenBy": "interfaceRules.face12-main-mounting"
+    },
+    {
+      "id": "fixed-upper-face3-datum",
+      "type": "fixed",
+      "featureType": "datumPlane",
+      "position": {
+        "x": 48.75,
+        "y": 0,
+        "z": 1500.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "depth-member"
+      ],
+      "drivenBy": "interfaceRules.face3-side-connection"
+    },
+    {
+      "id": "fixed-lower-face3-datum",
+      "type": "fixed",
+      "featureType": "datumPlane",
+      "position": {
+        "x": -48.75,
+        "y": 0,
+        "z": 1500.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "depth-member"
+      ],
+      "drivenBy": "interfaceRules.face3-side-connection"
+    },
+    {
+      "id": "fixed-opening-datum",
+      "type": "fixed",
+      "featureType": "datumPlane",
+      "position": {
+        "x": 0,
+        "y": -38.75,
+        "z": 1500.0
+      },
+      "normal": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "inner-accessory",
+        "auxiliary-connector"
+      ],
+      "drivenBy": "interfaceRules.face4-opening-side-connection"
+    },
+    {
+      "id": "hole-face1-001",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 30.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-002",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 67.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-003",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 105.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-004",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 142.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-005",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 180.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-006",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 217.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-007",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 255.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-008",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 292.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-009",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 330.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-010",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 367.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-011",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 405.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-012",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 442.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-013",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 480.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-014",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 517.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-015",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 555.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-016",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 592.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-017",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 630.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-018",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 667.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-019",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 705.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-020",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 742.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-021",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 780.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-022",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 817.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-023",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 855.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-024",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 892.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-025",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 930.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-026",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 967.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-027",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1005.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-028",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1042.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-029",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1080.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-030",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1117.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-031",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1155.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-032",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1192.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-033",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1230.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-034",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1267.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-035",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1305.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-036",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1342.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-037",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1380.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-038",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1417.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-039",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1455.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-040",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1492.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-041",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1530.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-042",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1567.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-043",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1605.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-044",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1642.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-045",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1680.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-046",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1717.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-047",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1755.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-048",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1792.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-049",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1830.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-050",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1867.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-051",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1905.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-052",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1942.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-053",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 1980.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-054",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2017.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-055",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2055.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-056",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2092.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-057",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2130.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-058",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2167.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-059",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2205.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-060",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2242.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-061",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2280.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-062",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2317.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-063",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2355.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-064",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2392.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-065",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2430.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-066",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2467.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-067",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2505.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-068",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2542.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-069",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2580.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-070",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2617.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-071",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2655.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-072",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2692.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-073",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2730.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-074",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2767.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-075",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2805.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-076",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2842.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-077",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2880.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face1-078",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2917.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face1-079",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 30.0,
+        "y": 38.75,
+        "z": 2955.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-001",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 30.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-002",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 67.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-003",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 105.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-004",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 142.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-005",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 180.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-006",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 217.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-007",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 255.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-008",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 292.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-009",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 330.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-010",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 367.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-011",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 405.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-012",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 442.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-013",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 480.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-014",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 517.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-015",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 555.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-016",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 592.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-017",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 630.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-018",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 667.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-019",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 705.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-020",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 742.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-021",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 780.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-022",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 817.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-023",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 855.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-024",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 892.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-025",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 930.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-026",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 967.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-027",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1005.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-028",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1042.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-029",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1080.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-030",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1117.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-031",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1155.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-032",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1192.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-033",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1230.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-034",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1267.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-035",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1305.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-036",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1342.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-037",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1380.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-038",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1417.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-039",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1455.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-040",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1492.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-041",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1530.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-042",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1567.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-043",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1605.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-044",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1642.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-045",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1680.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-046",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1717.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-047",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1755.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-048",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1792.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-049",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1830.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-050",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1867.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-051",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1905.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-052",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1942.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-053",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 1980.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-054",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2017.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-055",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2055.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-056",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2092.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-057",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2130.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-058",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2167.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-059",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2205.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-060",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2242.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-061",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2280.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-062",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2317.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-063",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2355.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-064",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2392.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-065",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2430.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-066",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2467.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-067",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2505.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-068",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2542.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-069",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2580.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-070",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2617.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-071",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2655.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-072",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2692.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-073",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2730.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-074",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2767.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-075",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2805.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-076",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2842.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-077",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2880.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face2-078",
+      "type": "rule",
+      "featureType": "diamondHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2917.5
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.diamond"
+    },
+    {
+      "id": "hole-face2-079",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -30.0,
+        "y": 38.75,
+        "z": 2955.0
+      },
+      "normal": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "compatibleWith": [
+        "beam-hook",
+        "load-bearing-connector",
+        "front-accessory"
+      ],
+      "drivenBy": "holeRules.face1Face2.round"
+    },
+    {
+      "id": "hole-face3_top-001",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 35.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-002",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 110.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-003",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 185.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-004",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 260.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-005",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 335.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-006",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 410.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-007",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 485.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-008",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 560.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-009",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 635.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-010",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 710.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-011",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 785.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-012",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 860.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-013",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 935.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-014",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1010.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-015",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1085.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-016",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1160.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-017",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1235.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-018",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1310.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-019",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1385.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-020",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1460.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-021",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1535.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-022",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1610.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-023",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1685.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-024",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1760.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-025",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1835.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-026",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1910.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-027",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 1985.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-028",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2060.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-029",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2135.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-030",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2210.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-031",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2285.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-032",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2360.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-033",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2435.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-034",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2510.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-035",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2585.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-036",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2660.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-037",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2735.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-038",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2810.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-039",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2885.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_top-040",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 48.75,
+        "y": 21.25,
+        "z": 2960.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-001",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 35.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-002",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 110.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-003",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 185.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-004",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 260.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-005",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 335.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-006",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 410.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-007",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 485.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-008",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 560.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-009",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 635.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-010",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 710.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-011",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 785.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-012",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 860.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-013",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 935.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-014",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1010.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-015",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1085.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-016",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1160.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-017",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1235.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-018",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1310.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-019",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1385.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-020",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1460.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-021",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1535.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-022",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1610.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-023",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1685.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-024",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1760.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-025",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1835.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-026",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1910.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-027",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 1985.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-028",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2060.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-029",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2135.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-030",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2210.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-031",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2285.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-032",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2360.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-033",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2435.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-034",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2510.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-035",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2585.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-036",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2660.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-037",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2735.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-038",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2810.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-039",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2885.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face3_bottom-040",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -48.75,
+        "y": 21.25,
+        "z": 2960.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "side-brace",
+        "cross-brace",
+        "depth-member"
+      ],
+      "drivenBy": "holeRules.face3"
+    },
+    {
+      "id": "hole-face4_top-001",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 18.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-002",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 93.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-003",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 168.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-004",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 243.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-005",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 318.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-006",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 393.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-007",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 468.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-008",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 543.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-009",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 618.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-010",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 693.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-011",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 768.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-012",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 843.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-013",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 918.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-014",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 993.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-015",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1068.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-016",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1143.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-017",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1218.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-018",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1293.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-019",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1368.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-020",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1443.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-021",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1518.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-022",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1593.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-023",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1668.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-024",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1743.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-025",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1818.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-026",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1893.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-027",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 1968.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-028",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2043.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-029",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2118.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-030",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2193.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-031",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2268.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-032",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2343.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-033",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2418.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-034",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2493.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-035",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2568.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-036",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2643.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-037",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2718.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-038",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2793.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-039",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2868.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_top-040",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": 25.0,
+        "y": -31.25,
+        "z": 2943.0
+      },
+      "normal": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-001",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 18.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-002",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 93.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-003",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 168.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-004",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 243.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-005",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 318.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-006",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 393.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-007",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 468.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-008",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 543.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-009",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 618.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-010",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 693.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-011",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 768.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-012",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 843.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-013",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 918.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-014",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 993.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-015",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1068.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-016",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1143.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-017",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1218.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-018",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1293.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-019",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1368.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-020",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1443.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-021",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1518.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-022",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1593.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-023",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1668.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-024",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1743.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-025",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1818.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-026",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1893.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-027",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 1968.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-028",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2043.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-029",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2118.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-030",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2193.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-031",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2268.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-032",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2343.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-033",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2418.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-034",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2493.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-035",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2568.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-036",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2643.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-037",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2718.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-038",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2793.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-039",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2868.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    },
+    {
+      "id": "hole-face4_bottom-040",
+      "type": "rule",
+      "featureType": "roundHole",
+      "position": {
+        "x": -25.0,
+        "y": -31.25,
+        "z": 2943.0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "compatibleWith": [
+        "auxiliary-connector",
+        "inner-accessory"
+      ],
+      "drivenBy": "holeRules.face4"
+    }
+  ]
+}

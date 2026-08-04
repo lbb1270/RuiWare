@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.2",
+  "templateId": "rectangular-tube-beam",
+  "templateVersion": "1.0.0",
+  "name": "矩形管梁（编译器测试）",
+  "category": "横梁类",
+  "subCategory": "横梁",
+  "materialCategory": "管材",
+  "status": "validated",
+  "description": "由外矩形实体切除内矩形实体形成的矩形管梁测试模板。",
+  "coordinateSystem": {"handedness": "right", "primaryAxis": "z", "originPolicy": "sectionCenterAtStart"},
+  "bodyPolicy": "singleBody",
+  "units": "mm",
+  "parameters": {
+    "length": {"type": "number", "source": "user", "unit": "mm", "label": "梁长度", "required": true, "default": 3000, "min": 100, "max": 6000, "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"}, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision", "reason": "长度由货架单元跨度控制，并影响几何、接口和下料。"}},
+    "materialId": {"type": "string", "source": "material", "label": "原料编号", "required": true, "default": "TEST-RHS-6000-40-25-1.5-Q235", "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "stockLength": {"type": "number", "source": "material", "unit": "mm", "label": "原料长度", "required": true, "default": 6000, "min": 100, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "sectionHeight": {"type": "number", "source": "material", "unit": "mm", "label": "截面外高", "required": true, "default": 40, "min": 5, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "sectionWidth": {"type": "number", "source": "material", "unit": "mm", "label": "截面外宽", "required": true, "default": 25, "min": 5, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "wallThickness": {"type": "number", "source": "material", "unit": "mm", "label": "壁厚", "required": true, "default": 1.5, "min": 0.5, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "materialGrade": {"type": "string", "source": "material", "label": "材质", "required": true, "default": "Q235", "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "innerHeight": {"type": "number", "source": "computed", "unit": "mm", "label": "截面内高", "required": true, "expression": {"op": "subtract", "args": [{"ref": "sectionHeight"}, {"op": "multiply", "args": [2, {"ref": "wallThickness"}]}]}},
+    "innerWidth": {"type": "number", "source": "computed", "unit": "mm", "label": "截面内宽", "required": true, "expression": {"op": "subtract", "args": [{"ref": "sectionWidth"}, {"op": "multiply", "args": [2, {"ref": "wallThickness"}]}]}}
+  }
+}

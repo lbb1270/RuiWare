@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.2",
+  "templateId": "compiler-basic-plate",
+  "templateVersion": "1.0.0",
+  "name": "Compiler basic two-hole plate",
+  "category": "测试件类",
+  "subCategory": "测试件",
+  "materialCategory": "板材",
+  "status": "validated",
+  "description": "Compiler integration fixture for a rectangular plate with two through holes.",
+  "coordinateSystem": {"handedness": "right", "primaryAxis": "z", "originPolicy": "sectionCenterAtStart"},
+  "bodyPolicy": "singleBody",
+  "units": "mm",
+  "parameters": {
+    "width": {"type": "number", "source": "user", "required": true, "default": 40, "min": 10, "max": 200, "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"}, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "height": {"type": "number", "source": "template", "required": true, "default": 20, "min": 5},
+    "thickness": {"type": "number", "source": "material", "required": true, "default": 10, "min": 1, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "holeRadius": {"type": "number", "source": "user", "required": true, "default": 3, "min": 0.5, "bindingPolicy": {"componentBindable": true, "whenBound": "parentControlled"}, "lockPolicy": {"lockAt": "manufacturingReleased", "changeAction": "newRevision"}},
+    "holeSpacing": {
+      "type": "number",
+      "source": "computed",
+      "required": true,
+      "expression": {"op": "divide", "args": [{"ref": "width"}, 2]}
+    },
+    "halfSpacing": {
+      "type": "number",
+      "source": "computed",
+      "required": true,
+      "expression": {"op": "divide", "args": [{"ref": "holeSpacing"}, 2]}
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "templateId": "ctpl-formula-test",
+  "componentTemplateId": null,
+  "templateName": "公式测试",
+  "parameters": {
+    "beamLength": 1500,
+    "hookLength": 130
+  },
+  "slots": [
+    {
+      "slotId": "right_hook",
+      "slotName": "右柱抓",
+      "partTemplateId": "tpl-004",
+      "partTemplateAlias": null,
+      "quantity": 1,
+      "parameters": {
+        "length": 130
+      },
+      "transform": {
+        "position": [
+          1500,
+          0,
+          -65.0
+        ],
+        "rotation": [
+          0,
+          0,
+          180
+        ]
+      },
+      "assets": {}
+    }
+  ],
+  "rules": [],
+  "constraints": []
+}

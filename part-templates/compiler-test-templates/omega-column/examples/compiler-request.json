@@ -1,0 +1,6 @@
+{
+  "instanceId": "compiler-omega-default",
+  "templateId": "omega-column",
+  "parameters": {"height": 3000, "holeCount": 12},
+  "material": {"materialId": "mat-q235-cold-formed-2p0-powder", "materialRevision": "test-1", "thickness": 2, "materialGrade": "Q235"}
+}

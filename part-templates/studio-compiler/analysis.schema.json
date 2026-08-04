@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruiware.local/schema/part-analysis.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "analysisId", "reviewStatus", "generatedAt", "part",
+    "geometry", "parameters", "materials", "interfaces", "evidence",
+    "assumptions", "openQuestions", "unsupportedCapabilities"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "analysisId": {"type": "string", "pattern": "^analysis-[a-z0-9-]{8,64}$"},
+    "reviewStatus": {"enum": ["draft", "confirmed"]},
+    "generatedAt": {"type": "string", "minLength": 10, "maxLength": 64},
+    "confirmedAt": {"type": "string", "minLength": 10, "maxLength": 64},
+    "part": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "category", "subCategory", "purpose", "certainty"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 200},
+        "category": {"type": "string", "minLength": 1, "maxLength": 100},
+        "subCategory": {"type": "string", "minLength": 1, "maxLength": 100},
+        "purpose": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "certainty": {"$ref": "#/$defs/certainty"}
+      }
+    },
+    "geometry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["topology", "section", "features", "primaryAxis", "originPolicy", "bodyPolicy", "certainty"],
+      "properties": {
+        "topology": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "section": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "features": {"type": "array", "maxItems": 128, "items": {"type": "string", "minLength": 1, "maxLength": 500}},
+        "primaryAxis": {"enum": ["x", "y", "z", "unknown"]},
+        "originPolicy": {"type": "string", "minLength": 1, "maxLength": 200},
+        "bodyPolicy": {"enum": ["singleBody", "multiBody", "unknown"]},
+        "certainty": {"$ref": "#/$defs/certainty"}
+      }
+    },
+    "parameters": {
+      "type": "array", "maxItems": 256,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "label", "type", "source", "unit", "required", "default", "componentBindable", "lockAt", "certainty", "evidenceRefs"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,127}$"},
+          "label": {"type": "string", "minLength": 1, "maxLength": 200},
+          "type": {"enum": ["number", "integer", "string", "boolean", "enum"]},
+          "source": {"enum": ["user", "template", "material", "computed"]},
+          "unit": {"type": "string", "maxLength": 32},
+          "required": {"type": "boolean"},
+          "default": {"type": ["number", "integer", "string", "boolean", "null"]},
+          "min": {"type": "number"},
+          "max": {"type": "number"},
+          "options": {"type": "array", "maxItems": 128, "items": {"type": ["number", "integer", "string", "boolean"]}},
+          "formula": {"type": "string", "maxLength": 1000},
+          "componentBindable": {"type": "boolean"},
+          "lockAt": {"enum": ["instancePublished", "componentPublished", "manufacturingReleased", "never", "derived"]},
+          "certainty": {"$ref": "#/$defs/certainty"},
+          "evidenceRefs": {"type": "array", "maxItems": 32, "items": {"type": "string", "maxLength": 128}}
+        }
+      }
+    },
+    "materials": {
+      "type": "array", "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["field", "value", "certainty"],
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 128},
+          "value": {"type": ["number", "integer", "string", "boolean", "null"]},
+          "certainty": {"$ref": "#/$defs/certainty"}
+        }
+      }
+    },
+    "interfaces": {
+      "type": "array", "maxItems": 256,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "type", "purpose", "location", "direction", "certainty", "evidenceRefs"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"},
+          "type": {"enum": ["point", "axis", "plane", "frame", "unknown"]},
+          "purpose": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "location": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "direction": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "certainty": {"$ref": "#/$defs/certainty"},
+          "evidenceRefs": {"type": "array", "maxItems": 32, "items": {"type": "string", "maxLength": 128}}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array", "maxItems": 256,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "source", "reference", "observation", "confidence"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$"},
+          "source": {"enum": ["text", "image", "user"]},
+          "reference": {"type": "string", "minLength": 1, "maxLength": 500},
+          "observation": {"type": "string", "minLength": 1, "maxLength": 2000},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "assumptions": {"type": "array", "maxItems": 128, "items": {"type": "string", "minLength": 1, "maxLength": 1000}},
+    "openQuestions": {"type": "array", "maxItems": 128, "items": {"type": "string", "minLength": 1, "maxLength": 1000}},
+    "unsupportedCapabilities": {"type": "array", "maxItems": 128, "items": {"type": "string", "minLength": 1, "maxLength": 500}}
+  },
+  "$defs": {
+    "certainty": {"enum": ["confirmed", "assumed", "unknown"]}
+  }
+}

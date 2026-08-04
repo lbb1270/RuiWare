@@ -1,0 +1,70 @@
+{
+  "parameters": [
+    {
+      "key": "beamLength",
+      "type": "number",
+      "defaultValue": 1200
+    },
+    {
+      "key": "hookLength",
+      "type": "number",
+      "defaultValue": 120
+    }
+  ],
+  "version": "0.1.0",
+  "templateId": "ctpl-semantic-http",
+  "templateName": "??HTTP??",
+  "status": "???",
+  "constraints": [
+    {
+      "drivesTransformOf": "right_hook",
+      "from": "beam_body.right_end",
+      "to": "right_hook.faceB_outer_plane",
+      "id": "mate-right",
+      "type": "weld-mate"
+    }
+  ],
+  "componentType": "rack-beam-assembly",
+  "partSlots": [
+    {
+      "slotName": "???",
+      "partTemplateId": "tpl-002",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "slotId": "beam_body",
+      "drivenParams": {
+        "length": "beamLength"
+      }
+    },
+    {
+      "slotName": "???",
+      "partTemplateId": "tpl-004",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "position": [
+          "beamLength",
+          0,
+          "-hookLength / 2"
+        ]
+      },
+      "slotId": "right_hook",
+      "drivenParams": {
+        "length": "hookLength"
+      }
+    }
+  ]
+}

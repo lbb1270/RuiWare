@@ -1,0 +1,1 @@
+{"instanceId":"rhs-minimum","templateId":"rectangular-tube-beam","parameters":{"length":100},"material":{"materialId":"TEST-RHS-MINIMUM","stockLength":100,"sectionHeight":40,"sectionWidth":25,"wallThickness":0.5,"materialGrade":"Q235"}}

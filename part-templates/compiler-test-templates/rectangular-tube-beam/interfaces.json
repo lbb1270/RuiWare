@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.2",
+  "interfaces": [
+    {"id": "startFace", "type": "plane", "origin": [0, 0, 0], "normal": [-1, 0, 0], "usage": ["beam-end", "assembly-reference"]},
+    {"id": "endFace", "type": "plane", "origin": [{"ref": "length"}, 0, 0], "normal": [1, 0, 0], "usage": ["beam-end", "assembly-reference"]},
+    {"id": "lengthAxis", "type": "axis", "origin": [0, 0, 0], "axis": [1, 0, 0], "usage": ["assembly-reference"]}
+  ]
+}

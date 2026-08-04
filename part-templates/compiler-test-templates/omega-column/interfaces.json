@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.2",
+  "interfaces": [
+    {"id": "heightAxis", "type": "axis", "origin": [0, 0, 0], "axis": [0, 0, 1], "usage": ["column-axis"]},
+    {"id": "baseFace", "type": "plane", "origin": [0, 0, 0], "normal": [0, 0, -1], "usage": ["column-base"]},
+    {"id": "topFace", "type": "plane", "origin": [0, 0, {"ref": "height"}], "normal": [0, 0, 1], "usage": ["column-top"]}
+  ],
+  "patterns": [
+    {"idPrefix": "webHoleCenter", "type": "point", "count": {"ref": "holeCount"}, "origin": [0, {"op": "subtract", "args": [{"ref": "halfSectionWidth"}, {"op": "divide", "args": [{"ref": "thickness"}, 2]}]}, {"ref": "firstHoleOffset"}], "step": [0, 0, {"ref": "holePitch"}], "usage": ["rack-hole"]}
+  ]
+}

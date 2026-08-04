@@ -1,0 +1,6 @@
+{
+  "instanceId": "compiler-test-001",
+  "templateId": "compiler-basic-plate",
+  "parameters": {"width": 40, "holeRadius": 3},
+  "material": {"thickness": 10, "materialId": "TEST-PLATE-10"}
+}

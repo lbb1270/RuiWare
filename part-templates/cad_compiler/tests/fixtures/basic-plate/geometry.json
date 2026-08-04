@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.2",
+  "operatorSetVersion": "1.2",
+  "units": "mm",
+  "nodes": [
+    {
+      "id": "bodyProfile",
+      "operator": "sketch.rectangle",
+      "args": {"width": {"ref": "width"}, "height": {"ref": "height"}}
+    },
+    {
+      "id": "body",
+      "operator": "solid.extrude",
+      "inputs": {"profile": {"node": "bodyProfile"}},
+      "args": {"distance": {"ref": "thickness"}}
+    },
+    {
+      "id": "holeProfile",
+      "operator": "sketch.circle",
+      "args": {
+        "radius": {"ref": "holeRadius"},
+        "center": [{"op": "negate", "args": [{"ref": "halfSpacing"}]}, 0],
+        "plane": {"origin": [0, 0, -1]}
+      }
+    },
+    {
+      "id": "holeTool",
+      "operator": "solid.extrude",
+      "inputs": {"profile": {"node": "holeProfile"}},
+      "args": {"distance": {"op": "add", "args": [{"ref": "thickness"}, 2]}}
+    },
+    {
+      "id": "holePattern",
+      "operator": "pattern.linear",
+      "inputs": {"source": {"node": "holeTool"}},
+      "args": {"count": 2, "step": [{"ref": "holeSpacing"}, 0, 0]}
+    },
+    {
+      "id": "result",
+      "operator": "boolean.cut",
+      "inputs": {"target": {"node": "body"}, "tools": {"node": "holePattern"}}
+    }
+  ],
+  "output": "result"
+}
