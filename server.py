@@ -15,6 +15,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from rack_solver import (
+    ensure_default_design_data,
+    get_rack_unit_template,
+    save_rack_unit_params,
+    solve_rack_unit,
+)
+
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 COMPONENT_TEMPLATE_DIR = BASE_DIR / "component-template"
@@ -496,6 +503,7 @@ def initialize_database() -> None:
         seed_projects(conn)
         seed_components(conn)
         seed_rack_units(conn)
+        ensure_default_design_data(conn, BASE_DIR)
 
 
 def row_to_dict(row: sqlite3.Row) -> dict:
@@ -705,6 +713,11 @@ class RuiWareHandler(BaseHTTPRequestHandler):
             return self.send_json(get_component_template_builder_part_instances(query))
         if path == "/api/component-template-builder/templates":
             return self.send_json(get_component_template_builder_templates())
+        if path.startswith("/api/rack-units/") and path.endswith("/template"):
+            segments = path.strip("/").split("/")
+            if len(segments) == 4 and segments[:2] == ["api", "rack-units"]:
+                with db() as conn:
+                    return self.send_json(get_rack_unit_template(conn, int(segments[2])))
         if path in RESOURCE_MAP:
             return self.send_json(list_resource(RESOURCE_MAP[path], query))
         self.send_json({"error": "接口不存在"}, HTTPStatus.NOT_FOUND)
@@ -749,6 +762,16 @@ class RuiWareHandler(BaseHTTPRequestHandler):
             return self.send_json(build_component_template_cad_draft(data), HTTPStatus.CREATED)
         if path == "/api/component-template-builder/cad-handoff" and method == "POST":
             return self.send_json(build_component_template_cad_handoff(data), HTTPStatus.CREATED)
+        if path.startswith("/api/rack-units/") and method == "POST":
+            segments = path.strip("/").split("/")
+            if len(segments) == 4 and segments[:2] == ["api", "rack-units"]:
+                unit_id = int(segments[2])
+                params = data.get("params") if isinstance(data.get("params"), dict) else data
+                with db() as conn:
+                    if segments[3] == "solve":
+                        return self.send_json(solve_rack_unit(conn, unit_id, params, BASE_DIR))
+                    if segments[3] == "save":
+                        return self.send_json(save_rack_unit_params(conn, unit_id, params))
         for prefix, config in RESOURCE_MAP.items():
             if path == prefix and method == "POST":
                 return self.send_json(create_resource(config, data), HTTPStatus.CREATED)
