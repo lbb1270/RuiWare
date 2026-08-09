@@ -20,7 +20,7 @@ from typing import Any
 
 from OCP.Bnd import Bnd_Box
 from OCP.BRepAdaptor import BRepAdaptor_Curve
-from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
 from OCP.BRepBndLib import BRepBndLib
 from OCP.BRepBuilderAPI import (
     BRepBuilderAPI_MakeFace,
@@ -480,8 +480,52 @@ def apply_holes(
     return result, holes
 
 
+def _hook_prong(hole: dict[str, Any], params: dict[str, Any]) -> TopoDS_Shape:
+    x_center, y_center, _z_center = (float(value) for value in hole["center"])
+    hole_height = float(hole["size"]["lengthX"])
+    hole_width = float(hole["size"]["widthY"])
+    thickness = float(params["thickness"])
+
+    hole_bottom = x_center - hole_height / 2.0
+    root_length = max(5.0, thickness * 2.0)
+    projection = max(14.0, hole_height * 0.8)
+    nose_drop = max(6.0, hole_height * 0.35)
+    prong_width = max(thickness, hole_width - 2.0)
+    y_start = y_center - prong_width / 2.0
+
+    profile = [
+        (hole_bottom - root_length, y_start, -thickness * 0.5),
+        (hole_bottom - root_length, y_start, thickness),
+        (hole_bottom + thickness, y_start, thickness),
+        (hole_bottom + projection * 0.45, y_start, -projection * 0.45),
+        (hole_bottom + projection, y_start, -projection),
+        (hole_bottom + projection * 0.62, y_start, -(projection + nose_drop)),
+        (hole_bottom + thickness, y_start, -(projection * 0.72 + nose_drop)),
+        (hole_bottom - root_length * 0.35, y_start, -thickness),
+    ]
+    return _make_prism_from_3d_polygon(profile, (0.0, prong_width, 0.0))
+
+
+def add_hook_prongs(
+    solid: TopoDS_Shape,
+    holes: list[dict[str, Any]],
+    params: dict[str, Any],
+) -> TopoDS_Shape:
+    result = solid
+    for hole in holes:
+        if hole["face"] != "faceA" or hole["holeType"] != "rectangular":
+            continue
+        fuse = BRepAlgoAPI_Fuse(result, _hook_prong(hole, params))
+        fuse.Build()
+        if not fuse.IsDone() or fuse.Shape().IsNull():
+            raise RuntimeError(f"failed to add hook prong for {hole['id']}")
+        result = fuse.Shape()
+    return result
+
+
 def build_beam_hook(template: dict[str, Any], params: dict[str, Any]) -> tuple[TopoDS_Shape, list[dict[str, Any]]]:
-    return apply_holes(build_l_section(params), template, params)
+    perforated, holes = apply_holes(build_l_section(params), template, params)
+    return add_hook_prongs(perforated, holes, params), holes
 
 
 def shape_bounding_box(shape: TopoDS_Shape) -> dict[str, float]:
@@ -682,7 +726,9 @@ def generate(
 
     base_solid = build_l_section(parameters)
     base_volume = shape_volume(base_solid)
-    solid, holes = apply_holes(base_solid, template, parameters)
+    perforated_solid, holes = apply_holes(base_solid, template, parameters)
+    perforated_volume = shape_volume(perforated_solid)
+    solid = add_hook_prongs(perforated_solid, holes, parameters)
     export_step(solid, output_path)
     export_glb(solid, glb_path)
 
@@ -718,7 +764,9 @@ def generate(
         "glbBoundingBox": glb_bbox,
         "volume": volume,
         "baseVolumeBeforeHoles": base_volume,
-        "removedVolume": base_volume - volume,
+        "volumeAfterHoles": perforated_volume,
+        "removedVolume": base_volume - perforated_volume,
+        "addedHookVolume": volume - perforated_volume,
         "note": "STEP is the primary CAD model; GLB is generated from the same Boolean-cut shape for platform preview.",
     }
 

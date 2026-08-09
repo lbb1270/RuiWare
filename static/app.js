@@ -13,6 +13,7 @@
   componentTemplateDeveloperDraft: null,
   partTemplateStudioModule: null,
   partTemplateStudioShadow: null,
+  rackUnitDesigner: null,
 };
 
 const baseStatus = ["添加中", "设计中", "审核中", "已发布", "已归档", "审核退回"];
@@ -218,6 +219,7 @@ const pageMeta = {
   partTemplateStudio: ["PART TEMPLATE STUDIO", "零部件模板生成器"],
   componentTemplateDesign: ["COMPONENT TEMPLATE", "组件模板设计"],
   componentTemplateDeveloper: ["TEMPLATE DEVELOPER", "组件模板开发器"],
+  rackUnitDesign: ["RACK UNIT DESIGN", "货架单元设计"],
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -237,10 +239,10 @@ const statusPill = (status) => `<span class="status-pill status-${text(status)}"
 
 function updateChrome() {
   const [kicker, title] = pageMeta[state.view] || pageMeta.dashboard;
-  const activeView = ["partDesign", "partTemplateStudio", "componentTemplateDesign", "componentTemplateDeveloper"].includes(state.view)
-    ? (["partDesign", "partTemplateStudio"].includes(state.view) ? "parts" : "components")
+  const activeView = ["partDesign", "partTemplateStudio", "componentTemplateDesign", "componentTemplateDeveloper", "rackUnitDesign"].includes(state.view)
+    ? (["partDesign", "partTemplateStudio"].includes(state.view) ? "parts" : (state.view === "rackUnitDesign" ? "rackUnits" : "components"))
     : state.view;
-  const designSessionActive = Boolean(state.partDraft || state.componentTemplateDraft || state.componentTemplateDeveloperDraft);
+  const designSessionActive = Boolean(state.partDraft || state.componentTemplateDraft || state.componentTemplateDeveloperDraft || state.rackUnitDesigner);
   $("#pageKicker").textContent = kicker;
   $("#pageTitle").textContent = title;
   $("#mainNav").innerHTML = navItems.map(([key, label, icon]) => `
@@ -254,7 +256,7 @@ async function boot() {
   $("#mainNav").addEventListener("click", (event) => {
     const button = event.target.closest("[data-view]");
     if (!button) return;
-    if (state.partDraft || state.componentTemplateDraft || state.componentTemplateDeveloperDraft) return;
+    if (state.partDraft || state.componentTemplateDraft || state.componentTemplateDeveloperDraft || state.rackUnitDesigner) return;
     state.view = button.dataset.view;
     render();
   });
@@ -332,6 +334,7 @@ async function render() {
   if (state.view === "components") return renderLibrary(componentConfig);
   if (state.view === "componentTemplateDesign") return renderComponentTemplateDesigner();
   if (state.view === "componentTemplateDeveloper") return renderComponentTemplateDeveloper();
+  if (state.view === "rackUnitDesign") return;
   if (state.view === "rackUnits") return renderLibrary(rackUnitConfig);
   return renderPlaceholder();
 }
@@ -1342,6 +1345,7 @@ function actionButtons(config, item) {
   return `
     <button class="table-action" data-view-row="${item.id}">查看</button>
     ${config.key === "parts" ? `<button class="table-action" data-part-versions="${item.id}">版本</button>` : ""}
+    ${config.key === "rackUnits" ? `<button class="table-action primary-action" data-rack-unit-design="${item.id}" ${item.details?.schemaVersion ? "" : `disabled title="该单元尚未配置结构化模板"`}>设计</button>` : ""}
     <button class="table-action" data-edit-row="${item.id}" ${editDisabled ? "disabled" : ""}>编辑</button>
     <button class="table-action danger" data-delete-row="${item.id}" ${deleteDisabled ? "disabled" : ""}>删除</button>`;
 }
@@ -1451,6 +1455,7 @@ function bindLibraryEvents(config) {
     if (source) openEdit(config, {...source, id: null, code: `${source.code}-COPY`, name: `${source.name} 副本`});
   });
   content.querySelectorAll("[data-view-row]").forEach((button) => button.addEventListener("click", () => openDetail(config, Number(button.dataset.viewRow))));
+  content.querySelectorAll("[data-rack-unit-design]").forEach((button) => button.addEventListener("click", () => openRackUnitDesigner(Number(button.dataset.rackUnitDesign))));
   content.querySelectorAll("[data-part-versions]").forEach((button) => button.addEventListener("click", () => openPartVersionHistory(Number(button.dataset.partVersions))));
   content.querySelectorAll("[data-edit-row]").forEach((button) => button.addEventListener("click", () => openEdit(config, findCached(config, Number(button.dataset.editRow)))));
   content.querySelectorAll("[data-delete-row]").forEach((button) => button.addEventListener("click", () => deleteItem(config, Number(button.dataset.deleteRow))));
@@ -4288,6 +4293,33 @@ function refreshComponentTemplateMateOptions() {
       showValidationModal(error.message);
     }
   }, {once: true});
+}
+
+async function openRackUnitDesigner(unitId) {
+  try {
+    state.rackUnitDesigner?.dispose?.();
+    state.view = "rackUnitDesign";
+    updateChrome();
+    content.innerHTML = '<div class="rud-opening"><strong>正在打开单元设计器...</strong><span>读取模板与参数快照</span></div>';
+    const {mountRackUnitDesigner} = await import("/rack-unit-design.js");
+    state.rackUnitDesigner = await mountRackUnitDesigner({
+      host: content,
+      unitId,
+      request,
+      async onClose() {
+        state.rackUnitDesigner = null;
+        state.view = "rackUnits";
+        state.bootstrap = await request("/api/bootstrap");
+        await render();
+      },
+    });
+    updateChrome();
+  } catch (error) {
+    state.rackUnitDesigner = null;
+    state.view = "rackUnits";
+    await render();
+    showValidationModal("单元设计器打开失败：" + error.message);
+  }
 }
 
 function openEdit(config, item = null) {

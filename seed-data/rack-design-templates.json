@@ -1,0 +1,753 @@
+{
+  "schemaVersion": "0.4.0",
+  "componentTemplates": [
+    {
+      "code": "C-BM-0021",
+      "name": "2700箱型横梁组件",
+      "component_type": "横梁组件",
+      "status": "已发布",
+      "template": {
+        "schemaVersion": "0.4.1",
+        "templateId": "ctpl-beam",
+        "parameters": {
+          "span": {
+            "label": "跨度",
+            "type": "number",
+            "unit": "mm",
+            "source": "bindable",
+            "default": 2700,
+            "min": 500
+          },
+          "hookSize": {
+            "label": "柱抓规格",
+            "type": "string",
+            "source": "fixed",
+            "default": "hook-120"
+          }
+        },
+        "partSlots": [
+          {
+            "slotId": "beam-main",
+            "slotName": "矩管横梁",
+            "partTemplateId": "tpl-002",
+            "quantity": 1,
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            "drivenParams": {
+              "length": {
+                "$ref": "component.span"
+              }
+            }
+          },
+          {
+            "slotId": "claw-left",
+            "slotName": "左柱抓",
+            "partTemplateId": "tpl-004",
+            "partRef": "zzz001",
+            "quantity": 1,
+            "transform": {
+              "position": [
+                {
+                  "$expr": "-span/2"
+                },
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -90,
+                0
+              ]
+            },
+            "drivenParams": {
+              "hookSize": "hook-120"
+            }
+          },
+          {
+            "slotId": "claw-right",
+            "slotName": "右柱抓",
+            "partTemplateId": "tpl-004",
+            "partRef": "zzz001",
+            "quantity": 1,
+            "transform": {
+              "position": [
+                {
+                  "$expr": "span/2"
+                },
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -90,
+                180
+              ]
+            },
+            "drivenParams": {
+              "hookSize": "hook-120"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "id": "beam-weld-left",
+            "type": "weld",
+            "sourceSlotId": "claw-left",
+            "sourceInterface": "weld-face",
+            "targetSlotId": "beam-main",
+            "targetInterface": "end-A",
+            "offsetMm": 0,
+            "alignNormal": true
+          },
+          {
+            "id": "beam-weld-right",
+            "type": "weld",
+            "sourceSlotId": "claw-right",
+            "sourceInterface": "weld-face",
+            "targetSlotId": "beam-main",
+            "targetInterface": "end-B",
+            "offsetMm": 0,
+            "alignNormal": true
+          }
+        ],
+        "externalInterfaces": [
+          {
+            "id": "hook-left",
+            "type": "insert",
+            "gender": "male",
+            "role": "connect",
+            "derivedFrom": "claw-left.hook-insert",
+            "frame": {
+              "origin": [
+                {
+                  "$expr": "-span/2"
+                },
+                0,
+                0
+              ],
+              "normal": [
+                -1,
+                0,
+                0
+              ]
+            },
+            "size": "hook-120",
+            "tolerance": {
+              "position": 0.5,
+              "angle": 0.5
+            },
+            "compatibleWith": [
+              {
+                "type": "hole-pattern",
+                "pitch": 75
+              }
+            ]
+          },
+          {
+            "id": "hook-right",
+            "type": "insert",
+            "gender": "male",
+            "role": "connect",
+            "derivedFrom": "claw-right.hook-insert",
+            "frame": {
+              "origin": [
+                {
+                  "$expr": "span/2"
+                },
+                0,
+                0
+              ],
+              "normal": [
+                1,
+                0,
+                0
+              ]
+            },
+            "size": "hook-120",
+            "tolerance": {
+              "position": 0.5,
+              "angle": 0.5
+            },
+            "compatibleWith": [
+              {
+                "type": "hole-pattern",
+                "pitch": 75
+              }
+            ]
+          },
+          {
+            "id": "load-face",
+            "type": "load-face",
+            "derivedFrom": "beam-main.load-face",
+            "frame": {
+              "origin": [
+                0,
+                0,
+                20
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "code": "C-UP-0008",
+      "name": "重型单深立柱片",
+      "component_type": "立柱片组件",
+      "status": "已发布",
+      "template": {
+        "schemaVersion": "0.4.1",
+        "templateId": "ctpl-upright",
+        "parameters": {
+          "depth": {
+            "label": "进深",
+            "type": "number",
+            "unit": "mm",
+            "source": "bindable",
+            "default": 1100,
+            "min": 300
+          },
+          "height": {
+            "label": "立柱高度",
+            "type": "number",
+            "unit": "mm",
+            "source": "bindable",
+            "default": 4500,
+            "min": 1000
+          },
+          "holePitch": {
+            "label": "孔距",
+            "type": "number",
+            "unit": "mm",
+            "source": "fixed",
+            "default": 75
+          },
+          "colWidth": {
+            "label": "立柱截面宽度",
+            "type": "number",
+            "unit": "mm",
+            "source": "fixed",
+            "default": 90
+          },
+          "tieGap": {
+            "label": "横撑间距",
+            "type": "number",
+            "unit": "mm",
+            "source": "fixed",
+            "default": 1000
+          },
+          "colDepth": {
+            "label": "立柱截面进深",
+            "type": "number",
+            "unit": "mm",
+            "source": "fixed",
+            "default": 70
+          }
+        },
+        "partSlots": [
+          {
+            "slotId": "col-front",
+            "slotName": "前立柱",
+            "partTemplateId": "tpl-001",
+            "quantity": 1,
+            "transform": {
+              "position": [
+                0,
+                {
+                  "$expr": "depth/2"
+                },
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            "drivenParams": {
+              "height": {
+                "$ref": "component.height"
+              },
+              "holePitch": {
+                "$ref": "component.holePitch"
+              }
+            }
+          },
+          {
+            "slotId": "col-back",
+            "slotName": "后立柱",
+            "partTemplateId": "tpl-001",
+            "quantity": 1,
+            "transform": {
+              "position": [
+                0,
+                {
+                  "$expr": "-depth/2"
+                },
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                180
+              ]
+            },
+            "drivenParams": {
+              "height": {
+                "$ref": "component.height"
+              },
+              "holePitch": {
+                "$ref": "component.holePitch"
+              }
+            }
+          },
+          {
+            "slotId": "tie-1",
+            "slotName": "横撑",
+            "partTemplateId": "tpl-003",
+            "quantity": 2,
+            "transform": {
+              "position": [
+                0,
+                0,
+                {
+                  "$expr": "(q+1)*height/3"
+                }
+              ],
+              "rotation": [
+                0,
+                0,
+                90
+              ]
+            },
+            "drivenParams": {
+              "length": {
+                "$expr": "depth - colDepth"
+              }
+            }
+          },
+          {
+            "slotId": "brace-1",
+            "slotName": "斜撑",
+            "partTemplateId": "tpl-003",
+            "quantity": 3,
+            "transform": {
+              "position": [
+                0,
+                0,
+                {
+                  "$expr": "(q+0.5)*height/3"
+                }
+              ],
+              "rotation": [
+                0,
+                {
+                  "$expr": "-degrees(atan2(height/3, depth-colDepth))"
+                },
+                {
+                  "$expr": "90 if q % 2 == 0 else -90"
+                }
+              ]
+            },
+            "drivenParams": {
+              "length": {
+                "$expr": "hypot(depth-colDepth, height/3)"
+              }
+            }
+          },
+          {
+            "slotId": "foot-1",
+            "slotName": "底脚板",
+            "partRef": "db001",
+            "quantity": 2,
+            "transform": {
+              "position": [
+                0,
+                {
+                  "$expr": "depth/2 if q == 0 else -depth/2"
+                },
+                -4
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ]
+            },
+            "drivenParams": {}
+          }
+        ],
+        "constraints": [
+          {
+            "id": "upright-tie",
+            "type": "bolt",
+            "sourceSlotId": "tie-1",
+            "targetSlotId": "col-front",
+            "targetInterface": "side-bolt-holes",
+            "alignNormal": true
+          },
+          {
+            "id": "upright-brace",
+            "type": "bolt",
+            "sourceSlotId": "brace-1",
+            "targetSlotId": "col-back",
+            "targetInterface": "side-bolt-holes",
+            "alignNormal": true
+          }
+        ],
+        "externalInterfaces": [
+          {
+            "id": "beam-receiver",
+            "type": "hole-pattern",
+            "gender": "female",
+            "role": "receive",
+            "derivedFrom": "col-front.web-hole-receiver",
+            "frame": {
+              "origin": [
+                0,
+                {
+                  "$expr": "depth/2 if side == 'front' else -depth/2"
+                },
+                {
+                  "$expr": "unit.levelHeight*level"
+                }
+              ],
+              "normal": [
+                {
+                  "$expr": "-1 if side == 'front' else 1"
+                },
+                0,
+                0
+              ]
+            },
+            "pattern": {
+              "axis": "z",
+              "pitch": {
+                "$ref": "component.holePitch"
+              },
+              "countRule": "floor(height/holePitch)"
+            },
+            "tolerance": {
+              "position": 0.5,
+              "angle": 0.5,
+              "clearance": [
+                0.1,
+                0.3
+              ]
+            },
+            "compatibleWith": [
+              {
+                "type": "insert",
+                "size": "hook-120"
+              }
+            ]
+          },
+          {
+            "id": "foot-mount",
+            "type": "bolt-group",
+            "derivedFrom": "foot-1.mount-holes",
+            "frame": {
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "normal": [
+                0,
+                0,
+                -1
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "rackUnits": {
+    "U-BR-0008": {
+      "schemaVersion": "0.4.0",
+      "rackType": "横梁式货架",
+      "unitKind": "标准单跨单元",
+      "parameters": {
+        "bayCount": {
+          "label": "跨数",
+          "type": "int",
+          "default": 1,
+          "min": 1,
+          "max": 6
+        },
+        "levelCount": {
+          "label": "层数",
+          "type": "int",
+          "default": 4,
+          "min": 1,
+          "max": 12
+        },
+        "span": {
+          "label": "跨度",
+          "type": "number",
+          "unit": "mm",
+          "default": 2700,
+          "min": 500,
+          "max": 6000
+        },
+        "depth": {
+          "label": "进深",
+          "type": "number",
+          "unit": "mm",
+          "default": 1100,
+          "min": 300,
+          "max": 3000
+        },
+        "levelHeight": {
+          "label": "层高",
+          "type": "number",
+          "unit": "mm",
+          "default": 1000,
+          "min": 300,
+          "max": 3000
+        },
+        "loadLevel": {
+          "label": "每层承载",
+          "type": "string",
+          "default": "3.0t"
+        },
+        "cargoHeight": {
+          "label": "货物高度",
+          "type": "number",
+          "unit": "mm",
+          "default": 800,
+          "min": 0
+        },
+        "requiredClearance": {
+          "label": "最小净空",
+          "type": "number",
+          "unit": "mm",
+          "default": 50,
+          "min": 0
+        },
+        "topClearance": {
+          "label": "顶部余量",
+          "type": "number",
+          "unit": "mm",
+          "default": 500,
+          "min": 0
+        }
+      },
+      "arrayRules": [
+        {
+          "id": "upright-{i}",
+          "type": "C-UP-0008",
+          "i": [
+            0,
+            "bayCount"
+          ],
+          "position": {
+            "X": {
+              "$expr": "i*span"
+            },
+            "Y": 0,
+            "Z": 0
+          },
+          "share": {
+            "$expr": "i > 0 and i < bayCount"
+          },
+          "mapping": {
+            "depth": {
+              "$ref": "unit.depth"
+            },
+            "height": {
+              "$expr": "unit.levelCount*unit.levelHeight + unit.topClearance"
+            }
+          }
+        },
+        {
+          "id": "beam-{j}-{k}-{m}",
+          "type": "C-BM-0021",
+          "j": [
+            1,
+            "levelCount"
+          ],
+          "k": [
+            0,
+            "bayCount-1"
+          ],
+          "m": [
+            "front",
+            "back"
+          ],
+          "position": {
+            "X": {
+              "$expr": "(k+0.5)*span"
+            },
+            "Y": {
+              "$expr": "depth/2 if m == 'front' else -depth/2"
+            },
+            "Z": {
+              "$expr": "j*levelHeight"
+            }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "mapping": {
+            "span": {
+              "$ref": "unit.span"
+            }
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "beam-right-{j}-{k}-{m}",
+          "type": "insert",
+          "forEach": {
+            "j": [
+              1,
+              "levelCount"
+            ],
+            "k": [
+              0,
+              "bayCount-1"
+            ],
+            "m": [
+              "front",
+              "back"
+            ]
+          },
+          "source": {
+            "node": "beam-{j}-{k}-{m}",
+            "interface": "hook-right"
+          },
+          "target": {
+            "node": "upright-{k+1}",
+            "interface": "beam-receiver",
+            "selector": {
+              "level": {
+                "$ref": "j"
+              },
+              "side": {
+                "$ref": "m"
+              }
+            }
+          }
+        },
+        {
+          "id": "beam-left-{j}-{k}-{m}",
+          "type": "insert",
+          "forEach": {
+            "j": [
+              1,
+              "levelCount"
+            ],
+            "k": [
+              0,
+              "bayCount-1"
+            ],
+            "m": [
+              "front",
+              "back"
+            ]
+          },
+          "source": {
+            "node": "beam-{j}-{k}-{m}",
+            "interface": "hook-left"
+          },
+          "target": {
+            "node": "upright-{k}",
+            "interface": "beam-receiver",
+            "selector": {
+              "level": {
+                "$ref": "j"
+              },
+              "side": {
+                "$ref": "m"
+              }
+            }
+          }
+        },
+        {
+          "id": "ground-anchor-{i}",
+          "type": "bolt",
+          "forEach": {
+            "i": [
+              0,
+              "bayCount"
+            ]
+          },
+          "source": {
+            "node": "upright-{i}",
+            "interface": "foot-mount"
+          },
+          "target": {
+            "externalPort": "ground-anchor"
+          }
+        }
+      ],
+      "externalPorts": [
+        "ground-anchor",
+        "neighbor-X",
+        "aisle-clearance"
+      ],
+      "params": {
+        "bayCount": 1,
+        "levelCount": 4,
+        "span": 2700,
+        "depth": 1100,
+        "levelHeight": 1000,
+        "loadLevel": "3.0t",
+        "cargoHeight": 800,
+        "requiredClearance": 50,
+        "topClearance": 500
+      },
+      "designStatus": "设计中"
+    }
+  },
+  "partHardwarePatches": {
+    "zzz001": {
+      "hasHardware": "有",
+      "items": [
+        {
+          "name": "S型安全销",
+          "materialCode": "wj016-2",
+          "perUnit": 1,
+          "purpose": "销柱抓"
+        },
+        {
+          "name": "M10*30外六角螺栓",
+          "materialCode": "wj003",
+          "perUnit": 2,
+          "purpose": "固定柱抓"
+        }
+      ]
+    },
+    "db001": {
+      "hasHardware": "有",
+      "items": [
+        {
+          "name": "M16*40外六角螺栓",
+          "materialCode": "wj009-4",
+          "perUnit": 4,
+          "purpose": "固定立柱底板"
+        }
+      ]
+    }
+  }
+}
